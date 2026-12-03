@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>বরাক বাজার | Barak Bazar</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f0f2f5; color: #222; padding-bottom: 75px; }
+    .app-container { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 15px rgba(0,0,0,0.08); }
+    
+    /* ওপরের হেডার */
+    header { background: #0f766e; color: #fff; padding: 16px; position: sticky; top: 0; z-index: 10; }
+    header h1 { font-size: 20px; margin-bottom: 3px; }
+    header p { font-size: 12px; opacity: 0.9; }
+
+    /* পেজ কন্টেন্ট */
+    .page { display: none; padding: 15px; }
+    .page.active { display: block; }
+
+    /* ব্যানার */
+    .banner { background: linear-gradient(135deg, #0d9488, #115e59); color: #fff; padding: 18px; border-radius: 12px; margin-bottom: 16px; }
+    .banner h2 { font-size: 17px; margin-bottom: 6px; }
+    .banner p { font-size: 13px; opacity: 0.95; line-height: 1.4; }
+
+    /* কার্ড ডিজাইন */
+    .section-title { font-size: 15px; font-weight: bold; margin: 12px 0 10px; color: #0f766e; }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    .card h3 { font-size: 15px; margin-bottom: 4px; color: #1e293b; }
+    .card p { font-size: 13px; color: #475569; margin-bottom: 8px; line-height: 1.4; }
+    .tag { display: inline-block; background: #ccfbf1; color: #0f766e; font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: bold; margin-bottom: 6px; }
+
+    /* বাটন */
+    .btn-row { display: flex; gap: 8px; }
+    .btn { flex: 1; text-align: center; text-decoration: none; padding: 8px; border-radius: 6px; font-size: 13px; font-weight: bold; color: #fff; }
+    .btn-call { background: #0f766e; }
+    .btn-wa { background: #16a34a; }
+
+    /* নিচের মেনু বার */
+    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 10px 0; z-index: 20; }
+    .nav-btn { background: none; border: none; color: #64748b; font-size: 12px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .nav-btn.active { color: #0f766e; }
+    .nav-icon { font-size: 18px; }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>বরাক বাজার</h1>
+      <p>হাইলাকান্দি ও আলগাপুরের লোকাল সার্ভিস ও বাজার</p>
+    </header>
+
+    <!-- ১. হোম পেজ -->
+    <div id="home" class="page active">
+      <div class="banner">
+        <h2>স্বাগতম বরাক বাজারে!</h2>
+        <p>এলাকার মিস্ত্রি, ভাড়ার গাড়ি, কেনাবেচা আর কাজের খবর—সব এখন এক জায়গায়।</p>
+      </div>
+      <div class="section-title">লোকাল অফার ও বিজ্ঞাপন</div>
+      <div class="card">
+        <span class="tag">বিজ্ঞাপন</span>
+        <h3>আপনার দোকানের বিজ্ঞাপন এখানে দিন</h3>
+        <p>আলগাপুর ও হাইলাকান্দির মানুষের কাছে আপনার দোকান বা সার্ভিস পৌঁছে দিন খুব কম খরচে।</p>
+      </div>
+      <div class="card">
+        <span class="tag">জরুরি তথ্য</span>
+        <h3>অ্যাপে ফ্রি নাম তুলুন</h3>
+        <p>ইলেকট্রিশিয়ান, প্লাম্বার, ড্রাইভার বা দোকানদাররা প্রথম ২ মাস সম্পূর্ণ ফ্রি-তে তালিকাভুক্ত হতে পারবেন।</p>
+      </div>
+    </div>
+
+    <!-- ২. সার্ভিস পেজ -->
+    <div id="services" class="page">
+      <div class="section-title">এলাকার জরুরি সার্ভিস</div>
+      <div class="card">
+        <span class="tag">ইলেকট্রিশিয়ান</span>
+        <h3>নমুনা সার্ভিস প্রোভাইডার (আলগাপুর)</h3>
+        <p>বাড়ির ওয়্যারিং, ফ্যান, ইনভার্টার ও যেকোনো ইলেকট্রিক কাজের জন্য যোগাযোগ করুন।</p>
+        <div class="btn-row">
+          <a href="tel:+910000000000" class="btn btn-call">কল করুন</a>
+          <a href="https://wa.me/910000000000" class="btn btn-wa">হোয়াটসঅ্যাপ</a>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag">ভাড়ার গাড়ি</span>
+        <h3>নমুনা অটো / কার সার্ভিস (হাইলাকান্দি)</h3>
+        <p>শিলচর, হাইলাকান্দি বা এয়ারপোর্ট যাতায়াতের জন্য ২৪ ঘণ্টা গাড়ি পাওয়া যায়।</p>
+        <div class="btn-row">
+          <a href="tel:+910000000000" class="btn btn-call">কল করুন</a>
+          <a href="https://wa.me/910000000000" class="btn btn-wa">হোয়াটসঅ্যাপ</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ৩. কেনাবেচা পেজ -->
+    <div id="market" class="page">
+      <div class="section-title">কেনাবেচা ও ভাড়া</div>
+      <div class="card">
+        <span class="tag">বিক্রি হবে</span>
+        <h3>পুরোনো বাইক / মোবাইল (নমুনা পোস্ট)</h3>
+        <p>দাম: ₹৩৫,০০০ | লোকেশন: আলগাপুর বাজার। একদম ভালো কন্ডিশনে আছে।</p>
+        <div class="btn-row">
+          <a href="tel:+910000000000" class="btn btn-call">যোগাযোগ করুন</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ৪. কাজের খবর পেজ -->
+    <div id="jobs" class="page">
+      <div class="section-title">এলাকার কাজের খবর</div>
+      <div class="card">
+        <span class="tag">চাকরি</span>
+        <h3>দোকানের সেলসম্যান প্রয়োজন (নমুনা পোস্ট)</h3>
+        <p>লোকেশন: হাইলাকান্দি টাউন | বেতন: আলোচনা সাপেক্ষে। সময়: সকাল ১০টা - রাত ৮টা।</p>
+        <div class="btn-row">
+          <a href="tel:+910000000000" class="btn btn-call">আবেদন / কল করুন</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- নিচের ৪টি মেনু বাটন -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="openPage('home', this)">
+        <span class="nav-icon">🏠</span>হোম
+      </button>
+      <button class="nav-btn" onclick="openPage('services', this)">
+        <span class="nav-icon">🛠️</span>সার্ভিস
+      </button>
+      <button class="nav-btn" onclick="openPage('market', this)">
+        <span class="nav-icon">🛒</span>কেনাবেচা
+      </button>
+      <button class="nav-btn" onclick="openPage('jobs', this)">
+        <span class="nav-icon">💼</span>কাজ
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    function openPage(pageId, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
