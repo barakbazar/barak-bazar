@@ -3,144 +3,467 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>বরাক বাজার | Barak Bazar</title>
+  <meta name="theme-color" content="#0f766e">
+  <title>Barak Bazar • বরাক বাজার | Hailakandi, Sribhumi & Cachar</title>
+
+  <!-- ব্রাউজার ও মোবাইলের হোম স্ক্রিন অ্যাপ আইকন (DP) -->
+  <link rel="icon" href="LOGO%20PNG.png" type="image/png">
+  <link rel="apple-touch-icon" href="LOGO%20PNG.png">
+
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-    body { background: #f0f2f5; color: #222; padding-bottom: 75px; }
-    .app-container { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 15px rgba(0,0,0,0.08); }
-    
-    /* ওপরের হেডার */
-    header { background: #0f766e; color: #fff; padding: 16px; position: sticky; top: 0; z-index: 10; }
-    header h1 { font-size: 20px; margin-bottom: 3px; }
-    header p { font-size: 12px; opacity: 0.9; }
+    body { background: #f0f2f5; color: #1e293b; padding-bottom: 78px; }
+    .app-container { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 18px rgba(0,0,0,0.08); }
+
+    /* স্টিকি প্রোফাইল হেডার */
+    .sticky-top { position: sticky; top: 0; z-index: 25; background: #fff; }
+    header {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .profile-wrap { display: flex; align-items: center; gap: 10px; }
+    .profile-dp {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #facc15;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .dp-fallback {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #ccfbf1;
+      color: #0f766e;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      border: 2px solid #facc15;
+      flex-shrink: 0;
+    }
+    .brand-info h1 { font-size: 16.5px; line-height: 1.2; font-weight: bold; }
+    .brand-info p { font-size: 11px; opacity: 0.92; margin-top: 3px; }
+    .post-btn {
+      background: #facc15;
+      color: #0f172a;
+      text-decoration: none;
+      padding: 7px 11px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    /* জেলা ফিল্টার বার */
+    .filter-bar { display: flex; gap: 6px; padding: 9px 12px; background: #fff; border-bottom: 1px solid #e2e8f0; overflow-x: auto; }
+    .filter-btn { flex: 1; white-space: nowrap; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .filter-btn.active { background: #0f766e; color: #fff; border-color: #0f766e; }
 
     /* পেজ কন্টেন্ট */
-    .page { display: none; padding: 15px; }
+    .page { display: none; padding: 14px; }
     .page.active { display: block; }
 
-    /* ব্যানার */
-    .banner { background: linear-gradient(135deg, #0d9488, #115e59); color: #fff; padding: 18px; border-radius: 12px; margin-bottom: 16px; }
-    .banner h2 { font-size: 17px; margin-bottom: 6px; }
-    .banner p { font-size: 13px; opacity: 0.95; line-height: 1.4; }
+    /* সার্চ বক্স */
+    .search-box { margin-bottom: 14px; position: relative; }
+    .search-box input { width: 100%; padding: 11px 14px 11px 38px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13.5px; outline: none; background: #f8fafc; }
+    .search-box input:focus { border-color: #0f766e; background: #fff; }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 16px; color: #64748b; }
 
-    /* কার্ড ডিজাইন */
-    .section-title { font-size: 15px; font-weight: bold; margin: 12px 0 10px; color: #0f766e; }
-    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
-    .card h3 { font-size: 15px; margin-bottom: 4px; color: #1e293b; }
-    .card p { font-size: 13px; color: #475569; margin-bottom: 8px; line-height: 1.4; }
-    .tag { display: inline-block; background: #ccfbf1; color: #0f766e; font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: bold; margin-bottom: 6px; }
+    /* ৫টি মূল ক্যাটাগরি গ্রিড */
+    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .cat-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 10px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .cat-item.full { grid-column: span 2; background: #fef2f2; border-color: #fecaca; }
+    .cat-item:active { transform: scale(0.98); }
+    .cat-icon { font-size: 24px; flex-shrink: 0; }
+    .cat-title { font-size: 13px; font-weight: bold; color: #0f172a; display: block; }
+    .cat-sub { font-size: 11px; color: #475569; display: block; margin-top: 2px; }
+
+    /* ব্যানার ও কার্ড */
+    .banner { background: linear-gradient(135deg, #0d9488, #115e59); color: #fff; padding: 15px; border-radius: 12px; margin-bottom: 16px; }
+    .banner h2 { font-size: 16px; margin-bottom: 5px; }
+    .banner p { font-size: 12.5px; opacity: 0.95; line-height: 1.45; }
+
+    .section-title { font-size: 14.5px; font-weight: bold; margin: 6px 0 10px; color: #0f766e; }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 11px; }
+    .card h3 { font-size: 14.5px; margin-bottom: 4px; color: #1e293b; }
+    .card p { font-size: 13px; color: #475569; margin-bottom: 9px; line-height: 1.4; }
+    .tags-row { display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+    .tag { display: inline-block; background: #ccfbf1; color: #0f766e; font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: bold; }
+    .tag-red { background: #fee2e2; color: #b91c1c; }
+    .dist-tag { display: inline-block; background: #e2e8f0; color: #334155; font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: bold; }
+    .empty-msg { display: none; text-align: center; padding: 24px 10px; color: #64748b; font-size: 13px; }
+
+    /* হোয়াটসঅ্যাপ পোস্ট ও শেয়ার বক্স */
+    .cta-box { background: #fefce8; border: 1.5px solid #fde047; border-radius: 12px; padding: 14px; margin: 14px 0; text-align: center; }
+    .cta-box h3 { font-size: 14.5px; color: #854d0e; margin-bottom: 5px; }
+    .cta-box p { font-size: 12.5px; color: #713f12; margin-bottom: 10px; line-height: 1.4; }
+    .cta-btn { display: inline-block; background: #16a34a; color: #fff; text-decoration: none; padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: bold; }
+
+    .share-strip { background: #f1f5f9; border-radius: 10px; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+    .share-strip p { font-size: 12px; color: #475569; line-height: 1.35; }
+    .share-btn { background: #0f766e; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; }
 
     /* বাটন */
     .btn-row { display: flex; gap: 8px; }
-    .btn { flex: 1; text-align: center; text-decoration: none; padding: 8px; border-radius: 6px; font-size: 13px; font-weight: bold; color: #fff; }
+    .btn { flex: 1; text-align: center; text-decoration: none; padding: 8px; border-radius: 7px; font-size: 13px; font-weight: bold; color: #fff; }
     .btn-call { background: #0f766e; }
     .btn-wa { background: #16a34a; }
+    .btn-sos { background: #dc2626; }
 
-    /* নিচের মেনু বার */
-    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 10px 0; z-index: 20; }
-    .nav-btn { background: none; border: none; color: #64748b; font-size: 12px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    #search-results { display: none; }
+
+    /* নিচের নেভিগেশন বার */
+    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 30; }
+    .nav-btn { background: none; border: none; color: #64748b; font-size: 10.5px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
     .nav-btn.active { color: #0f766e; }
     .nav-icon { font-size: 18px; }
   </style>
 </head>
 <body>
   <div class="app-container">
-    <header>
-      <h1>বরাক বাজার</h1>
-      <p>হাইলাকান্দি ও আলগাপুরের লোকাল সার্ভিস ও বাজার</p>
-    </header>
+
+    <!-- প্রোফাইল হেডার ও জেলা ফিল্টার -->
+    <div class="sticky-top">
+      <header>
+        <div class="profile-wrap">
+          <img src="LOGO%20PNG.png" alt="Barak Bazar" class="profile-dp" onerror="this.style.display='none'; document.getElementById('dp-fallback').style.display='flex';">
+          <div id="dp-fallback" class="dp-fallback">🛍️</div>
+          <div class="brand-info">
+            <h1>Barak Bazar • বরাক বাজার</h1>
+            <p>Hailakandi, Sribhumi & Cachar</p>
+          </div>
+        </div>
+        <a href="https://wa.me/910000000000?text=Ami Barak Bazar-e ekta Free Post dite chai" class="post-btn">+ Free Post</a>
+      </header>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="selectDistrict('all', this)">All • সব</button>
+        <button class="filter-btn" onclick="selectDistrict('hailakandi', this)">Hailakandi</button>
+        <button class="filter-btn" onclick="selectDistrict('sribhumi', this)">Sribhumi</button>
+        <button class="filter-btn" onclick="selectDistrict('cachar', this)">Cachar</button>
+      </div>
+    </div>
 
     <!-- ১. হোম পেজ -->
     <div id="home" class="page active">
-      <div class="banner">
-        <h2>স্বাগতম বরাক বাজারে!</h2>
-        <p>এলাকার মিস্ত্রি, ভাড়ার গাড়ি, কেনাবেচা আর কাজের খবর—সব এখন এক জায়গায়।</p>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Electrician, Car Rent, Bike, Tutor খুঁজুন..." oninput="runSearch()">
       </div>
-      <div class="section-title">লোকাল অফার ও বিজ্ঞাপন</div>
-      <div class="card">
-        <span class="tag">বিজ্ঞাপন</span>
-        <h3>আপনার দোকানের বিজ্ঞাপন এখানে দিন</h3>
-        <p>আলগাপুর ও হাইলাকান্দির মানুষের কাছে আপনার দোকান বা সার্ভিস পৌঁছে দিন খুব কম খরচে।</p>
-      </div>
-      <div class="card">
-        <span class="tag">জরুরি তথ্য</span>
-        <h3>অ্যাপে ফ্রি নাম তুলুন</h3>
-        <p>ইলেকট্রিশিয়ান, প্লাম্বার, ড্রাইভার বা দোকানদাররা প্রথম ২ মাস সম্পূর্ণ ফ্রি-তে তালিকাভুক্ত হতে পারবেন।</p>
+
+      <div id="search-results"></div>
+
+      <div id="home-main">
+        <div class="section-title">Categories • ক্যাটাগরি বেছে নিন</div>
+        <div class="cat-grid">
+          <div class="cat-item" onclick="switchTab('services')">
+            <span class="cat-icon">🛠️</span>
+            <div>
+              <span class="cat-title">Services</span>
+              <span class="cat-sub">মিস্ত্রি ও সার্ভিস</span>
+            </div>
+          </div>
+          <div class="cat-item" onclick="switchTab('cars')">
+            <span class="cat-icon">🚕</span>
+            <div>
+              <span class="cat-title">Car Rent</span>
+              <span class="cat-sub">ভাড়ার গাড়ি</span>
+            </div>
+          </div>
+          <div class="cat-item" onclick="switchTab('market')">
+            <span class="cat-icon">🛒</span>
+            <div>
+              <span class="cat-title">Buy, Sell & Rent</span>
+              <span class="cat-sub">কেনাবেচা ও ভাড়া</span>
+            </div>
+          </div>
+          <div class="cat-item" onclick="switchTab('jobs')">
+            <span class="cat-icon">💼</span>
+            <div>
+              <span class="cat-title">Jobs & Tutors</span>
+              <span class="cat-sub">কাজের খবর ও টিউটর</span>
+            </div>
+          </div>
+          <div class="cat-item full" onclick="switchTab('emergency')">
+            <span class="cat-icon">🚑</span>
+            <div>
+              <span class="cat-title">Emergency Helpline • জরুরি নম্বর</span>
+              <span class="cat-sub">108 Ambulance, 112 Police, 101 Fire & 104 Health</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="banner">
+          <h2>Welcome to Barak Bazar!</h2>
+          <p>হাইলাকান্দি, শ্রীভূমি ও কাছাড়ের Mistri, Car Rent, Buy & Sell আর Jobs—সব এখন এক অ্যাপে।</p>
+        </div>
+
+        <div class="section-title">Local Offers & Ads • অফার ও বিজ্ঞাপন</div>
+        <div class="card" data-district="all">
+          <div class="tags-row">
+            <span class="tag">Ad • বিজ্ঞাপন</span>
+            <span class="dist-tag">All Districts</span>
+          </div>
+          <h3>আপনার Shop বা Business-এর Ad এখানে দিন</h3>
+          <p>Hailakandi, Sribhumi ও Cachar-এর মানুষের কাছে আপনার দোকান বা Service পৌঁছে দিন খুব কম খরচে।</p>
+        </div>
+
+        <div class="cta-box">
+          <h3>আপনার Service বা Product Post করতে চান?</h3>
+          <p>WhatsApp-এ বিবরণ পাঠান, আমরাই আপনার পোস্ট Barak Bazar-এ যুক্ত করে দেব।</p>
+          <a href="https://wa.me/910000000000?text=Ami Barak Bazar-e ekta Free Post dite chai" class="cta-btn">📲 WhatsApp-এ Free Post পাঠান</a>
+        </div>
+
+        <div class="share-strip">
+          <p>Barak Bazar ভালো লাগলে বন্ধু ও Family-র সাথে Share করুন।</p>
+          <button class="share-btn" onclick="shareApp()">Share করুন 📤</button>
+        </div>
       </div>
     </div>
 
-    <!-- ২. সার্ভিস পেজ -->
+    <!-- ২. মিস্ত্রি ও সার্ভিস পেজ -->
     <div id="services" class="page">
-      <div class="section-title">এলাকার জরুরি সার্ভিস</div>
-      <div class="card">
-        <span class="tag">ইলেকট্রিশিয়ান</span>
-        <h3>নমুনা সার্ভিস প্রোভাইডার (আলগাপুর)</h3>
-        <p>বাড়ির ওয়্যারিং, ফ্যান, ইনভার্টার ও যেকোনো ইলেকট্রিক কাজের জন্য যোগাযোগ করুন।</p>
+      <div class="section-title">Mistri & Services • মিস্ত্রি ও সার্ভিস</div>
+      <div class="card searchable" data-district="hailakandi">
+        <div class="tags-row">
+          <span class="tag">Electrician • ইলেকট্রিশিয়ান</span>
+          <span class="dist-tag">Hailakandi</span>
+        </div>
+        <h3>Sample Electric Service</h3>
+        <p>বাড়ির Wiring, Fan, Inverter ও যেকোনো Electric কাজের জন্য যোগাযোগ করুন।</p>
         <div class="btn-row">
-          <a href="tel:+910000000000" class="btn btn-call">কল করুন</a>
-          <a href="https://wa.me/910000000000" class="btn btn-wa">হোয়াটসঅ্যাপ</a>
+          <a href="tel:+910000000000" class="btn btn-call">Call করুন</a>
+          <a href="https://wa.me/910000000000" class="btn btn-wa">WhatsApp</a>
         </div>
       </div>
-      <div class="card">
-        <span class="tag">ভাড়ার গাড়ি</span>
-        <h3>নমুনা অটো / কার সার্ভিস (হাইলাকান্দি)</h3>
-        <p>শিলচর, হাইলাকান্দি বা এয়ারপোর্ট যাতায়াতের জন্য ২৪ ঘণ্টা গাড়ি পাওয়া যায়।</p>
+      <div class="card searchable" data-district="cachar">
+        <div class="tags-row">
+          <span class="tag">Plumber • প্লাম্বার</span>
+          <span class="dist-tag">Cachar</span>
+        </div>
+        <h3>Sample Plumbing Service (Silchar)</h3>
+        <p>Pipe Fitting, Water Motor ও Tank পরিষ্কার করার জন্য যোগাযোগ করুন।</p>
         <div class="btn-row">
-          <a href="tel:+910000000000" class="btn btn-call">কল করুন</a>
-          <a href="https://wa.me/910000000000" class="btn btn-wa">হোয়াটসঅ্যাপ</a>
+          <a href="tel:+910000000000" class="btn btn-call">Call করুন</a>
+          <a href="https://wa.me/910000000000" class="btn btn-wa">WhatsApp</a>
         </div>
       </div>
+      <p class="empty-msg">এই জেলায় এখনো কোনো Service যুক্ত হয়নি।</p>
     </div>
 
-    <!-- ৩. কেনাবেচা পেজ -->
+    <!-- ৩. ভাড়ার গাড়ি পেজ -->
+    <div id="cars" class="page">
+      <div class="section-title">Car & Auto Rent • ভাড়ার গাড়ি</div>
+      <div class="card searchable" data-district="sribhumi">
+        <div class="tags-row">
+          <span class="tag">Car Rent • গাড়ি ভাড়া</span>
+          <span class="dist-tag">Sribhumi</span>
+        </div>
+        <h3>Sample Car / Bolero Service</h3>
+        <p>Silchar, Hailakandi, Sribhumi বা Airport যাতায়াতের জন্য 24 Hours গাড়ি পাওয়া যায়।</p>
+        <div class="btn-row">
+          <a href="tel:+910000000000" class="btn btn-call">Call করুন</a>
+          <a href="https://wa.me/910000000000" class="btn btn-wa">WhatsApp</a>
+        </div>
+      </div>
+      <p class="empty-msg">এই জেলায় এখনো কোনো গাড়ির তথ্য যুক্ত হয়নি।</p>
+    </div>
+
+    <!-- ৪. কেনাবেচা ও ভাড়া পেজ -->
     <div id="market" class="page">
-      <div class="section-title">কেনাবেচা ও ভাড়া</div>
-      <div class="card">
-        <span class="tag">বিক্রি হবে</span>
-        <h3>পুরোনো বাইক / মোবাইল (নমুনা পোস্ট)</h3>
-        <p>দাম: ₹৩৫,০০০ | লোকেশন: আলগাপুর বাজার। একদম ভালো কন্ডিশনে আছে।</p>
+      <div class="section-title">Buy, Sell & Rent • কেনাবেচা ও ভাড়া</div>
+      <div class="card searchable" data-district="cachar">
+        <div class="tags-row">
+          <span class="tag">For Sale • বিক্রি হবে</span>
+          <span class="dist-tag">Cachar</span>
+        </div>
+        <h3>Second-Hand Bike / Mobile (Sample)</h3>
+        <p>Price: ₹35,000 | Location: Silchar, Cachar। একদম ভালো Condition-এ আছে।</p>
         <div class="btn-row">
-          <a href="tel:+910000000000" class="btn btn-call">যোগাযোগ করুন</a>
+          <a href="tel:+910000000000" class="btn btn-call">Call / যোগাযোগ</a>
         </div>
       </div>
+      <div class="card searchable" data-district="hailakandi">
+        <div class="tags-row">
+          <span class="tag">For Rent • ভাড়া হবে</span>
+          <span class="dist-tag">Hailakandi</span>
+        </div>
+        <h3>Shop / Room ভাড়া হবে (Sample)</h3>
+        <p>Rent: ₹4,500/month | Location: Hailakandi Main Road।</p>
+        <div class="btn-row">
+          <a href="tel:+910000000000" class="btn btn-call">Call / যোগাযোগ</a>
+        </div>
+      </div>
+      <p class="empty-msg">এই জেলায় এখনো কেনাবেচার কোনো Post নেই।</p>
     </div>
 
-    <!-- ৪. কাজের খবর পেজ -->
+    <!-- ৫. কাজের খবর ও টিউটর পেজ -->
     <div id="jobs" class="page">
-      <div class="section-title">এলাকার কাজের খবর</div>
-      <div class="card">
-        <span class="tag">চাকরি</span>
-        <h3>দোকানের সেলসম্যান প্রয়োজন (নমুনা পোস্ট)</h3>
-        <p>লোকেশন: হাইলাকান্দি টাউন | বেতন: আলোচনা সাপেক্ষে। সময়: সকাল ১০টা - রাত ৮টা।</p>
-        <div class="btn-row">
-          <a href="tel:+910000000000" class="btn btn-call">আবেদন / কল করুন</a>
+      <div class="section-title">Jobs & Tutors • কাজের খবর ও টিউটর</div>
+      <div class="card searchable" data-district="all">
+        <div class="tags-row">
+          <span class="tag">Job • চাকরি</span>
+          <span class="dist-tag">All Districts</span>
         </div>
+        <h3>Shop Salesman প্রয়োজন (Sample Post)</h3>
+        <p>Location: Hailakandi / Sribhumi / Cachar | Salary: আলোচনা সাপেক্ষে।</p>
+        <div class="btn-row">
+          <a href="tel:+910000000000" class="btn btn-call">Apply / Call করুন</a>
+        </div>
+      </div>
+      <div class="card searchable" data-district="hailakandi">
+        <div class="tags-row">
+          <span class="tag">Home Tutor • টিউটর</span>
+          <span class="dist-tag">Hailakandi</span>
+        </div>
+        <h3>Math & Science Home Tutor (Sample)</h3>
+        <p>Class 6–10 পর্যন্ত বাসায় গিয়ে পড়ানো হয়। Location: Hailakandi Town।</p>
+        <div class="btn-row">
+          <a href="tel:+910000000000" class="btn btn-call">Call করুন</a>
+        </div>
+      </div>
+      <p class="empty-msg">এই জেলায় এখনো কোনো Job বা Tutor Post নেই।</p>
+    </div>
+
+    <!-- ৬. জরুরি নম্বর পেজ -->
+    <div id="emergency" class="page">
+      <div class="section-title">Emergency Helpline • জরুরি নম্বর (Assam)</div>
+      <div class="card" data-district="all">
+        <div class="tags-row"><span class="tag tag-red">Ambulance • অ্যাম্বুলেন্স</span></div>
+        <h3>108 Free Ambulance Service</h3>
+        <p>যেকোনো Medical Emergency বা Accident-এ 24 Hours ফ্রি অ্যাম্বুলেন্স।</p>
+        <div class="btn-row"><a href="tel:108" class="btn btn-sos">Call 108</a></div>
+      </div>
+      <div class="card" data-district="all">
+        <div class="tags-row"><span class="tag tag-red">Police & Emergency</span></div>
+        <h3>112 National Emergency Helpline</h3>
+        <p>Police, Fire ও যেকোনো জরুরি সাহায্যের জন্য সরাসরি কল করুন।</p>
+        <div class="btn-row"><a href="tel:112" class="btn btn-sos">Call 112</a></div>
+      </div>
+      <div class="card" data-district="all">
+        <div class="tags-row"><span class="tag tag-red">Fire Service • দমকল</span></div>
+        <h3>101 Fire & Rescue</h3>
+        <p>অগ্নিকাণ্ড বা উদ্ধারকাজের জন্য সরাসরি কল করুন।</p>
+        <div class="btn-row"><a href="tel:101" class="btn btn-sos">Call 101</a></div>
+      </div>
+      <div class="card" data-district="all">
+        <div class="tags-row"><span class="tag tag-red">Health Helpline</span></div>
+        <h3>104 Assam Health Helpline</h3>
+        <p>সরকারি ডাক্তার ও স্বাস্থ্য সংক্রান্ত তথ্যের জন্য Free Helpline।</p>
+        <div class="btn-row"><a href="tel:104" class="btn btn-call">Call 104</a></div>
       </div>
     </div>
 
-    <!-- নিচের ৪টি মেনু বাটন -->
+    <!-- নিচের নেভিগেশন বার -->
     <nav class="bottom-nav">
-      <button class="nav-btn active" onclick="openPage('home', this)">
-        <span class="nav-icon">🏠</span>হোম
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+        <span class="nav-icon">🏠</span>Home
       </button>
-      <button class="nav-btn" onclick="openPage('services', this)">
-        <span class="nav-icon">🛠️</span>সার্ভিস
+      <button class="nav-btn" data-tab="services" onclick="switchTab('services')">
+        <span class="nav-icon">🛠️</span>Service
       </button>
-      <button class="nav-btn" onclick="openPage('market', this)">
-        <span class="nav-icon">🛒</span>কেনাবেচা
+      <button class="nav-btn" data-tab="cars" onclick="switchTab('cars')">
+        <span class="nav-icon">🚕</span>Car
       </button>
-      <button class="nav-btn" onclick="openPage('jobs', this)">
-        <span class="nav-icon">💼</span>কাজ
+      <button class="nav-btn" data-tab="market" onclick="switchTab('market')">
+        <span class="nav-icon">🛒</span>Market
+      </button>
+      <button class="nav-btn" data-tab="jobs" onclick="switchTab('jobs')">
+        <span class="nav-icon">💼</span>Jobs
       </button>
     </nav>
   </div>
 
   <script>
-    function openPage(pageId, btn) {
+    let currentDistrict = 'all';
+
+    function switchTab(pageId) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(pageId).classList.add('active');
+      const activeNav = document.querySelector(`.nav-btn[data-tab="${pageId}"]`);
+      if (activeNav) activeNav.classList.add('active');
+      window.scrollTo(0, 0);
+      applyFilter();
+    }
+
+    function selectDistrict(district, btn) {
+      currentDistrict = district;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      applyFilter();
+      if (document.getElementById('searchInput').value.trim()) runSearch();
+    }
+
+    function applyFilter() {
+      document.querySelectorAll('.page').forEach(page => {
+        if (page.id === 'home' || page.id === 'emergency') return;
+        const cards = page.querySelectorAll('.card');
+        let visibleCount = 0;
+        cards.forEach(card => {
+          const cardDist = card.getAttribute('data-district');
+          if (currentDistrict === 'all' || cardDist === 'all' || cardDist === currentDistrict) {
+            card.style.display = 'block';
+            visibleCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+        const emptyMsg = page.querySelector('.empty-msg');
+        if (emptyMsg) emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+      });
+    }
+
+    function runSearch() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const homeMain = document.getElementById('home-main');
+      const resultsBox = document.getElementById('search-results');
+
+      if (!query) {
+        homeMain.style.display = 'block';
+        resultsBox.style.display = 'none';
+        resultsBox.innerHTML = '';
+        return;
+      }
+
+      homeMain.style.display = 'none';
+      resultsBox.style.display = 'block';
+      resultsBox.innerHTML = '<div class="section-title">Search Results • সার্চ ফলাফল</div>';
+
+      let found = 0;
+      document.querySelectorAll('.searchable').forEach(card => {
+        const cardDist = card.getAttribute('data-district');
+        const distMatch = (currentDistrict === 'all' || cardDist === 'all' || cardDist === currentDistrict);
+        if (distMatch && card.innerText.toLowerCase().includes(query)) {
+          const clone = card.cloneNode(true);
+          clone.style.display = 'block';
+          resultsBox.appendChild(clone);
+          found++;
+        }
+      });
+
+      if (found === 0) {
+        resultsBox.innerHTML += '<p class="empty-msg" style="display:block;">কোনো ফলাফল পাওয়া যায়নি।</p>';
+      }
+    }
+
+    function shareApp() {
+      const url = 'https://barakbazar.github.io/barak-bazar/';
+      const text = 'Barak Bazar - Hailakandi, Sribhumi & Cachar-er Local Service, Car Rent, Buy & Sell ar Jobs App: ' + url;
+      if (navigator.share) {
+        navigator.share({ title: 'Barak Bazar', text: text, url: url });
+      } else {
+        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+      }
     }
   </script>
 </body>
