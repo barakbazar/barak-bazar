@@ -68,6 +68,62 @@
     .filter-btn { flex: 1; white-space: nowrap; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; }
     .filter-btn.active { background: #0f766e; color: #fff; border-color: #0f766e; }
 
+    /* এক লাইনের চলমান বিজ্ঞাপন (Running Ad Ticker) */
+    .ad-ticker-wrap {
+      display: flex;
+      align-items: center;
+      background: #fefce8;
+      border-bottom: 1.5px solid #fde047;
+      overflow: hidden;
+      height: 34px;
+    }
+    .ad-ticker-badge {
+      background: #dc2626;
+      color: #fff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 0 10px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+    .ad-ticker-track {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+    .ad-ticker-text {
+      display: inline-block;
+      white-space: nowrap;
+      padding-left: 100%;
+      font-size: 12.5px;
+      font-weight: bold;
+      color: #854d0e;
+      animation: tickerMove 20s linear infinite;
+    }
+    .ad-ticker-wrap:hover .ad-ticker-text,
+    .ad-ticker-wrap:active .ad-ticker-text {
+      animation-play-state: paused;
+    }
+    .ad-ticker-text a {
+      color: #b91c1c;
+      text-decoration: underline;
+    }
+    .ad-sep {
+      color: #dc2626;
+      margin: 0 14px;
+    }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
     /* পেজ কন্টেন্ট */
     .page { display: none; padding: 14px; }
     .page.active { display: block; }
@@ -160,7 +216,7 @@
 <body>
   <div class="app-container">
 
-    <!-- প্রোফাইল হেডার ও জেলা ফিল্টার -->
+    <!-- প্রোফাইল হেডার, জেলা ফিল্টার ও চলমান বিজ্ঞাপন -->
     <div class="sticky-top">
       <header>
         <div class="profile-wrap">
@@ -179,6 +235,18 @@
         <button class="filter-btn" onclick="selectDistrict('hailakandi', this)">Hailakandi</button>
         <button class="filter-btn" onclick="selectDistrict('sribhumi', this)">Sribhumi</button>
         <button class="filter-btn" onclick="selectDistrict('cachar', this)">Cachar</button>
+      </div>
+
+      <!-- এক লাইনের চলমান বিজ্ঞাপন -->
+      <div class="ad-ticker-wrap">
+        <span class="ad-ticker-badge">📢 AD</span>
+        <div class="ad-ticker-track">
+          <div class="ad-ticker-text">
+            🏫 HOLYHEART SCHOOL, North Narainpur
+            <span class="ad-sep">★</span>
+            📚 NEW STUDENT LIBRARY &amp; SPORTS, Algapur Bazar • Contact: <a href="tel:+919864084561">9864084561</a>
+          </div>
+        </div>
       </div>
     </div>
 
