@@ -6,6 +6,15 @@
   <meta name="theme-color" content="#0f766e">
   <title>Barak Bazar • বরাক বাজার | Hailakandi, Sribhumi & Cachar</title>
 
+  <!-- Google Analytics (নিচের দুটি জায়গায় G-XXXXXXXXXX বদলে আপনার আসল ID বসাবেন) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
   <!-- ব্রাউজার ও মোবাইলের হোম স্ক্রিন অ্যাপ আইকন (DP) -->
   <link rel="icon" href="LOGO%20PNG.png" type="image/png">
   <link rel="apple-touch-icon" href="LOGO%20PNG.png">
@@ -14,6 +23,99 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
     body { background: #f0f2f5; color: #1e293b; padding-bottom: 78px; }
     .app-container { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 18px rgba(0,0,0,0.08); }
+
+    /* মোবাইল লগইন পপআপ (Login Modal) */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .login-box {
+      background: #fff;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+    .login-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #0f766e;
+      margin-bottom: 10px;
+    }
+    .login-box h2 { font-size: 18px; color: #0f766e; margin-bottom: 4px; }
+    .login-box p { font-size: 12.5px; color: #475569; margin-bottom: 14px; line-height: 1.4; }
+    .login-input, .login-select {
+      width: 100%;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 13.5px;
+      outline: none;
+      background: #f8fafc;
+    }
+    .login-input:focus, .login-select:focus { border-color: #0f766e; background: #fff; }
+    .login-submit {
+      width: 100%;
+      background: #0f766e;
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .login-error {
+      color: #dc2626;
+      font-size: 12px;
+      margin-bottom: 8px;
+      display: none;
+    }
+    .login-skip {
+      background: none;
+      border: none;
+      color: #64748b;
+      font-size: 12px;
+      margin-top: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* ইউজার ওয়েলকাম বার */
+    .user-welcome {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 9px;
+      padding: 8px 11px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: #0f766e;
+    }
+    .logout-btn {
+      background: none;
+      border: 1px solid #0f766e;
+      color: #0f766e;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
     /* স্টিকি প্রোফাইল হেডার */
     .sticky-top { position: sticky; top: 0; z-index: 25; background: #fff; }
@@ -111,14 +213,8 @@
     .ad-ticker-wrap:active .ad-ticker-text {
       animation-play-state: paused;
     }
-    .ad-ticker-text a {
-      color: #b91c1c;
-      text-decoration: underline;
-    }
-    .ad-sep {
-      color: #dc2626;
-      margin: 0 14px;
-    }
+    .ad-ticker-text a { color: #b91c1c; text-decoration: underline; }
+    .ad-sep { color: #dc2626; margin: 0 14px; }
     @keyframes tickerMove {
       0% { transform: translateX(0); }
       100% { transform: translateX(-100%); }
@@ -169,33 +265,11 @@
     .share-btn { background: #0f766e; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; }
 
     /* ওনার ও ফুটার সেকশন */
-    .owner-card {
-      background: #f0fdfa;
-      border: 1.5px solid #99f6e4;
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 16px;
-      text-align: center;
-    }
-    .owner-badge {
-      display: inline-block;
-      background: #0f766e;
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: bold;
-      padding: 3px 10px;
-      border-radius: 20px;
-      margin-bottom: 6px;
-    }
+    .owner-card { background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 12px; padding: 14px; margin-top: 16px; text-align: center; }
+    .owner-badge { display: inline-block; background: #0f766e; color: #fff; font-size: 10.5px; font-weight: bold; padding: 3px 10px; border-radius: 20px; margin-bottom: 6px; }
     .owner-card h3 { font-size: 15.5px; color: #0f172a; margin-bottom: 3px; }
     .owner-card p { font-size: 12px; color: #475569; margin-bottom: 10px; }
-    .app-footer {
-      text-align: center;
-      padding: 16px 10px 6px;
-      font-size: 11.5px;
-      color: #64748b;
-      line-height: 1.5;
-    }
+    .app-footer { text-align: center; padding: 16px 10px 6px; font-size: 11.5px; color: #64748b; line-height: 1.5; }
 
     /* বাটন */
     .btn-row { display: flex; gap: 8px; }
@@ -214,6 +288,26 @@
   </style>
 </head>
 <body>
+
+  <!-- মোবাইল লগইন পপআপ -->
+  <div id="loginModal" class="login-overlay">
+    <div class="login-box">
+      <img src="LOGO%20PNG.png" alt="Barak Bazar" class="login-logo" onerror="this.style.display='none'">
+      <h2>Barak Bazar-এ স্বাগতম!</h2>
+      <p>আপনার নাম ও মোবাইল নম্বর দিয়ে ফ্রি জয়েন করুন</p>
+      <div id="loginError" class="login-error">সঠিক নাম ও ১০ সংখ্যার মোবাইল নম্বর দিন।</div>
+      <input type="text" id="userName" class="login-input" placeholder="আপনার নাম লিখুন">
+      <input type="tel" id="userPhone" class="login-input" placeholder="১০ সংখ্যার মোবাইল নম্বর" maxlength="10">
+      <select id="userDistrict" class="login-select">
+        <option value="hailakandi">জেলা: Hailakandi (হাইলাকান্দি)</option>
+        <option value="sribhumi">জেলা: Sribhumi (শ্রীভূমি)</option>
+        <option value="cachar">জেলা: Cachar (কাছাড়)</option>
+      </select>
+      <button class="login-submit" onclick="submitLogin()">জয়েন করুন / প্রবেশ করুন</button>
+      <button class="login-skip" onclick="skipLogin()">পরে করব (Skip করুন)</button>
+    </div>
+  </div>
+
   <div class="app-container">
 
     <!-- প্রোফাইল হেডার, জেলা ফিল্টার ও চলমান বিজ্ঞাপন -->
@@ -231,10 +325,10 @@
       </header>
 
       <div class="filter-bar">
-        <button class="filter-btn active" onclick="selectDistrict('all', this)">All • সব</button>
-        <button class="filter-btn" onclick="selectDistrict('hailakandi', this)">Hailakandi</button>
-        <button class="filter-btn" onclick="selectDistrict('sribhumi', this)">Sribhumi</button>
-        <button class="filter-btn" onclick="selectDistrict('cachar', this)">Cachar</button>
+        <button class="filter-btn active" data-dist="all" onclick="selectDistrict('all', this)">All • সব</button>
+        <button class="filter-btn" data-dist="hailakandi" onclick="selectDistrict('hailakandi', this)">Hailakandi</button>
+        <button class="filter-btn" data-dist="sribhumi" onclick="selectDistrict('sribhumi', this)">Sribhumi</button>
+        <button class="filter-btn" data-dist="cachar" onclick="selectDistrict('cachar', this)">Cachar</button>
       </div>
 
       <!-- এক লাইনের চলমান বিজ্ঞাপন -->
@@ -252,6 +346,12 @@
 
     <!-- ১. হোম পেজ -->
     <div id="home" class="page active">
+      <!-- লগইন করা ইউজারের নাম দেখানোর বার -->
+      <div id="userWelcomeBar" class="user-welcome">
+        <span id="welcomeText"></span>
+        <button class="logout-btn" onclick="logoutUser()">Logout</button>
+      </div>
+
       <div class="search-box">
         <span class="search-icon">🔍</span>
         <input type="text" id="searchInput" placeholder="Electrician, Car Rent, Bike, Tutor খুঁজুন..." oninput="runSearch()">
@@ -495,6 +595,52 @@
 
   <script>
     let currentDistrict = 'all';
+
+    /* লগইন চেক ও পরিচালনা */
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedUser = localStorage.getItem('barakBazarUser');
+      const skipped = sessionStorage.getItem('barakBazarSkipped');
+      if (savedUser) {
+        const user = JSON.parse(savedUser);
+        showWelcome(user);
+      } else if (!skipped) {
+        document.getElementById('loginModal').style.display = 'flex';
+      }
+    });
+
+    function submitLogin() {
+      const name = document.getElementById('userName').value.trim();
+      const phone = document.getElementById('userPhone').value.trim();
+      const district = document.getElementById('userDistrict').value;
+      const err = document.getElementById('loginError');
+
+      if (name.length < 2 || !/^\d{10}$/.test(phone)) {
+        err.style.display = 'block';
+        return;
+      }
+      err.style.display = 'none';
+      const user = { name, phone, district };
+      localStorage.setItem('barakBazarUser', JSON.stringify(user));
+      document.getElementById('loginModal').style.display = 'none';
+      showWelcome(user);
+    }
+
+    function skipLogin() {
+      sessionStorage.setItem('barakBazarSkipped', '1');
+      document.getElementById('loginModal').style.display = 'none';
+    }
+
+    function showWelcome(user) {
+      const bar = document.getElementById('userWelcomeBar');
+      document.getElementById('welcomeText').innerHTML = `👋 স্বাগতম, <strong>${user.name}</strong>`;
+      bar.style.display = 'flex';
+    }
+
+    function logoutUser() {
+      localStorage.removeItem('barakBazarUser');
+      document.getElementById('userWelcomeBar').style.display = 'none';
+      document.getElementById('loginModal').style.display = 'flex';
+    }
 
     function switchTab(pageId) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
