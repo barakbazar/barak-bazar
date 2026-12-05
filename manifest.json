@@ -1,0 +1,24 @@
+{
+  "name": "Barak Bazar • বরাক বাজার",
+  "short_name": "Barak Bazar",
+  "description": "Hailakandi, Sribhumi & Cachar Local App",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "LOGO%20PNG.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "LOGO%20PNG.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
