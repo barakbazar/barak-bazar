@@ -15,9 +15,10 @@
     gtag('config', 'G-XXXXXXXXXX');
   </script>
 
-  <!-- ব্রাউজার ও মোবাইলের হোম স্ক্রিন অ্যাপ আইকন (DP) -->
+  <!-- ব্রাউজার, হোম স্ক্রিন আইকন ও PWA Install সাপোর্ট -->
   <link rel="icon" href="LOGO%20PNG.png" type="image/png">
   <link rel="apple-touch-icon" href="LOGO%20PNG.png">
+  <link rel="manifest" href="manifest.json">
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
@@ -720,6 +721,13 @@
       } else {
         window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
       }
+    }
+
+    /* PWA Service Worker রেজিস্ট্রেশন (Install অপশনের জন্য) */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
     }
   </script>
 </body>
