@@ -25,8 +25,8 @@
     body { background: #f0f2f5; color: #1e293b; padding-bottom: 78px; }
     .app-container { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 18px rgba(0,0,0,0.08); }
 
-    /* মোবাইল লগইন পপআপ (Login Modal) */
-    .login-overlay {
+    /* পপআপ মডাল (Login ও Free Post) */
+    .modal-overlay {
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.72);
@@ -34,39 +34,58 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
+      overflow-y: auto;
     }
-    .login-box {
+    .modal-box {
       background: #fff;
       width: 100%;
-      max-width: 360px;
+      max-width: 380px;
       border-radius: 16px;
-      padding: 22px 18px;
+      padding: 20px 18px;
       text-align: center;
       box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: #f1f5f9;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: bold;
+      color: #475569;
+      cursor: pointer;
     }
     .login-logo {
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       object-fit: cover;
       border: 2.5px solid #0f766e;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-    .login-box h2 { font-size: 18px; color: #0f766e; margin-bottom: 4px; }
-    .login-box p { font-size: 12.5px; color: #475569; margin-bottom: 14px; line-height: 1.4; }
-    .login-input, .login-select {
+    .modal-box h2 { font-size: 17.5px; color: #0f766e; margin-bottom: 4px; }
+    .modal-box p { font-size: 12.5px; color: #475569; margin-bottom: 12px; line-height: 1.4; }
+    .form-input, .form-select, .form-textarea {
       width: 100%;
-      padding: 11px 12px;
-      margin-bottom: 10px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
       border: 1.5px solid #cbd5e1;
       border-radius: 9px;
       font-size: 13.5px;
       outline: none;
       background: #f8fafc;
     }
-    .login-input:focus, .login-select:focus { border-color: #0f766e; background: #fff; }
-    .login-submit {
+    .form-textarea { resize: vertical; min-height: 70px; font-family: Arial, sans-serif; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: #0f766e; background: #fff; }
+    .form-submit {
       width: 100%;
       background: #0f766e;
       color: #fff;
@@ -78,11 +97,22 @@
       cursor: pointer;
       margin-top: 4px;
     }
-    .login-error {
+    .form-error {
       color: #dc2626;
       font-size: 12px;
       margin-bottom: 8px;
       display: none;
+    }
+    .form-success {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #166534;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+      display: none;
+      margin-top: 8px;
     }
     .login-skip {
       background: none;
@@ -157,12 +187,13 @@
     .post-btn {
       background: #facc15;
       color: #0f172a;
-      text-decoration: none;
+      border: none;
       padding: 7px 11px;
       border-radius: 20px;
       font-size: 12px;
       font-weight: bold;
       white-space: nowrap;
+      cursor: pointer;
       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
 
@@ -171,7 +202,7 @@
     .filter-btn { flex: 1; white-space: nowrap; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; }
     .filter-btn.active { background: #0f766e; color: #fff; border-color: #0f766e; }
 
-    /* এক লাইনের চলমান বিজ্ঞাপন (Running Ad Ticker) */
+    /* এক লাইনের চলমান বিজ্ঞাপন */
     .ad-ticker-wrap {
       display: flex;
       align-items: center;
@@ -252,14 +283,14 @@
     .tags-row { display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
     .tag { display: inline-block; background: #ccfbf1; color: #0f766e; font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: bold; }
     .tag-red { background: #fee2e2; color: #b91c1c; }
-    .dist-tag { display: inline-block; background: #e2e8f0; color: #334155; font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: bold; }
+    .dist-tag { display: inline-block; background: #e2e8f0; color: #334155; font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: bold; text-transform: capitalize; }
     .empty-msg { display: none; text-align: center; padding: 24px 10px; color: #64748b; font-size: 13px; }
 
-    /* হোয়াটসঅ্যাপ পোস্ট ও শেয়ার বক্স */
+    /* পোস্ট ও শেয়ার বক্স */
     .cta-box { background: #fefce8; border: 1.5px solid #fde047; border-radius: 12px; padding: 14px; margin: 14px 0; text-align: center; }
     .cta-box h3 { font-size: 14.5px; color: #854d0e; margin-bottom: 5px; }
     .cta-box p { font-size: 12.5px; color: #713f12; margin-bottom: 10px; line-height: 1.4; }
-    .cta-btn { display: inline-block; background: #16a34a; color: #fff; text-decoration: none; padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: bold; }
+    .cta-btn { display: inline-block; background: #16a34a; color: #fff; text-decoration: none; border: none; padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; }
 
     .share-strip { background: #f1f5f9; border-radius: 10px; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
     .share-strip p { font-size: 12px; color: #475569; line-height: 1.35; }
@@ -291,21 +322,54 @@
 <body>
 
   <!-- মোবাইল লগইন পপআপ -->
-  <div id="loginModal" class="login-overlay">
-    <div class="login-box">
+  <div id="loginModal" class="modal-overlay">
+    <div class="modal-box">
       <img src="LOGO%20PNG.png" alt="Barak Bazar" class="login-logo" onerror="this.style.display='none'">
       <h2>Barak Bazar-এ স্বাগতম!</h2>
       <p>আপনার নাম ও মোবাইল নম্বর দিয়ে ফ্রি জয়েন করুন</p>
-      <div id="loginError" class="login-error">সঠিক নাম ও ১০ সংখ্যার মোবাইল নম্বর দিন।</div>
-      <input type="text" id="userName" class="login-input" placeholder="আপনার নাম লিখুন">
-      <input type="tel" id="userPhone" class="login-input" placeholder="১০ সংখ্যার মোবাইল নম্বর" maxlength="10">
-      <select id="userDistrict" class="login-select">
+      <div id="loginError" class="form-error">সঠিক নাম ও ১০ সংখ্যার মোবাইল নম্বর দিন।</div>
+      <input type="text" id="userName" class="form-input" placeholder="আপনার নাম লিখুন">
+      <input type="tel" id="userPhone" class="form-input" placeholder="১০ সংখ্যার মোবাইল নম্বর" maxlength="10">
+      <select id="userDistrict" class="form-select">
         <option value="hailakandi">জেলা: Hailakandi (হাইলাকান্দি)</option>
         <option value="sribhumi">জেলা: Sribhumi (শ্রীভূমি)</option>
         <option value="cachar">জেলা: Cachar (কাছাড়)</option>
       </select>
-      <button class="login-submit" onclick="submitLogin()">জয়েন করুন / প্রবেশ করুন</button>
+      <button class="form-submit" onclick="submitLogin()">জয়েন করুন / প্রবেশ করুন</button>
       <button class="login-skip" onclick="skipLogin()">পরে করব (Skip করুন)</button>
+    </div>
+  </div>
+
+  <!-- ফ্রি পোস্ট / অ্যাড জমা দেওয়ার পপআপ -->
+  <div id="postModal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closePostModal()">×</button>
+      <h2>📢 ফ্রি পোস্ট / অ্যাড দিন</h2>
+      <p>তথ্যগুলো পূরণ করে পাঠান। অ্যাডমিন যাচাই (Allow) করলেই পোস্টটি অ্যাপে দেখাবে।</p>
+      <div id="postError" class="form-error">অনুগ্রহ করে সব তথ্য এবং সঠিক ১০ সংখ্যার মোবাইল নম্বর দিন।</div>
+      <div id="postFormFields">
+        <select id="postCategory" class="form-select">
+          <option value="services">Category: Mistri & Services (মিস্ত্রি ও সার্ভিস)</option>
+          <option value="cars">Category: Car & Auto Rent (ভাড়ার গাড়ি)</option>
+          <option value="market">Category: Buy, Sell & Rent (কেনাবেচা ও ভাড়া)</option>
+          <option value="jobs">Category: Jobs & Tutors (কাজের খবর ও টিউটর)</option>
+        </select>
+        <input type="text" id="postTag" class="form-input" placeholder="ধরন (যেমন: Auto Rent / Electrician / For Sale)">
+        <input type="text" id="postTitle" class="form-input" placeholder="নাম বা শিরোনাম (যেমন: রফিকুল ইসলাম - অটো রিজার্ভ)">
+        <select id="postDistrict" class="form-select">
+          <option value="hailakandi">জেলা: Hailakandi (হাইলাকান্দি)</option>
+          <option value="sribhumi">জেলা: Sribhumi (শ্রীভূমি)</option>
+          <option value="cachar">জেলা: Cachar (কাছাড়)</option>
+          <option value="all">জেলা: All Districts (সব জেলা)</option>
+        </select>
+        <textarea id="postDetails" class="form-textarea" placeholder="বিস্তারিত, এলাকা/বাজার ও ভাড়া বা দাম লিখুন..."></textarea>
+        <input type="tel" id="postPhone" class="form-input" placeholder="১০ সংখ্যার মোবাইল নম্বর" maxlength="10">
+        <button id="postSubmitBtn" class="form-submit" onclick="submitPost()">পোস্ট জমা দিন</button>
+      </div>
+      <div id="postSuccess" class="form-success">
+        ✅ <strong>ধন্যবাদ! আপনার পোস্টটি জমা হয়েছে।</strong><br>
+        অ্যাডমিন যাচাই করে <strong>Allow</strong> করলেই এটি বরাক বাজার অ্যাপে দেখাবে।
+      </div>
     </div>
   </div>
 
@@ -322,7 +386,7 @@
             <p>Hailakandi, Sribhumi & Cachar</p>
           </div>
         </div>
-        <a href="https://wa.me/919101312193?text=*Barak%20Bazar%20-%20Free%20Post%20Form*%0A%0A1.%20Category%20(Service%2FCar%2FBuy-Sell%2FJob)%3A%20%0A2.%20Name%20%2F%20Title%3A%20%0A3.%20District%20(Hailakandi%2FSribhumi%2FCachar)%3A%20%0A4.%20Area%20%2F%20Bazar%3A%20%0A5.%20Details%20%26%20Price%3A%20%0A6.%20Contact%20Number%3A%20" class="post-btn">+ Free Post</a>
+        <button class="post-btn" onclick="openPostModal()">+ Free Post</button>
       </header>
 
       <div class="filter-bar">
@@ -347,7 +411,6 @@
 
     <!-- ১. হোম পেজ -->
     <div id="home" class="page active">
-      <!-- লগইন করা ইউজারের নাম দেখানোর বার -->
       <div id="userWelcomeBar" class="user-welcome">
         <span id="welcomeText"></span>
         <button class="logout-btn" onclick="logoutUser()">Logout</button>
@@ -355,7 +418,7 @@
 
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Electrician, Car Rent, Bike, Tutor খুঁজুন..." oninput="runSearch()">
+        <input type="text" id="searchInput" placeholder="Electrician, Auto, Car Rent, Bike, Tutor খুঁজুন..." oninput="runSearch()">
       </div>
 
       <div id="search-results"></div>
@@ -416,9 +479,9 @@
         </div>
 
         <div class="cta-box">
-          <h3>আপনার Service বা Product Post করতে চান?</h3>
-          <p>নিচের বাটনে ক্লিক করে ফর্মটি পূরণ করে WhatsApp-এ পাঠান, আমরাই পোস্ট যুক্ত করে দেব।</p>
-          <a href="https://wa.me/919101312193?text=*Barak%20Bazar%20-%20Free%20Post%20Form*%0A%0A1.%20Category%20(Service%2FCar%2FBuy-Sell%2FJob)%3A%20%0A2.%20Name%20%2F%20Title%3A%20%0A3.%20District%20(Hailakandi%2FSribhumi%2FCachar)%3A%20%0A4.%20Area%20%2F%20Bazar%3A%20%0A5.%20Details%20%26%20Price%3A%20%0A6.%20Contact%20Number%3A%20" class="cta-btn">📲 WhatsApp-এ Free Post পাঠান</a>
+          <h3>আপনার Service, গাড়ি বা Product Post করতে চান?</h3>
+          <p>নিচের বাটনে ক্লিক করে সরাসরি অ্যাপ থেকেই ফ্রি পোস্ট জমা দিন।</p>
+          <button class="cta-btn" onclick="openPostModal()">📢 ফ্রি পোস্ট / অ্যাড জমা দিন</button>
         </div>
 
         <div class="share-strip">
@@ -426,7 +489,7 @@
           <button class="share-btn" onclick="shareApp()">Share করুন 📤</button>
         </div>
 
-        <!-- ওনার ও যোগাযোগ বক্স (শুধু WhatsApp) -->
+        <!-- ওনার ও যোগাযোগ বক্স -->
         <div class="owner-card">
           <span class="owner-badge">Founder & Owner</span>
           <h3>Saleh Ahmed Laskar</h3>
@@ -444,6 +507,7 @@
     <!-- ২. মিস্ত্রি ও সার্ভিস পেজ -->
     <div id="services" class="page">
       <div class="section-title">Mistri & Services • মিস্ত্রি ও সার্ভিস</div>
+      <div id="live-services"></div>
       <div class="card searchable" data-district="hailakandi">
         <div class="tags-row">
           <span class="tag">Electrician • ইলেকট্রিশিয়ান</span>
@@ -456,24 +520,13 @@
           <a href="https://wa.me/910000000000" class="btn btn-wa">WhatsApp</a>
         </div>
       </div>
-      <div class="card searchable" data-district="cachar">
-        <div class="tags-row">
-          <span class="tag">Plumber • প্লাম্বার</span>
-          <span class="dist-tag">Cachar</span>
-        </div>
-        <h3>Sample Plumbing Service (Silchar)</h3>
-        <p>Pipe Fitting, Water Motor ও Tank পরিষ্কার করার জন্য যোগাযোগ করুন।</p>
-        <div class="btn-row">
-          <a href="tel:+910000000000" class="btn btn-call">Call করুন</a>
-          <a href="https://wa.me/910000000000" class="btn btn-wa">WhatsApp</a>
-        </div>
-      </div>
       <p class="empty-msg">এই জেলায় এখনো কোনো Service যুক্ত হয়নি।</p>
     </div>
 
     <!-- ৩. ভাড়ার গাড়ি পেজ -->
     <div id="cars" class="page">
       <div class="section-title">Car & Auto Rent • ভাড়ার গাড়ি</div>
+      <div id="live-cars"></div>
       <div class="card searchable" data-district="sribhumi">
         <div class="tags-row">
           <span class="tag">Car Rent • গাড়ি ভাড়া</span>
@@ -492,6 +545,7 @@
     <!-- ৪. কেনাবেচা ও ভাড়া পেজ -->
     <div id="market" class="page">
       <div class="section-title">Buy, Sell & Rent • কেনাবেচা ও ভাড়া</div>
+      <div id="live-market"></div>
       <div class="card searchable" data-district="cachar">
         <div class="tags-row">
           <span class="tag">For Sale • বিক্রি হবে</span>
@@ -503,23 +557,13 @@
           <a href="tel:+910000000000" class="btn btn-call">Call / যোগাযোগ</a>
         </div>
       </div>
-      <div class="card searchable" data-district="hailakandi">
-        <div class="tags-row">
-          <span class="tag">For Rent • ভাড়া হবে</span>
-          <span class="dist-tag">Hailakandi</span>
-        </div>
-        <h3>Shop / Room ভাড়া হবে (Sample)</h3>
-        <p>Rent: ₹4,500/month | Location: Hailakandi Main Road।</p>
-        <div class="btn-row">
-          <a href="tel:+910000000000" class="btn btn-call">Call / যোগাযোগ</a>
-        </div>
-      </div>
       <p class="empty-msg">এই জেলায় এখনো কেনাবেচার কোনো Post নেই।</p>
     </div>
 
     <!-- ৫. কাজের খবর ও টিউটর পেজ -->
     <div id="jobs" class="page">
       <div class="section-title">Jobs & Tutors • কাজের খবর ও টিউটর</div>
+      <div id="live-jobs"></div>
       <div class="card searchable" data-district="all">
         <div class="tags-row">
           <span class="tag">Job • চাকরি</span>
@@ -529,17 +573,6 @@
         <p>Location: Hailakandi / Sribhumi / Cachar | Salary: আলোচনা সাপেক্ষে।</p>
         <div class="btn-row">
           <a href="tel:+910000000000" class="btn btn-call">Apply / Call করুন</a>
-        </div>
-      </div>
-      <div class="card searchable" data-district="hailakandi">
-        <div class="tags-row">
-          <span class="tag">Home Tutor • টিউটর</span>
-          <span class="dist-tag">Hailakandi</span>
-        </div>
-        <h3>Math & Science Home Tutor (Sample)</h3>
-        <p>Class 6–10 পর্যন্ত বাসায় গিয়ে পড়ানো হয়। Location: Hailakandi Town।</p>
-        <div class="btn-row">
-          <a href="tel:+910000000000" class="btn btn-call">Call করুন</a>
         </div>
       </div>
       <p class="empty-msg">এই জেলায় এখনো কোনো Job বা Tutor Post নেই।</p>
@@ -596,20 +629,116 @@
 
   <script>
     let currentDistrict = 'all';
-    const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzIZ4Wkr-NvTFE3XfKup-9uCQQvyvFRcR9guG7ZI3xN-Wwhe4MJfnSBYaxER3u21nQ5tQ/exec';
+    const USER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzIZ4Wkr-NvTFE3XfKup-9uCQQvyvFRcR9guG7ZI3xN-Wwhe4MJfnSBYaxER3u21nQ5tQ/exec';
+    const POSTS_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxjK09iKhthwLbveydI_-YFgyy817_5r4T86dmpl2kFHIEyrzR92YY7Pr-HE7QUc0zIHg/exec';
 
-    /* লগইন চেক ও পরিচালনা */
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text || '';
+      return div.innerHTML;
+    }
+
+    /* অ্যাপ লোড হলে লগইন চেক ও Allow করা পোস্ট লোড */
     window.addEventListener('DOMContentLoaded', () => {
       const savedUser = localStorage.getItem('barakBazarUser');
       const skipped = sessionStorage.getItem('barakBazarSkipped');
       if (savedUser) {
-        const user = JSON.parse(savedUser);
-        showWelcome(user);
+        showWelcome(JSON.parse(savedUser));
       } else if (!skipped) {
         document.getElementById('loginModal').style.display = 'flex';
       }
+      loadApprovedPosts();
     });
 
+    /* গুগল শিট থেকে Allow করা পোস্টগুলো লোড করা */
+    function loadApprovedPosts() {
+      fetch(POSTS_SHEET_URL)
+        .then(res => res.json())
+        .then(posts => {
+          if (!Array.isArray(posts)) return;
+          ['services', 'cars', 'market', 'jobs'].forEach(cat => {
+            const box = document.getElementById('live-' + cat);
+            if (box) box.innerHTML = '';
+          });
+          posts.reverse().forEach(post => {
+            const cat = ['services', 'cars', 'market', 'jobs'].includes(post.category) ? post.category : 'services';
+            const container = document.getElementById('live-' + cat);
+            if (!container) return;
+            const cleanPhone = String(post.phone || '').replace(/\D/g, '').slice(-10);
+            const card = document.createElement('div');
+            card.className = 'card searchable';
+            card.setAttribute('data-district', post.district || 'all');
+            card.innerHTML = `
+              <div class="tags-row">
+                <span class="tag">${escapeHtml(post.tag || 'Verified')}</span>
+                <span class="dist-tag">${escapeHtml(post.district || 'All')}</span>
+              </div>
+              <h3>${escapeHtml(post.title)}</h3>
+              <p>${escapeHtml(post.details)}</p>
+              <div class="btn-row">
+                <a href="tel:+91${cleanPhone}" class="btn btn-call">Call করুন</a>
+                <a href="https://wa.me/91${cleanPhone}" class="btn btn-wa">WhatsApp</a>
+              </div>
+            `;
+            container.appendChild(card);
+          });
+          applyFilter();
+        })
+        .catch(() => {});
+    }
+
+    /* ফ্রি পোস্ট মডাল খোলা ও বন্ধ করা */
+    function openPostModal() {
+      document.getElementById('postFormFields').style.display = 'block';
+      document.getElementById('postSuccess').style.display = 'none';
+      document.getElementById('postError').style.display = 'none';
+      document.getElementById('postSubmitBtn').disabled = false;
+      document.getElementById('postSubmitBtn').textContent = 'পোস্ট জমা দিন';
+      document.getElementById('postModal').style.display = 'flex';
+    }
+
+    function closePostModal() {
+      document.getElementById('postModal').style.display = 'none';
+    }
+
+    /* নতুন পোস্ট গুগল শিটে Pending হিসেবে পাঠানো */
+    function submitPost() {
+      const category = document.getElementById('postCategory').value;
+      const tag = document.getElementById('postTag').value.trim();
+      const title = document.getElementById('postTitle').value.trim();
+      const district = document.getElementById('postDistrict').value;
+      const details = document.getElementById('postDetails').value.trim();
+      const phone = document.getElementById('postPhone').value.trim();
+      const err = document.getElementById('postError');
+
+      if (!tag || !title || !details || !/^\d{10}$/.test(phone)) {
+        err.style.display = 'block';
+        return;
+      }
+      err.style.display = 'none';
+      const btn = document.getElementById('postSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'জমা হচ্ছে...';
+
+      fetch(POSTS_SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ category, tag, title, district, details, phone })
+      }).then(() => {
+        document.getElementById('postFormFields').style.display = 'none';
+        document.getElementById('postSuccess').style.display = 'block';
+        document.getElementById('postTag').value = '';
+        document.getElementById('postTitle').value = '';
+        document.getElementById('postDetails').value = '';
+        document.getElementById('postPhone').value = '';
+      }).catch(() => {
+        btn.disabled = false;
+        btn.textContent = 'পোস্ট জমা দিন';
+      });
+    }
+
+    /* ইউজার লগইন */
     function submitLogin() {
       const name = document.getElementById('userName').value.trim();
       const phone = document.getElementById('userPhone').value.trim();
@@ -624,8 +753,7 @@
       const user = { name, phone, district };
       localStorage.setItem('barakBazarUser', JSON.stringify(user));
 
-      /* গুগল শিটে ইউজার ডেটা পাঠানো */
-      fetch(SHEET_URL, {
+      fetch(USER_SHEET_URL, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain' },
@@ -643,7 +771,7 @@
 
     function showWelcome(user) {
       const bar = document.getElementById('userWelcomeBar');
-      document.getElementById('welcomeText').innerHTML = `👋 স্বাগতম, <strong>${user.name}</strong>`;
+      document.getElementById('welcomeText').innerHTML = `👋 স্বাগতম, <strong>${escapeHtml(user.name)}</strong>`;
       bar.style.display = 'flex';
     }
 
@@ -733,7 +861,7 @@
       }
     }
 
-    /* PWA Service Worker রেজিস্ট্রেশন (Install অপশনের জন্য) */
+    /* PWA Service Worker রেজিস্ট্রেশন */
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js');
