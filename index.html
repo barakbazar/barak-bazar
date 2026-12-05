@@ -71,6 +71,17 @@
       border: 2.5px solid #0f766e;
       margin-bottom: 8px;
     }
+    .offer-pill {
+      display: inline-block;
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1px solid #fde047;
+      font-size: 11.5px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
     .modal-box h2 { font-size: 17.5px; color: #0f766e; margin-bottom: 4px; }
     .modal-box p { font-size: 12.5px; color: #475569; margin-bottom: 12px; line-height: 1.4; }
     .form-input, .form-select, .form-textarea {
@@ -239,7 +250,7 @@
       font-size: 12.5px;
       font-weight: bold;
       color: #854d0e;
-      animation: tickerMove 20s linear infinite;
+      animation: tickerMove 22s linear infinite;
     }
     .ad-ticker-wrap:hover .ad-ticker-text,
     .ad-ticker-wrap:active .ad-ticker-text {
@@ -340,35 +351,37 @@
     </div>
   </div>
 
-  <!-- ফ্রি পোস্ট / অ্যাড জমা দেওয়ার পপআপ -->
+  <!-- ফ্রি পোস্ট / Running Ticker Ad জমা দেওয়ার পপআপ -->
   <div id="postModal" class="modal-overlay">
     <div class="modal-box">
       <button class="modal-close" onclick="closePostModal()">×</button>
-      <h2>📢 ফ্রি পোস্ট / অ্যাড দিন</h2>
-      <p>তথ্যগুলো পূরণ করে পাঠান। অ্যাডমিন যাচাই (Allow) করলেই পোস্টটি অ্যাপে দেখাবে।</p>
+      <span class="offer-pill">🎉 লঞ্চ অফার: ১৫ই আগস্ট ২০২৭ পর্যন্ত অ্যাড একদম ফ্রি!</span>
+      <h2>📢 ফ্রি পোস্ট / বিজ্ঞাপন দিন</h2>
+      <p>তথ্যগুলো পূরণ করে পাঠান। অ্যাডমিন যাচাই (Allow) করলেই এটি অ্যাপে লাইভ হবে।</p>
       <div id="postError" class="form-error">অনুগ্রহ করে সব তথ্য এবং সঠিক ১০ সংখ্যার মোবাইল নম্বর দিন।</div>
       <div id="postFormFields">
-        <select id="postCategory" class="form-select">
-          <option value="services">Category: Mistri & Services (মিস্ত্রি ও সার্ভিস)</option>
-          <option value="cars">Category: Car & Auto Rent (ভাড়ার গাড়ি)</option>
-          <option value="market">Category: Buy, Sell & Rent (কেনাবেচা ও ভাড়া)</option>
-          <option value="jobs">Category: Jobs & Tutors (কাজের খবর ও টিউটর)</option>
+        <select id="postCategory" class="form-select" onchange="toggleTickerHint()">
+          <option value="ticker">📢 Running Ticker Ad (চলমান বিজ্ঞাপন - ১৫ই আগস্ট ২০২৭ পর্যন্ত ফ্রি)</option>
+          <option value="services">🛠️ Mistri & Services (মিস্ত্রি ও সার্ভিস)</option>
+          <option value="cars">🚕 Car & Auto Rent (ভাড়ার গাড়ি)</option>
+          <option value="market">🛒 Buy, Sell & Rent (কেনাবেচা ও ভাড়া)</option>
+          <option value="jobs">💼 Jobs & Tutors (কাজের খবর ও টিউটর)</option>
         </select>
-        <input type="text" id="postTag" class="form-input" placeholder="ধরন (যেমন: Auto Rent / Electrician / For Sale)">
-        <input type="text" id="postTitle" class="form-input" placeholder="নাম বা শিরোনাম (যেমন: রফিকুল ইসলাম - অটো রিজার্ভ)">
+        <input type="text" id="postTag" class="form-input" placeholder="ধরন (যেমন: Shop Ad / School / Electrician)">
+        <input type="text" id="postTitle" class="form-input" placeholder="দোকান/প্রতিষ্ঠানের নাম ও ঠিকানা (যেমন: মা কালী বস্ত্রালয়, আলগাপুর)">
         <select id="postDistrict" class="form-select">
           <option value="hailakandi">জেলা: Hailakandi (হাইলাকান্দি)</option>
           <option value="sribhumi">জেলা: Sribhumi (শ্রীভূমি)</option>
           <option value="cachar">জেলা: Cachar (কাছাড়)</option>
           <option value="all">জেলা: All Districts (সব জেলা)</option>
         </select>
-        <textarea id="postDetails" class="form-textarea" placeholder="বিস্তারিত, এলাকা/বাজার ও ভাড়া বা দাম লিখুন..."></textarea>
+        <textarea id="postDetails" class="form-textarea" placeholder="অফার বা সংক্ষিপ্ত বিবরণ লিখুন (Ticker Ad-এর জন্য ১ লাইনে লিখুন)..."></textarea>
         <input type="tel" id="postPhone" class="form-input" placeholder="১০ সংখ্যার মোবাইল নম্বর" maxlength="10">
-        <button id="postSubmitBtn" class="form-submit" onclick="submitPost()">পোস্ট জমা দিন</button>
+        <button id="postSubmitBtn" class="form-submit" onclick="submitPost()">ফ্রি জমা দিন</button>
       </div>
       <div id="postSuccess" class="form-success">
-        ✅ <strong>ধন্যবাদ! আপনার পোস্টটি জমা হয়েছে।</strong><br>
-        অ্যাডমিন যাচাই করে <strong>Allow</strong> করলেই এটি বরাক বাজার অ্যাপে দেখাবে।
+        ✅ <strong>ধন্যবাদ! আপনার বিজ্ঞাপন/পোস্টটি জমা হয়েছে।</strong><br>
+        অ্যাডমিন যাচাই করে <strong>Allow</strong> করলেই এটি বরাক বাজার অ্যাপে লাইভ হয়ে যাবে।
       </div>
     </div>
   </div>
@@ -386,7 +399,7 @@
             <p>Hailakandi, Sribhumi & Cachar</p>
           </div>
         </div>
-        <button class="post-btn" onclick="openPostModal()">+ Free Post</button>
+        <button class="post-btn" onclick="openPostModal()">+ Free Ad</button>
       </header>
 
       <div class="filter-bar">
@@ -400,7 +413,7 @@
       <div class="ad-ticker-wrap">
         <span class="ad-ticker-badge">📢 AD</span>
         <div class="ad-ticker-track">
-          <div class="ad-ticker-text">
+          <div id="adTickerText" class="ad-ticker-text">
             🏫 HOLYHEART SCHOOL, North Narainpur
             <span class="ad-sep">★</span>
             📚 NEW STUDENT LIBRARY &amp; SPORTS, Algapur Bazar • Contact: <a href="tel:+919864084561">9864084561</a>
@@ -471,17 +484,17 @@
         <div class="section-title">Local Offers & Ads • অফার ও বিজ্ঞাপন</div>
         <div class="card" data-district="all">
           <div class="tags-row">
-            <span class="tag">Ad • বিজ্ঞাপন</span>
+            <span class="tag">🎉 ১৫ই আগস্ট ২০২৭ পর্যন্ত ফ্রি</span>
             <span class="dist-tag">All Districts</span>
           </div>
-          <h3>আপনার Shop বা Business-এর Ad এখানে দিন</h3>
-          <p>Hailakandi, Sribhumi ও Cachar-এর মানুষের কাছে আপনার দোকান বা Service পৌঁছে দিন খুব কম খরচে।</p>
+          <h3>আপনার Shop বা Business-এর Ad একদম ফ্রিতে দিন</h3>
+          <p>১৫ই আগস্ট ২০২৭ পর্যন্ত Hailakandi, Sribhumi ও Cachar-এর মানুষের কাছে আপনার দোকান বা Service-এর চলমান বিজ্ঞাপন দিন সম্পূর্ণ ফ্রিতে।</p>
         </div>
 
         <div class="cta-box">
-          <h3>আপনার Service, গাড়ি বা Product Post করতে চান?</h3>
-          <p>নিচের বাটনে ক্লিক করে সরাসরি অ্যাপ থেকেই ফ্রি পোস্ট জমা দিন।</p>
-          <button class="cta-btn" onclick="openPostModal()">📢 ফ্রি পোস্ট / অ্যাড জমা দিন</button>
+          <h3>আপনার দোকান, গাড়ি বা Service-এর ফ্রি Ad দিন</h3>
+          <p>নিচের বাটনে ক্লিক করে সরাসরি অ্যাপ থেকেই Running Ticker Ad বা ফ্রি পোস্ট জমা দিন।</p>
+          <button class="cta-btn" onclick="openPostModal()">📢 ফ্রি বিজ্ঞাপন / পোস্ট জমা দিন</button>
         </div>
 
         <div class="share-strip">
@@ -638,7 +651,7 @@
       return div.innerHTML;
     }
 
-    /* অ্যাপ লোড হলে লগইন চেক ও Allow করা পোস্ট লোড */
+    /* অ্যাপ লোড হলে লগইন চেক ও Allow করা পোস্ট এবং Ticker Ad লোড */
     window.addEventListener('DOMContentLoaded', () => {
       const savedUser = localStorage.getItem('barakBazarUser');
       const skipped = sessionStorage.getItem('barakBazarSkipped');
@@ -650,7 +663,20 @@
       loadApprovedPosts();
     });
 
-    /* গুগল শিট থেকে Allow করা পোস্টগুলো লোড করা */
+    function toggleTickerHint() {
+      const cat = document.getElementById('postCategory').value;
+      const titleInput = document.getElementById('postTitle');
+      const detailsInput = document.getElementById('postDetails');
+      if (cat === 'ticker') {
+        titleInput.placeholder = 'দোকান/প্রতিষ্ঠানের নাম ও ঠিকানা (যেমন: মা কালী বস্ত্রালয়, আলগাপুর)';
+        detailsInput.placeholder = 'অফার বা ১ লাইনের সংক্ষিপ্ত লেখা...';
+      } else {
+        titleInput.placeholder = 'নাম বা শিরোনাম (যেমন: রফিকুল ইসলাম - অটো সার্ভিস)';
+        detailsInput.placeholder = 'বিস্তারিত, এলাকা/বাজার ও ভাড়া বা দাম লিখুন...';
+      }
+    }
+
+    /* গুগল শিট থেকে Allow করা পোস্ট ও Running Ticker Ad লোড করা */
     function loadApprovedPosts() {
       fetch(POSTS_SHEET_URL)
         .then(res => res.json())
@@ -660,11 +686,29 @@
             const box = document.getElementById('live-' + cat);
             if (box) box.innerHTML = '';
           });
+
+          const tickerAds = [
+            '🏫 HOLYHEART SCHOOL, North Narainpur',
+            '📚 NEW STUDENT LIBRARY &amp; SPORTS, Algapur Bazar • Contact: <a href="tel:+919864084561">9864084561</a>'
+          ];
+
           posts.reverse().forEach(post => {
+            const cleanPhone = String(post.phone || '').replace(/\D/g, '').slice(-10);
+
+            /* Running Ticker Ad হলে ওপরের চলমান বিজ্ঞাপনে যুক্ত হবে */
+            if (post.category === 'ticker') {
+              let adLine = `📢 ${escapeHtml(post.title)}`;
+              if (post.details) adLine += ` — ${escapeHtml(post.details)}`;
+              if (cleanPhone.length === 10) {
+                adLine += ` • Contact: <a href="tel:+91${cleanPhone}">${cleanPhone}</a>`;
+              }
+              tickerAds.push(adLine);
+              return;
+            }
+
             const cat = ['services', 'cars', 'market', 'jobs'].includes(post.category) ? post.category : 'services';
             const container = document.getElementById('live-' + cat);
             if (!container) return;
-            const cleanPhone = String(post.phone || '').replace(/\D/g, '').slice(-10);
             const card = document.createElement('div');
             card.className = 'card searchable';
             card.setAttribute('data-district', post.district || 'all');
@@ -682,6 +726,14 @@
             `;
             container.appendChild(card);
           });
+
+          /* চলমান বিজ্ঞাপন আপডেট ও স্পিড অ্যাডজাস্ট */
+          const tickerEl = document.getElementById('adTickerText');
+          if (tickerEl) {
+            tickerEl.innerHTML = tickerAds.join(' <span class="ad-sep">★</span> ');
+            tickerEl.style.animationDuration = Math.max(22, tickerAds.length * 10) + 's';
+          }
+
           applyFilter();
         })
         .catch(() => {});
@@ -693,7 +745,8 @@
       document.getElementById('postSuccess').style.display = 'none';
       document.getElementById('postError').style.display = 'none';
       document.getElementById('postSubmitBtn').disabled = false;
-      document.getElementById('postSubmitBtn').textContent = 'পোস্ট জমা দিন';
+      document.getElementById('postSubmitBtn').textContent = 'ফ্রি জমা দিন';
+      toggleTickerHint();
       document.getElementById('postModal').style.display = 'flex';
     }
 
@@ -701,7 +754,7 @@
       document.getElementById('postModal').style.display = 'none';
     }
 
-    /* নতুন পোস্ট গুগল শিটে Pending হিসেবে পাঠানো */
+    /* নতুন পোস্ট / Ticker Ad গুগল শিটে Pending হিসেবে পাঠানো */
     function submitPost() {
       const category = document.getElementById('postCategory').value;
       const tag = document.getElementById('postTag').value.trim();
@@ -734,7 +787,7 @@
         document.getElementById('postPhone').value = '';
       }).catch(() => {
         btn.disabled = false;
-        btn.textContent = 'পোস্ট জমা দিন';
+        btn.textContent = 'ফ্রি জমা দিন';
       });
     }
 
