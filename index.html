@@ -596,6 +596,7 @@
 
   <script>
     let currentDistrict = 'all';
+    const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzIZ4Wkr-NvTFE3XfKup-9uCQQvyvFRcR9guG7ZI3xN-Wwhe4MJfnSBYaxER3u21nQ5tQ/exec';
 
     /* লগইন চেক ও পরিচালনা */
     window.addEventListener('DOMContentLoaded', () => {
@@ -622,6 +623,15 @@
       err.style.display = 'none';
       const user = { name, phone, district };
       localStorage.setItem('barakBazarUser', JSON.stringify(user));
+
+      /* গুগল শিটে ইউজার ডেটা পাঠানো */
+      fetch(SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(user)
+      }).catch(() => {});
+
       document.getElementById('loginModal').style.display = 'none';
       showWelcome(user);
     }
