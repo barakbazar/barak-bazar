@@ -25,7 +25,7 @@
     body { background: #f0f2f5; color: #1e293b; padding-bottom: 78px; }
     .app-container { max-width: 100%; width: 100%; margin: 0 auto; background: #fff; min-height: 100vh; }
 
-    /* পপআপ মডাল (Login ও Free Post) */
+    /* পপআপ মডাল (Login, Free Post ও Online Mart) */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -40,7 +40,7 @@
     .modal-box {
       background: #fff;
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       border-radius: 16px;
       padding: 20px 18px;
       text-align: center;
@@ -96,6 +96,23 @@
     }
     .form-textarea { resize: vertical; min-height: 70px; font-family: Arial, sans-serif; }
     .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: #0f766e; background: #fff; }
+    .file-label {
+      display: block;
+      text-align: left;
+      font-size: 12px;
+      font-weight: bold;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .img-preview {
+      width: 100%;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 9px;
+      display: none;
+      border: 1px solid #cbd5e1;
+    }
     .form-submit {
       width: 100%;
       background: #0f766e;
@@ -273,14 +290,84 @@
     .search-box input:focus { border-color: #0f766e; background: #fff; }
     .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 16px; color: #64748b; }
 
-    /* ৫টি মূল ক্যাটাগরি গ্রিড */
+    /* ক্যাটাগরি গ্রিড */
     .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
     .cat-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 10px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .cat-item.mart-highlight { background: #ecfdf5; border-color: #6ee7b7; }
     .cat-item.full { grid-column: span 2; background: #fef2f2; border-color: #fecaca; }
     .cat-item:active { transform: scale(0.98); }
     .cat-icon { font-size: 24px; flex-shrink: 0; }
     .cat-title { font-size: 13px; font-weight: bold; color: #0f172a; display: block; }
     .cat-sub { font-size: 11px; color: #475569; display: block; margin-top: 2px; }
+
+    /* Online Mart স্টাইল */
+    .mart-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .mart-add-btn {
+      background: #0f766e;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .mart-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .mart-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .mart-img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      background: #f1f5f9;
+    }
+    .mart-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .mart-price {
+      font-size: 16px;
+      font-weight: bold;
+      color: #0f766e;
+      margin: 4px 0;
+    }
+    .mart-title {
+      font-size: 13.5px;
+      font-weight: bold;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+    .mart-shop {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+    .mart-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
 
     /* ব্যানার ও কার্ড */
     .banner { background: linear-gradient(135deg, #0d9488, #115e59); color: #fff; padding: 15px; border-radius: 12px; margin-bottom: 16px; }
@@ -316,7 +403,7 @@
 
     /* বাটন */
     .btn-row { display: flex; gap: 8px; }
-    .btn { flex: 1; text-align: center; text-decoration: none; padding: 8px; border-radius: 7px; font-size: 13px; font-weight: bold; color: #fff; }
+    .btn { flex: 1; text-align: center; text-decoration: none; padding: 8px; border-radius: 7px; font-size: 12.5px; font-weight: bold; color: #fff; }
     .btn-call { background: #0f766e; }
     .btn-wa { background: #16a34a; }
     .btn-sos { background: #dc2626; }
@@ -324,24 +411,26 @@
     #search-results { display: none; }
 
     /* নিচের নেভিগেশন বার */
-    .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; max-width: 100%; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 30; }
-    .nav-btn { background: none; border: none; color: #64748b; font-size: 10.5px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; max-width: 100%; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 7px 0; z-index: 30; }
+    .nav-btn { background: none; border: none; color: #64748b; font-size: 10px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; }
     .nav-btn.active { color: #0f766e; }
-    .nav-icon { font-size: 18px; }
+    .nav-icon { font-size: 17px; }
 
     /* ল্যাপটপ ও ডেস্কটপ ফুলস্ক্রিন লেআউট */
     @media (min-width: 768px) {
       .page { padding: 20px 36px; }
       header { padding: 14px 36px; }
       .filter-bar { padding: 10px 36px; }
-      .cat-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
-      .cat-item.full { grid-column: span 4; }
+      .cat-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .cat-item.full { grid-column: span 3; }
+      .mart-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .mart-img { height: 180px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- মোবাইল লগইন পপআপ -->
+  <!-- ১. মোবাইল লগইন পপআপ -->
   <div id="loginModal" class="modal-overlay">
     <div class="modal-box">
       <img src="LOGO%20PNG.png" alt="Barak Bazar" class="login-logo" onerror="this.style.display='none'">
@@ -360,7 +449,7 @@
     </div>
   </div>
 
-  <!-- ফ্রি পোস্ট / Running Ticker Ad জমা দেওয়ার পপআপ -->
+  <!-- ২. ফ্রি পোস্ট / Running Ticker Ad জমা দেওয়ার পপআপ -->
   <div id="postModal" class="modal-overlay">
     <div class="modal-box">
       <button class="modal-close" onclick="closePostModal()">×</button>
@@ -391,6 +480,44 @@
       <div id="postSuccess" class="form-success">
         ✅ <strong>ধন্যবাদ! আপনার বিজ্ঞাপন/পোস্টটি জমা হয়েছে।</strong><br>
         অ্যাডমিন যাচাই করে <strong>Allow</strong> করলেই এটি বরাক বাজার অ্যাপে লাইভ হয়ে যাবে।
+      </div>
+    </div>
+  </div>
+
+  <!-- ৩. Online Mart-এ পণ্য যুক্ত করার পপআপ -->
+  <div id="martModal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeMartModal()">×</button>
+      <span class="offer-pill">🛍️ ১৫ই আগস্ট ২০২৭ পর্যন্ত পণ্য লিস্টিং ফ্রি!</span>
+      <h2>🛍️ Online Mart-এ পণ্য যুক্ত করুন</h2>
+      <p>পণ্যের ছবি ও তথ্য দিন। অ্যাডমিন Allow করলেই ক্রেতারা WhatsApp-এ অর্ডার করতে পারবেন।</p>
+      <div id="martError" class="form-error">সব তথ্য এবং সঠিক ১০ সংখ্যার মোবাইল নম্বর দিন।</div>
+      <div id="martFormFields">
+        <select id="martCategory" class="form-select">
+          <option value="Grocery">🌾 Grocery & Food (মুদি ও খাদ্য)</option>
+          <option value="Books & Sports">📚 Books & Sports (বই ও খেলাধুলা)</option>
+          <option value="Fashion">👕 Cloth & Fashion (জামাকাপড়)</option>
+          <option value="Electronics">📱 Mobile & Electronics</option>
+          <option value="Home & Kitchen">🏠 Home & Kitchen</option>
+          <option value="Other">📦 Other (অন্যান্য)</option>
+        </select>
+        <input type="text" id="martName" class="form-input" placeholder="পণ্যের নাম (যেমন: স্কুল ব্যাগ / চাল ৫ কেজি)">
+        <input type="number" id="martPrice" class="form-input" placeholder="দাম টাকায় (যেমন: 450)">
+        <input type="text" id="martShop" class="form-input" placeholder="দোকানের নাম ও বাজার (যেমন: নিউ স্টুডেন্ট লাইব্রেরি, আলগাপুর)">
+        <select id="martDistrict" class="form-select">
+          <option value="hailakandi">জেলা: Hailakandi (হাইলাকান্দি)</option>
+          <option value="sribhumi">জেলা: Sribhumi (শ্রীভূমি)</option>
+          <option value="cachar">জেলা: Cachar (কাছাড়)</option>
+        </select>
+        <input type="tel" id="martPhone" class="form-input" placeholder="দোকানের ১০ সংখ্যার WhatsApp নম্বর" maxlength="10">
+        <label class="file-label">📷 পণ্যের ছবি বাছাই করুন (ঐচ্ছিক):</label>
+        <input type="file" id="martImage" class="form-input" accept="image/*" onchange="previewMartImage(event)">
+        <img id="martImgPreview" class="img-preview" alt="Preview">
+        <button id="martSubmitBtn" class="form-submit" onclick="submitMartProduct()">পণ্য জমা দিন</button>
+      </div>
+      <div id="martSuccess" class="form-success">
+        ✅ <strong>ধন্যবাদ! আপনার পণ্যটি জমা হয়েছে।</strong><br>
+        অ্যাডমিন যাচাই করে <strong>Allow</strong> করলেই এটি Online Mart-এ লাইভ হয়ে যাবে।
       </div>
     </div>
   </div>
@@ -440,7 +567,7 @@
 
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Electrician, Auto, Car Rent, Bike, Tutor খুঁজুন..." oninput="runSearch()">
+        <input type="text" id="searchInput" placeholder="পণ্য, মিস্ত্রি, গাড়ি ভাড়া, দোকান বা চাকরি খুঁজুন..." oninput="runSearch()">
       </div>
 
       <div id="search-results"></div>
@@ -448,6 +575,13 @@
       <div id="home-main">
         <div class="section-title">Categories • ক্যাটাগরি বেছে নিন</div>
         <div class="cat-grid">
+          <div class="cat-item mart-highlight" onclick="switchTab('mart')">
+            <span class="cat-icon">🛍️</span>
+            <div>
+              <span class="cat-title">Online Mart</span>
+              <span class="cat-sub">দোকানের পণ্য ও অর্ডার</span>
+            </div>
+          </div>
           <div class="cat-item" onclick="switchTab('services')">
             <span class="cat-icon">🛠️</span>
             <div>
@@ -487,7 +621,7 @@
 
         <div class="banner">
           <h2>Welcome to Barak Bazar!</h2>
-          <p>হাইলাকান্দি, শ্রীভূমি ও কাছাড়ের Mistri, Car Rent, Buy & Sell আর Jobs—সব এখন এক অ্যাপে।</p>
+          <p>হাইলাকান্দি, শ্রীভূমি ও কাছাড়ের Online Mart, Mistri, Car Rent, Buy & Sell আর Jobs—সব এখন এক অ্যাপে।</p>
         </div>
 
         <div class="section-title">Local Offers & Ads • অফার ও বিজ্ঞাপন</div>
@@ -497,13 +631,16 @@
             <span class="dist-tag">All Districts</span>
           </div>
           <h3>আপনার Shop বা Business-এর Ad একদম ফ্রিতে দিন</h3>
-          <p>১৫ই আগস্ট ২০২৭ পর্যন্ত Hailakandi, Sribhumi ও Cachar-এর মানুষের কাছে আপনার দোকান বা Service-এর চলমান বিজ্ঞাপন দিন সম্পূর্ণ ফ্রিতে।</p>
+          <p>১৫ই আগস্ট ২০২৭ পর্যন্ত Hailakandi, Sribhumi ও Cachar-এর মানুষের কাছে আপনার দোকান, Online Mart পণ্য বা Service-এর বিজ্ঞাপন দিন সম্পূর্ণ ফ্রিতে।</p>
         </div>
 
         <div class="cta-box">
-          <h3>আপনার দোকান, গাড়ি বা Service-এর ফ্রি Ad দিন</h3>
-          <p>নিচের বাটনে ক্লিক করে সরাসরি অ্যাপ থেকেই Running Ticker Ad বা ফ্রি পোস্ট জমা দিন।</p>
-          <button class="cta-btn" onclick="openPostModal()">📢 ফ্রি বিজ্ঞাপন / পোস্ট জমা দিন</button>
+          <h3>আপনার দোকান, পণ্য বা Service-এর ফ্রি Ad দিন</h3>
+          <p>নিচের বাটনে ক্লিক করে সরাসরি অ্যাপ থেকেই Running Ticker Ad, ফ্রি পোস্ট বা Online Mart-এ পণ্য জমা দিন।</p>
+          <div class="btn-row" style="justify-content:center; flex-wrap:wrap;">
+            <button class="cta-btn" onclick="openPostModal()">📢 ফ্রি বিজ্ঞাপন দিন</button>
+            <button class="cta-btn" style="background:#0f766e;" onclick="openMartModal()">🛍️ পণ্য যুক্ত করুন</button>
+          </div>
         </div>
 
         <div class="share-strip">
@@ -526,7 +663,17 @@
       </div>
     </div>
 
-    <!-- ২. মিস্ত্রি ও সার্ভিস পেজ -->
+    <!-- ২. Online Mart পেজ -->
+    <div id="mart" class="page">
+      <div class="mart-top-bar">
+        <div class="section-title" style="margin:0;">🛍️ Online Mart • লোকাল শপিং</div>
+        <button class="mart-add-btn" onclick="openMartModal()">+ ফ্রি পণ্য যুক্ত করুন</button>
+      </div>
+      <div id="live-mart" class="mart-grid"></div>
+      <p id="mart-empty-msg" class="empty-msg" style="display:block;">এই জেলায় এখনো কোনো পণ্য যুক্ত হয়নি। ওপরের "+ ফ্রি পণ্য যুক্ত করুন" বাটনে ক্লিক করে প্রথম পণ্যটি দিন!</p>
+    </div>
+
+    <!-- ৩. মিস্ত্রি ও সার্ভিস পেজ -->
     <div id="services" class="page">
       <div class="section-title">Mistri & Services • মিস্ত্রি ও সার্ভিস</div>
       <div id="live-services"></div>
@@ -545,7 +692,7 @@
       <p class="empty-msg">এই জেলায় এখনো কোনো Service যুক্ত হয়নি।</p>
     </div>
 
-    <!-- ৩. ভাড়ার গাড়ি পেজ -->
+    <!-- ৪. ভাড়ার গাড়ি পেজ -->
     <div id="cars" class="page">
       <div class="section-title">Car & Auto Rent • ভাড়ার গাড়ি</div>
       <div id="live-cars"></div>
@@ -564,7 +711,7 @@
       <p class="empty-msg">এই জেলায় এখনো কোনো গাড়ির তথ্য যুক্ত হয়নি।</p>
     </div>
 
-    <!-- ৪. কেনাবেচা ও ভাড়া পেজ -->
+    <!-- ৫. কেনাবেচা ও ভাড়া পেজ -->
     <div id="market" class="page">
       <div class="section-title">Buy, Sell & Rent • কেনাবেচা ও ভাড়া</div>
       <div id="live-market"></div>
@@ -582,7 +729,7 @@
       <p class="empty-msg">এই জেলায় এখনো কেনাবেচার কোনো Post নেই।</p>
     </div>
 
-    <!-- ৫. কাজের খবর ও টিউটর পেজ -->
+    <!-- ৬. কাজের খবর ও টিউটর পেজ -->
     <div id="jobs" class="page">
       <div class="section-title">Jobs & Tutors • কাজের খবর ও টিউটর</div>
       <div id="live-jobs"></div>
@@ -600,7 +747,7 @@
       <p class="empty-msg">এই জেলায় এখনো কোনো Job বা Tutor Post নেই।</p>
     </div>
 
-    <!-- ৬. জরুরি নম্বর পেজ -->
+    <!-- ৭. জরুরি নম্বর পেজ -->
     <div id="emergency" class="page">
       <div class="section-title">Emergency Helpline • জরুরি নম্বর (Assam)</div>
       <div class="card" data-district="all">
@@ -634,6 +781,9 @@
       <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
         <span class="nav-icon">🏠</span>Home
       </button>
+      <button class="nav-btn" data-tab="mart" onclick="switchTab('mart')">
+        <span class="nav-icon">🛍️</span>Mart
+      </button>
       <button class="nav-btn" data-tab="services" onclick="switchTab('services')">
         <span class="nav-icon">🛠️</span>Service
       </button>
@@ -651,8 +801,10 @@
 
   <script>
     let currentDistrict = 'all';
-    const USER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzIZ4Wkr-NvTFE3XfKup-9uCQQvyvFRcR9guG7ZI3xN-Wwhe4MJfnSBYaxER3u21nQ5tQ/exec';
-    const POSTS_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxjK09iKhthwLbveydI_-YFgyy817_5r4T86dmpl2kFHIEyrzR92YY7Pr-HE7QUc0zIHg/exec';
+    let compressedMartImage = '';
+
+    /* একক Master Google Sheet Web App URL */
+    const MASTER_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwNbfuxWpDepdhe_ZfkqBpPTz-byXrjcsD7Rt8NS1TsXZjtmN0S7LiEiw4_Ehb1EkDJbg/exec';
 
     function escapeHtml(text) {
       const div = document.createElement('div');
@@ -660,7 +812,7 @@
       return div.innerHTML;
     }
 
-    /* অ্যাপ লোড হলে লগইন চেক ও Allow করা পোস্ট এবং Ticker Ad লোড */
+    /* অ্যাপ লোড হলে লগইন চেক ও ডেটা লোড */
     window.addEventListener('DOMContentLoaded', () => {
       const savedUser = localStorage.getItem('barakBazarUser');
       const skipped = sessionStorage.getItem('barakBazarSkipped');
@@ -669,7 +821,7 @@
       } else if (!skipped) {
         document.getElementById('loginModal').style.display = 'flex';
       }
-      loadApprovedPosts();
+      loadAllData();
     });
 
     function toggleTickerHint() {
@@ -685,12 +837,14 @@
       }
     }
 
-    /* গুগল শিট থেকে Allow করা পোস্ট ও Running Ticker Ad লোড করা */
-    function loadApprovedPosts() {
-      fetch(POSTS_SHEET_URL)
+    /* গুগল শিট থেকে Allow করা পোস্ট, Ticker Ad এবং Online Mart পণ্য লোড */
+    function loadAllData() {
+      fetch(MASTER_SHEET_URL)
         .then(res => res.json())
-        .then(posts => {
-          if (!Array.isArray(posts)) return;
+        .then(data => {
+          const posts = Array.isArray(data.posts) ? data.posts : [];
+          const martItems = Array.isArray(data.mart) ? data.mart : [];
+
           ['services', 'cars', 'market', 'jobs'].forEach(cat => {
             const box = document.getElementById('live-' + cat);
             if (box) box.innerHTML = '';
@@ -704,7 +858,6 @@
           posts.reverse().forEach(post => {
             const cleanPhone = String(post.phone || '').replace(/\D/g, '').slice(-10);
 
-            /* Running Ticker Ad হলে ওপরের চলমান বিজ্ঞাপনে যুক্ত হবে */
             if (post.category === 'ticker') {
               let adLine = `📢 ${escapeHtml(post.title)}`;
               if (post.details) adLine += ` — ${escapeHtml(post.details)}`;
@@ -736,16 +889,133 @@
             container.appendChild(card);
           });
 
-          /* চলমান বিজ্ঞাপন আপডেট ও স্পিড অ্যাডজাস্ট */
           const tickerEl = document.getElementById('adTickerText');
           if (tickerEl) {
             tickerEl.innerHTML = tickerAds.join(' <span class="ad-sep">★</span> ');
             tickerEl.style.animationDuration = Math.max(22, tickerAds.length * 10) + 's';
           }
 
+          /* Online Mart পণ্য লোড */
+          const martBox = document.getElementById('live-mart');
+          martBox.innerHTML = '';
+          martItems.reverse().forEach(item => {
+            const cleanPhone = String(item.phone || '').replace(/\D/g, '').slice(-10);
+            const imgSrc = item.image || 'LOGO%20PNG.png';
+            const waText = encodeURIComponent(
+              `নমস্কার! Barak Bazar Online Mart থেকে অর্ডার করতে চাই:\nপণ্য: ${item.name}\nদাম: ₹${item.price}\nদোকান: ${item.shop}`
+            );
+            const card = document.createElement('div');
+            card.className = 'mart-card searchable';
+            card.setAttribute('data-district', item.district || 'all');
+            card.innerHTML = `
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.name)}" class="mart-img" onerror="this.src='LOGO%20PNG.png'">
+              <div class="mart-body">
+                <div class="tags-row">
+                  <span class="tag">${escapeHtml(item.category || 'Mart')}</span>
+                  <span class="dist-tag">${escapeHtml(item.district || 'All')}</span>
+                </div>
+                <div class="mart-title">${escapeHtml(item.name)}</div>
+                <div class="mart-price">₹${escapeHtml(String(item.price || '0'))}</div>
+                <div class="mart-shop">🏪 ${escapeHtml(item.shop)}</div>
+                <div class="mart-actions">
+                  <a href="https://wa.me/91${cleanPhone}?text=${waText}" class="btn btn-wa">💬 WhatsApp অর্ডার</a>
+                  <a href="tel:+91${cleanPhone}" class="btn btn-call">📞 Call করুন</a>
+                </div>
+              </div>
+            `;
+            martBox.appendChild(card);
+          });
+
           applyFilter();
         })
         .catch(() => {});
+    }
+
+    /* Online Mart মডাল ও ছবি কম্প্রেশন */
+    function openMartModal() {
+      document.getElementById('martFormFields').style.display = 'block';
+      document.getElementById('martSuccess').style.display = 'none';
+      document.getElementById('martError').style.display = 'none';
+      document.getElementById('martSubmitBtn').disabled = false;
+      document.getElementById('martSubmitBtn').textContent = 'পণ্য জমা দিন';
+      document.getElementById('martImgPreview').style.display = 'none';
+      document.getElementById('martImage').value = '';
+      compressedMartImage = '';
+      document.getElementById('martModal').style.display = 'flex';
+    }
+
+    function closeMartModal() {
+      document.getElementById('martModal').style.display = 'none';
+    }
+
+    function previewMartImage(event) {
+      const file = event.target.files[0];
+      if (!file) { compressedMartImage = ''; return; }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 600;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          compressedMartImage = canvas.toDataURL('image/jpeg', 0.72);
+          const prev = document.getElementById('martImgPreview');
+          prev.src = compressedMartImage;
+          prev.style.display = 'block';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitMartProduct() {
+      const category = document.getElementById('martCategory').value;
+      const name = document.getElementById('martName').value.trim();
+      const price = document.getElementById('martPrice').value.trim();
+      const shop = document.getElementById('martShop').value.trim();
+      const district = document.getElementById('martDistrict').value;
+      const phone = document.getElementById('martPhone').value.trim();
+      const err = document.getElementById('martError');
+
+      if (!name || !price || !shop || !/^\d{10}$/.test(phone)) {
+        err.style.display = 'block';
+        return;
+      }
+      err.style.display = 'none';
+      const btn = document.getElementById('martSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'আপলোড হচ্ছে...';
+
+      fetch(MASTER_SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({
+          type: 'mart',
+          category,
+          name,
+          price,
+          shop,
+          district,
+          phone,
+          imageBase64: compressedMartImage
+        })
+      }).then(() => {
+        document.getElementById('martFormFields').style.display = 'none';
+        document.getElementById('martSuccess').style.display = 'block';
+        document.getElementById('martName').value = '';
+        document.getElementById('martPrice').value = '';
+        document.getElementById('martShop').value = '';
+        document.getElementById('martPhone').value = '';
+        compressedMartImage = '';
+      }).catch(() => {
+        btn.disabled = false;
+        btn.textContent = 'পণ্য জমা দিন';
+      });
     }
 
     /* ফ্রি পোস্ট মডাল খোলা ও বন্ধ করা */
@@ -763,7 +1033,7 @@
       document.getElementById('postModal').style.display = 'none';
     }
 
-    /* নতুন পোস্ট / Ticker Ad গুগল শিটে Pending হিসেবে পাঠানো */
+    /* নতুন পোস্ট / Ticker Ad পাঠানো */
     function submitPost() {
       const category = document.getElementById('postCategory').value;
       const tag = document.getElementById('postTag').value.trim();
@@ -782,11 +1052,11 @@
       btn.disabled = true;
       btn.textContent = 'জমা হচ্ছে...';
 
-      fetch(POSTS_SHEET_URL, {
+      fetch(MASTER_SHEET_URL, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain' },
-        body: JSON.stringify({ category, tag, title, district, details, phone })
+        body: JSON.stringify({ type: 'post', category, tag, title, district, details, phone })
       }).then(() => {
         document.getElementById('postFormFields').style.display = 'none';
         document.getElementById('postSuccess').style.display = 'block';
@@ -812,10 +1082,10 @@
         return;
       }
       err.style.display = 'none';
-      const user = { name, phone, district };
+      const user = { type: 'user', name, phone, district };
       localStorage.setItem('barakBazarUser', JSON.stringify(user));
 
-      fetch(USER_SHEET_URL, {
+      fetch(MASTER_SHEET_URL, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain' },
@@ -864,12 +1134,12 @@
     function applyFilter() {
       document.querySelectorAll('.page').forEach(page => {
         if (page.id === 'home' || page.id === 'emergency') return;
-        const cards = page.querySelectorAll('.card');
+        const cards = page.querySelectorAll('.card, .mart-card');
         let visibleCount = 0;
         cards.forEach(card => {
           const cardDist = card.getAttribute('data-district');
           if (currentDistrict === 'all' || cardDist === 'all' || cardDist === currentDistrict) {
-            card.style.display = 'block';
+            card.style.display = card.classList.contains('mart-card') ? 'flex' : 'block';
             visibleCount++;
           } else {
             card.style.display = 'none';
@@ -902,7 +1172,8 @@
         const distMatch = (currentDistrict === 'all' || cardDist === 'all' || cardDist === currentDistrict);
         if (distMatch && card.innerText.toLowerCase().includes(query)) {
           const clone = card.cloneNode(true);
-          clone.style.display = 'block';
+          clone.style.display = clone.classList.contains('mart-card') ? 'flex' : 'block';
+          clone.style.marginBottom = '11px';
           resultsBox.appendChild(clone);
           found++;
         }
@@ -917,7 +1188,8 @@
       const url = 'https://barakbazar.github.io/barak-bazar/';
       const text = `🛍️ *Barak Bazar • বরাক বাজার* — এখন আপনার মোবাইলে!
 
-*হাইলাকান্দি, শ্রীভূমি ও কাছাড়ের* সব দরকারি তথ্য এখন এক অ্যাপেই:
+*হাইলাকান্দি, শ্রীভূমি ও কাছাড়ের* সব দরকারি তথ্য ও Online Mart এখন এক অ্যাপেই:
+🛍️ Online Mart (দোকানের পণ্য ও WhatsApp অর্ডার)
 🛠️ মিস্ত্রি ও লোকাল সার্ভিস
 🚕 ভাড়ার অটো ও গাড়ি (Car & Auto Rent)
 🛒 কেনাবেচা ও ঘর/দোকান ভাড়া
@@ -925,8 +1197,7 @@
 🚑 জরুরি হেল্পলাইন (108, 112, 101, 104)
 
 📢 *দোকানদার ও ব্যবসায়ীদের জন্য দারুণ সুযোগ!*
-🎉 *স্পেশাল লঞ্চ অফার:* আগামী *১৫ই আগস্ট ২০২৭ পর্যন্ত* আপনার দোকান, স্কুল, কোচিং বা সার্ভিসের Running Ticker Ad ও পোস্ট *১০০% ফ্রি!*
-✅ অ্যাপের "+ Free Ad" বাটনে ক্লিক করে নিজেই বিজ্ঞাপন দিন।
+🎉 *স্পেশাল লঞ্চ অফার:* আগামী *১৫ই আগস্ট ২০২৭ পর্যন্ত* আপনার দোকান, পণ্য বা সার্ভিসের বিজ্ঞাপন *১০০% ফ্রি!*
 
 👇 *এখনই অ্যাপটি খুলুন ও হোম স্ক্রিনে ইনস্টল করে রাখুন:*
 ${url}
