@@ -23,7 +23,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
     body { background: #f0f2f5; color: #1e293b; padding-bottom: 78px; }
-    .app-container { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 18px rgba(0,0,0,0.08); }
+    .app-container { max-width: 100%; width: 100%; margin: 0 auto; background: #fff; min-height: 100vh; }
 
     /* পপআপ মডাল (Login ও Free Post) */
     .modal-overlay {
@@ -40,7 +40,7 @@
     .modal-box {
       background: #fff;
       width: 100%;
-      max-width: 380px;
+      max-width: 400px;
       border-radius: 16px;
       padding: 20px 18px;
       text-align: center;
@@ -324,10 +324,19 @@
     #search-results { display: none; }
 
     /* নিচের নেভিগেশন বার */
-    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 30; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; max-width: 100%; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 30; }
     .nav-btn { background: none; border: none; color: #64748b; font-size: 10.5px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
     .nav-btn.active { color: #0f766e; }
     .nav-icon { font-size: 18px; }
+
+    /* ল্যাপটপ ও ডেস্কটপ ফুলস্ক্রিন লেআউট */
+    @media (min-width: 768px) {
+      .page { padding: 20px 36px; }
+      header { padding: 14px 36px; }
+      .filter-bar { padding: 10px 36px; }
+      .cat-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      .cat-item.full { grid-column: span 4; }
+    }
   </style>
 </head>
 <body>
@@ -903,7 +912,8 @@
         resultsBox.innerHTML += '<p class="empty-msg" style="display:block;">কোনো ফলাফল পাওয়া যায়নি।</p>';
       }
     }
-function shareApp() {
+
+    function shareApp() {
       const url = 'https://barakbazar.github.io/barak-bazar/';
       const text = `🛍️ *Barak Bazar • বরাক বাজার* — এখন আপনার মোবাইলে!
 
@@ -930,3 +940,13 @@ ${url}
         window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
       }
     }
+
+    /* PWA Service Worker রেজিস্ট্রেশন */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
