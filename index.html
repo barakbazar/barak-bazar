@@ -230,6 +230,32 @@
     .filter-btn { flex: 1; white-space: nowrap; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; }
     .filter-btn.active { background: #0f766e; color: #fff; border-color: #0f766e; }
 
+    /* Online Mart ক্যাটাগরি ফিল্টার বার */
+    .mart-cat-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: thin;
+    }
+    .mart-cat-btn {
+      white-space: nowrap;
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .mart-cat-btn.active {
+      background: #0f766e;
+      color: #fff;
+      border-color: #0f766e;
+    }
+
     /* এক লাইনের চলমান বিজ্ঞাপন */
     .ad-ticker-wrap {
       display: flex;
@@ -306,7 +332,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
     .mart-add-btn {
@@ -669,8 +695,20 @@
         <div class="section-title" style="margin:0;">🛍️ Online Mart • লোকাল শপিং</div>
         <button class="mart-add-btn" onclick="openMartModal()">+ ফ্রি পণ্য যুক্ত করুন</button>
       </div>
+
+      <!-- Online Mart ক্যাটাগরি ফিল্টার -->
+      <div class="mart-cat-bar" id="martCatBar">
+        <button class="mart-cat-btn active" data-mcat="all" onclick="selectMartCategory('all', this)">All • সব</button>
+        <button class="mart-cat-btn" data-mcat="Grocery" onclick="selectMartCategory('Grocery', this)">🌾 Grocery</button>
+        <button class="mart-cat-btn" data-mcat="Books & Sports" onclick="selectMartCategory('Books & Sports', this)">📚 Books & Sports</button>
+        <button class="mart-cat-btn" data-mcat="Fashion" onclick="selectMartCategory('Fashion', this)">👕 Fashion</button>
+        <button class="mart-cat-btn" data-mcat="Electronics" onclick="selectMartCategory('Electronics', this)">📱 Electronics</button>
+        <button class="mart-cat-btn" data-mcat="Home & Kitchen" onclick="selectMartCategory('Home & Kitchen', this)">🏠 Home & Kitchen</button>
+        <button class="mart-cat-btn" data-mcat="Other" onclick="selectMartCategory('Other', this)">📦 Other</button>
+      </div>
+
       <div id="live-mart" class="mart-grid"></div>
-      <p id="mart-empty-msg" class="empty-msg" style="display:block;">এই জেলায় এখনো কোনো পণ্য যুক্ত হয়নি। ওপরের "+ ফ্রি পণ্য যুক্ত করুন" বাটনে ক্লিক করে প্রথম পণ্যটি দিন!</p>
+      <p id="mart-empty-msg" class="empty-msg" style="display:block;">এই ফিল্টারে এখনো কোনো পণ্য যুক্ত হয়নি। ওপরের "+ ফ্রি পণ্য যুক্ত করুন" বাটনে ক্লিক করে প্রথম পণ্যটি দিন!</p>
     </div>
 
     <!-- ৩. মিস্ত্রি ও সার্ভিস পেজ -->
@@ -801,6 +839,7 @@
 
   <script>
     let currentDistrict = 'all';
+    let currentMartCategory = 'all';
     let compressedMartImage = '';
 
     /* একক Master Google Sheet Web App URL */
@@ -901,17 +940,19 @@
           martItems.reverse().forEach(item => {
             const cleanPhone = String(item.phone || '').replace(/\D/g, '').slice(-10);
             const imgSrc = item.image || 'LOGO%20PNG.png';
+            const itemCat = item.category || 'Other';
             const waText = encodeURIComponent(
               `নমস্কার! Barak Bazar Online Mart থেকে অর্ডার করতে চাই:\nপণ্য: ${item.name}\nদাম: ₹${item.price}\nদোকান: ${item.shop}`
             );
             const card = document.createElement('div');
             card.className = 'mart-card searchable';
             card.setAttribute('data-district', item.district || 'all');
+            card.setAttribute('data-category', itemCat);
             card.innerHTML = `
               <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.name)}" class="mart-img" onerror="this.src='LOGO%20PNG.png'">
               <div class="mart-body">
                 <div class="tags-row">
-                  <span class="tag">${escapeHtml(item.category || 'Mart')}</span>
+                  <span class="tag">${escapeHtml(itemCat)}</span>
                   <span class="dist-tag">${escapeHtml(item.district || 'All')}</span>
                 </div>
                 <div class="mart-title">${escapeHtml(item.name)}</div>
@@ -1131,6 +1172,13 @@
       if (document.getElementById('searchInput').value.trim()) runSearch();
     }
 
+    function selectMartCategory(category, btn) {
+      currentMartCategory = category;
+      document.querySelectorAll('.mart-cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilter();
+    }
+
     function applyFilter() {
       document.querySelectorAll('.page').forEach(page => {
         if (page.id === 'home' || page.id === 'emergency') return;
@@ -1138,7 +1186,10 @@
         let visibleCount = 0;
         cards.forEach(card => {
           const cardDist = card.getAttribute('data-district');
-          if (currentDistrict === 'all' || cardDist === 'all' || cardDist === currentDistrict) {
+          const distMatch = (currentDistrict === 'all' || cardDist === 'all' || cardDist === currentDistrict);
+          const catMatch = (page.id !== 'mart') || (currentMartCategory === 'all' || card.getAttribute('data-category') === currentMartCategory);
+
+          if (distMatch && catMatch) {
             card.style.display = card.classList.contains('mart-card') ? 'flex' : 'block';
             visibleCount++;
           } else {
