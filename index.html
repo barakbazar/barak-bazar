@@ -903,23 +903,30 @@
         resultsBox.innerHTML += '<p class="empty-msg" style="display:block;">কোনো ফলাফল পাওয়া যায়নি।</p>';
       }
     }
-
-    function shareApp() {
+function shareApp() {
       const url = 'https://barakbazar.github.io/barak-bazar/';
-      const text = 'Barak Bazar - Hailakandi, Sribhumi & Cachar-er Local Service, Car Rent, Buy & Sell ar Jobs App: ' + url;
+      const text = `🛍️ *Barak Bazar • বরাক বাজার* — এখন আপনার মোবাইলে!
+
+*হাইলাকান্দি, শ্রীভূমি ও কাছাড়ের* সব দরকারি তথ্য এখন এক অ্যাপেই:
+🛠️ মিস্ত্রি ও লোকাল সার্ভিস
+🚕 ভাড়ার অটো ও গাড়ি (Car & Auto Rent)
+🛒 কেনাবেচা ও ঘর/দোকান ভাড়া
+💼 চাকরির খবর ও হোম টিউটর
+🚑 জরুরি হেল্পলাইন (108, 112, 101, 104)
+
+📢 *দোকানদার ও ব্যবসায়ীদের জন্য দারুণ সুযোগ!*
+🎉 *স্পেশাল লঞ্চ অফার:* আগামী *১৫ই আগস্ট ২০২৭ পর্যন্ত* আপনার দোকান, স্কুল, কোচিং বা সার্ভিসের Running Ticker Ad ও পোস্ট *১০০% ফ্রি!*
+✅ অ্যাপের "+ Free Ad" বাটনে ক্লিক করে নিজেই বিজ্ঞাপন দিন।
+
+👇 *এখনই অ্যাপটি খুলুন ও হোম স্ক্রিনে ইনস্টল করে রাখুন:*
+${url}
+
+💬 যেকোনো সাহায্যের জন্য WhatsApp: *9101312193*
+*(ভালো লাগলে আপনার WhatsApp স্ট্যাটাস ও গ্রুপে শেয়ার করুন 🙏)*`;
+
       if (navigator.share) {
-        navigator.share({ title: 'Barak Bazar', text: text, url: url });
+        navigator.share({ title: 'Barak Bazar • বরাক বাজার', text: text, url: url });
       } else {
         window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
       }
     }
-
-    /* PWA Service Worker রেজিস্ট্রেশন */
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js');
-      });
-    }
-  </script>
-</body>
-</html>
