@@ -388,6 +388,40 @@
       color: #64748b;
       margin-bottom: 8px;
     }
+    .qty-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 4px 6px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #0f172a;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .qty-val {
+      min-width: 18px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 13px;
+    }
     .mart-actions {
       margin-top: auto;
       display: flex;
@@ -429,7 +463,7 @@
 
     /* বাটন */
     .btn-row { display: flex; gap: 8px; }
-    .btn { flex: 1; text-align: center; text-decoration: none; padding: 8px; border-radius: 7px; font-size: 12.5px; font-weight: bold; color: #fff; }
+    .btn { flex: 1; text-align: center; text-decoration: none; padding: 8px; border-radius: 7px; font-size: 12.5px; font-weight: bold; color: #fff; cursor: pointer; border: none; }
     .btn-call { background: #0f766e; }
     .btn-wa { background: #16a34a; }
     .btn-sos { background: #dc2626; }
@@ -876,6 +910,37 @@
       }
     }
 
+    /* Online Mart কার্ডে পরিমাণ পরিবর্তন ও WhatsApp অর্ডার */
+    function changeMartQty(btn, delta) {
+      const card = btn.closest('.mart-card');
+      if (!card) return;
+      const qtyEl = card.querySelector('.qty-val');
+      const totalEl = card.querySelector('.mart-total-val');
+      const unitPrice = parseFloat(card.getAttribute('data-price')) || 0;
+      let qty = parseInt(qtyEl.textContent, 10) || 1;
+      qty = Math.max(1, qty + delta);
+      qtyEl.textContent = qty;
+      if (totalEl && unitPrice > 0) {
+        totalEl.textContent = `মোট: ₹${(unitPrice * qty).toLocaleString('en-IN')}`;
+      }
+    }
+
+    function orderMartProduct(btn) {
+      const card = btn.closest('.mart-card');
+      if (!card) return;
+      const phone = card.getAttribute('data-phone') || '';
+      const name = card.getAttribute('data-name') || '';
+      const shop = card.getAttribute('data-shop') || '';
+      const unitPrice = parseFloat(card.getAttribute('data-price')) || 0;
+      const qty = parseInt(card.querySelector('.qty-val')?.textContent, 10) || 1;
+      const totalText = unitPrice > 0 ? `\nমোট আনুমানিক দাম: ₹${(unitPrice * qty).toLocaleString('en-IN')}` : '';
+
+      const waText = encodeURIComponent(
+        `নমস্কার! Barak Bazar Online Mart থেকে অর্ডার করতে চাই:\nপণ্য: ${name}\nপরিমাণ (Qty): ${qty}\nএকক দাম: ₹${unitPrice || '0'}${totalText}\nদোকান: ${shop}`
+      );
+      window.open(`https://wa.me/91${phone}?text=${waText}`, '_blank');
+    }
+
     /* গুগল শিট থেকে Allow করা পোস্ট, Ticker Ad এবং Online Mart পণ্য লোড */
     function loadAllData() {
       fetch(MASTER_SHEET_URL)
@@ -941,13 +1006,18 @@
             const cleanPhone = String(item.phone || '').replace(/\D/g, '').slice(-10);
             const imgSrc = item.image || 'LOGO%20PNG.png';
             const itemCat = item.category || 'Other';
-            const waText = encodeURIComponent(
-              `নমস্কার! Barak Bazar Online Mart থেকে অর্ডার করতে চাই:\nপণ্য: ${item.name}\nদাম: ₹${item.price}\nদোকান: ${item.shop}`
-            );
+            const numericPrice = parseFloat(String(item.price || '').replace(/[^\d.]/g, '')) || 0;
+            const displayPrice = numericPrice > 0 ? `₹${numericPrice.toLocaleString('en-IN')}` : `₹${escapeHtml(String(item.price || '0'))}`;
+
             const card = document.createElement('div');
             card.className = 'mart-card searchable';
             card.setAttribute('data-district', item.district || 'all');
             card.setAttribute('data-category', itemCat);
+            card.setAttribute('data-phone', cleanPhone);
+            card.setAttribute('data-name', item.name || '');
+            card.setAttribute('data-shop', item.shop || '');
+            card.setAttribute('data-price', String(numericPrice));
+
             card.innerHTML = `
               <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.name)}" class="mart-img" onerror="this.src='LOGO%20PNG.png'">
               <div class="mart-body">
@@ -956,10 +1026,18 @@
                   <span class="dist-tag">${escapeHtml(item.district || 'All')}</span>
                 </div>
                 <div class="mart-title">${escapeHtml(item.name)}</div>
-                <div class="mart-price">₹${escapeHtml(String(item.price || '0'))}</div>
+                <div class="mart-price">${displayPrice}</div>
                 <div class="mart-shop">🏪 ${escapeHtml(item.shop)}</div>
+                <div class="qty-box">
+                  <span class="mart-total-val" style="font-weight:bold; color:#0f766e;">মোট: ${displayPrice}</span>
+                  <div class="qty-controls">
+                    <button type="button" class="qty-btn" onclick="changeMartQty(this, -1)">−</button>
+                    <span class="qty-val">1</span>
+                    <button type="button" class="qty-btn" onclick="changeMartQty(this, 1)">+</button>
+                  </div>
+                </div>
                 <div class="mart-actions">
-                  <a href="https://wa.me/91${cleanPhone}?text=${waText}" class="btn btn-wa">💬 WhatsApp অর্ডার</a>
+                  <button type="button" class="btn btn-wa" onclick="orderMartProduct(this)">💬 WhatsApp অর্ডার</button>
                   <a href="tel:+91${cleanPhone}" class="btn btn-call">📞 Call করুন</a>
                 </div>
               </div>
