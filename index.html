@@ -90,12 +90,10 @@
     .form-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 15px; margin-bottom: 16px; }
     .form-box h3 { font-size: 15.5px; color: #0f766e; margin-bottom: 5px; }
     .form-box p { font-size: 12.5px; color: #475569; margin-bottom: 12px; line-height: 1.4; }
-    .form-label { display: block; font-size: 12px; font-weight: bold; color: #334155; margin-bottom: 4px; }
     .form-input, .form-select, .form-textarea {
       width: 100%; padding: 10px 12px; margin-bottom: 10px; border: 1.5px solid #cbd5e1;
       border-radius: 9px; font-size: 13.5px; outline: none; background: #fff;
     }
-    .form-textarea { min-height: 68px; resize: vertical; }
 
     .role-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
     .role-tab-btn {
@@ -125,7 +123,6 @@
     .tag-red { background: #fee2e2; color: #b91c1c; }
     .dist-tag { display: inline-block; background: #e2e8f0; color: #334155; font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: bold; text-transform: capitalize; }
 
-    /* Admin Dashboard */
     .admin-hero {
       background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff;
       border-radius: 14px; padding: 16px; margin-bottom: 14px; border: 2px solid #facc15;
@@ -233,8 +230,8 @@
       </div>
 
       <div class="banner">
-        <h2>📲 অ্যাপ + WhatsApp একসাথে কন্ট্রোল!</h2>
-        <p>যেকোনো Join, Item বা Ad জমা দিলে সেটি অ্যাপেও থাকবে এবং সাথে সাথে আপনার WhatsApp-এ ALLOW / REJECT / BLOCK অপশনসহ চলে যাবে।</p>
+        <h2>📲 BARAK BAZAR LIVE DB + WhatsApp Sync!</h2>
+        <p>যেকোনো Join, Item বা Ad জমা দিলে সেটি Live DB-তে যুক্ত হবে, অ্যাপে আসবে এবং সাথে সাথে আপনার WhatsApp-এ ALLOW / REJECT / BLOCK অপশনসহ চলে যাবে।</p>
       </div>
 
       <div class="owner-card">
@@ -262,10 +259,9 @@
         <button id="subBtnItem" class="role-tab-btn" onclick="openJoinSubTab('item')">🛍️ Item / Ad</button>
       </div>
 
-      <!-- Customer Join -->
       <div id="boxCustomer" class="form-box">
         <h3>👤 Customer Join</h3>
-        <p>জয়েন করলে তথ্য অ্যাপের Admin Queue-তে যুক্ত হবে এবং সাথে সাথে আপনার WhatsApp-এ ALLOW / REJECT / BLOCK অপশনসহ চলে যাবে।</p>
+        <p>জয়েন করলে তথ্য Live DB ও Admin-এ যুক্ত হবে এবং সাথে সাথে আপনার WhatsApp-এ ALLOW / REJECT / BLOCK অপশনসহ চলে যাবে।</p>
         <input type="text" id="cName" class="form-input" placeholder="কাস্টমারের নাম">
         <input type="tel" id="cPhone" class="form-input" placeholder="১০ সংখ্যার মোবাইল / WhatsApp নম্বর" maxlength="10">
         <select id="cDistrict" class="form-select">
@@ -274,13 +270,12 @@
           <option value="cachar">Cachar (কাছাড়)</option>
         </select>
         <input type="text" id="cArea" class="form-input" placeholder="এলাকা / বাজার (যেমন: আলগাপুর)">
-        <button class="btn btn-wa" style="width:100%;" onclick="handleSubmission('customer')">✅ অ্যাপে যুক্ত করুন + WhatsApp-এ পাঠান</button>
+        <button class="btn btn-wa" style="width:100%;" onclick="handleSubmission('customer')">✅ Live DB-তে যুক্ত করুন + WhatsApp-এ পাঠান</button>
       </div>
 
-      <!-- Driver Join -->
       <div id="boxDriver" class="form-box" style="display:none; background:#fefce8; border-color:#fde047;">
         <h3>🚘 Driver Join (গাড়ির মালিক / ড্রাইভার)</h3>
-        <p>জয়েন করলে Admin-এ এবং WhatsApp-এ ALLOW / REJECT / BLOCK কমান্ডসহ তথ্য চলে যাবে।</p>
+        <p>জয়েন করলে Live DB ও WhatsApp-এ ALLOW / REJECT / BLOCK কমান্ডসহ তথ্য চলে যাবে।</p>
         <input type="text" id="dName" class="form-input" placeholder="ড্রাইভারের নাম">
         <select id="dType" class="form-select">
           <option value="Auto">🛺 Auto / E-Rickshaw</option>
@@ -295,13 +290,12 @@
         </select>
         <input type="text" id="dStand" class="form-input" placeholder="স্ট্যান্ড ও গাড়ির তথ্য (যেমন: আলগাপুর স্ট্যান্ড - Bolero)">
         <input type="tel" id="dPhone" class="form-input" placeholder="১০ সংখ্যার WhatsApp নম্বর" maxlength="10">
-        <button class="btn btn-wa" style="width:100%;" onclick="handleSubmission('driver')">🚘 Driver Join পাঠান (App + WhatsApp)</button>
+        <button class="btn btn-wa" style="width:100%;" onclick="handleSubmission('driver')">🚘 Driver Join পাঠান (Live DB + WhatsApp)</button>
       </div>
 
-      <!-- Item / Product / Ad -->
       <div id="boxItem" class="form-box" style="display:none; background:#f0fdfa; border-color:#5eead4;">
         <h3>🛍️ Item / Product / Ad জমা দিন</h3>
-        <p>নতুন পণ্য, দোকান বা বিজ্ঞাপন জমা দিন—আপনি অ্যাপ বা WhatsApp থেকে Allow করলে এটি লাইভ হবে।</p>
+        <p>নতুন পণ্য, দোকান বা বিজ্ঞাপন জমা দিন—আপনি Allow করলে এটি লাইভ হবে।</p>
         <select id="iKind" class="form-select">
           <option value="Item / Product">🛍️ Item / Product (পণ্য)</option>
           <option value="Free Ad">📢 Ad / Shop (বিজ্ঞাপন)</option>
@@ -314,7 +308,7 @@
           <option value="cachar">Cachar (কাছাড়)</option>
         </select>
         <input type="tel" id="iPhone" class="form-input" placeholder="১০ সংখ্যার যোগাযোগ নম্বর" maxlength="10">
-        <button class="btn btn-wa" style="width:100%;" onclick="handleSubmission('item')">🛍️ Item / Ad পাঠান (App + WhatsApp)</button>
+        <button class="btn btn-wa" style="width:100%;" onclick="handleSubmission('item')">🛍️ Item / Ad পাঠান (Live DB + WhatsApp)</button>
       </div>
     </div>
 
@@ -322,7 +316,7 @@
     <div id="cars" class="page">
       <div class="section-title">
         <span>🚕 Car & Auto Rent • ভাড়ার গাড়ি</span>
-        <button class="join-top-btn" onclick="openJoinSubTab('driver')">+ Driver Join</button>
+        <button class="join-top-btn" onclick="syncFromLiveDB(true)">🔄 Sync DB</button>
       </div>
       <div id="liveApprovedCars"></div>
       <p id="carsEmpty" class="empty-msg">এখনো কোনো গাড়ি Allow হয়নি। "+ Driver Join" বা Admin Panel থেকে Allow করুন।</p>
@@ -332,13 +326,13 @@
     <div id="market" class="page">
       <div class="section-title">
         <span>🛍️ Live Items & Ads</span>
-        <button class="join-top-btn" onclick="openJoinSubTab('item')">+ Item / Ad</button>
+        <button class="join-top-btn" onclick="syncFromLiveDB(true)">🔄 Sync DB</button>
       </div>
       <div id="liveApprovedItems"></div>
       <p id="marketEmpty" class="empty-msg">এখনো কোনো Item বা Ad Allow হয়নি।</p>
     </div>
 
-    <!-- ৫. ADMIN CONTROL PANEL (ALLOW / REJECT / BLOCK + WHATSAPP COMMANDS) -->
+    <!-- ৫. ADMIN CONTROL PANEL -->
     <div id="admin" class="page">
       <div id="adminLockCard" class="form-box" style="text-align:center; background:#0f172a; color:#fff; border:2px solid #facc15;">
         <h2 style="color:#facc15; margin-bottom:6px;">👑 Admin Control Panel</h2>
@@ -351,9 +345,12 @@
         <div class="admin-hero">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <h2>👑 Owner Admin Control</h2>
-            <button class="btn btn-danger" style="flex:0; padding:5px 10px; font-size:11px;" onclick="lockAdminDashboard()">Lock</button>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-wa" style="flex:0; padding:5px 10px; font-size:11px;" onclick="syncFromLiveDB(true)">🔄 Sync DB</button>
+              <button class="btn btn-danger" style="flex:0; padding:5px 10px; font-size:11px;" onclick="lockAdminDashboard()">Lock</button>
+            </div>
           </div>
-          <p>প্রতিটি Join, Item বা Ad-এর জন্য <strong>Allow</strong>, <strong>Reject</strong> ও <strong>Block</strong> করুন অথবা WhatsApp-এ <code>ALLOW #ID</code> / <code>REJECT #ID</code> / <code>BLOCK #ID</code> কমান্ড প্রসেস করুন।</p>
+          <p><strong>BARAK BAZAR LIVE DB</strong> যুক্ত আছে। এখানে <strong>Allow</strong>, <strong>Reject</strong>, <strong>Block</strong> করলে Live DB-তেও আপডেট হবে।</p>
           <div class="admin-stats">
             <div class="stat-card"><span id="stPending" class="stat-num">0</span><span class="stat-lbl">Pending</span></div>
             <div class="stat-card"><span id="stAllowed" class="stat-num">0</span><span class="stat-lbl">Allowed</span></div>
@@ -362,17 +359,14 @@
           </div>
         </div>
 
-        <!-- WhatsApp কমান্ড দ্রুত প্রয়োগের বক্স -->
         <div class="admin-section">
           <h3>💬 WhatsApp Command Apply (ALLOW / REJECT / BLOCK #ID)</h3>
-          <p style="font-size:12px; color:#475569; margin-bottom:8px;">WhatsApp-এ আসা কমান্ড যেমন <code>ALLOW #BB102</code>, <code>REJECT #BB102</code> বা <code>BLOCK #BB102</code> এখানে পেস্ট করে Apply চাপলে সাথে সাথে স্ট্যাটাস বদলে যাবে।</p>
           <div style="display:flex; gap:8px;">
             <input type="text" id="waCommandInput" class="form-input" placeholder="যেমন: ALLOW #BB101 বা BLOCK #BB102" style="margin-bottom:0;">
             <button class="btn btn-wa" style="flex:0; white-space:nowrap;" onclick="applyWhatsAppCommand()">Apply</button>
           </div>
         </div>
 
-        <!-- সব Join / Item / Ad তালিকা -->
         <div class="admin-section">
           <h3>📋 সব Submissions (Allow / Reject / Block)</h3>
           <div id="adminSubmissionsList"></div>
@@ -398,6 +392,7 @@
 
   <script>
     const ADMIN_WA = '919101312193';
+    const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbz18lov5i7FcDM5NhOqsKnf2QZEFvLu9xJI6C5rwx4LeJnDzwaq7pyl9mJkWw_OCCvyDg/exec';
     let currentDistrict = 'all';
 
     function escapeHtml(t) {
@@ -420,10 +415,40 @@
       renderAdminSubmissions();
     }
 
+    function syncFromLiveDB(showToast) {
+      fetch(WEBHOOK_URL)
+        .then(res => res.json())
+        .then(data => {
+          if (data && Array.isArray(data.records)) {
+            const cleaned = data.records
+              .filter(r => r && r.id && r.title)
+              .map(r => ({
+                id: String(r.id),
+                kind: String(r.kind || 'item'),
+                subKind: String(r.subKind || ''),
+                vtype: String(r.vtype || ''),
+                title: String(r.title || ''),
+                detail: String(r.detail || ''),
+                phone: String(r.phone || ''),
+                district: String(r.district || 'all'),
+                status: String(r.status || 'pending').toLowerCase(),
+                createdAt: String(r.createdAt || '')
+              }))
+              .reverse();
+            saveRecords(cleaned);
+            if (showToast) alert('✅ BARAK BAZAR LIVE DB থেকে ডেটা সিঙ্ক হয়েছে!');
+          }
+        })
+        .catch(() => {
+          if (showToast) alert('⚠️ Live DB সিঙ্ক করতে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।');
+        });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('adTickerText').textContent =
-        '🏫 HOLYHEART SCHOOL, North Narainpur ★ 📚 NEW STUDENT LIBRARY & SPORTS, Algapur (9864084561) ★ 📲 Join, Item বা Ad দিলে App ও WhatsApp—উভয় জায়গায় অপশন পাবেন!';
+        '🏫 HOLYHEART SCHOOL, North Narainpur ★ 📚 NEW STUDENT LIBRARY & SPORTS, Algapur (9864084561) ★ 📲 BARAK BAZAR LIVE DB + WhatsApp Sync চালু আছে!';
       renderPublicViews();
+      syncFromLiveDB(false);
     });
 
     function switchTab(id) {
@@ -452,10 +477,9 @@
       renderPublicViews();
     }
 
-    /* Join / Driver / Item সাবমিট করলে App + WhatsApp উভয় জায়গায় যায় */
     function handleSubmission(kind) {
       const id = 'BB' + Math.floor(100 + Math.random() * 900);
-      let rec = { id, kind, status: 'pending', createdAt: new Date().toLocaleString('bn-IN') };
+      let rec = { id, kind, status: 'pending', createdAt: new Date().toLocaleString('en-IN') };
 
       if (kind === 'customer') {
         const name = document.getElementById('cName').value.trim();
@@ -486,7 +510,13 @@
       list.unshift(rec);
       saveRecords(list);
 
-      /* WhatsApp মেসেজে ALLOW / REJECT / BLOCK অপশন */
+      fetch(WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(rec)
+      }).catch(() => {});
+
       const waMsg = encodeURIComponent(
         `🔔 *Barak Bazar নতুন এন্ট্রি (#${rec.id})*\n` +
         `📌 ধরন: ${rec.kind.toUpperCase()} ${rec.vtype ? '(' + rec.vtype + ')' : ''}\n` +
@@ -501,10 +531,9 @@
       );
 
       window.open(`https://wa.me/${ADMIN_WA}?text=${waMsg}`, '_blank');
-      alert(`#${rec.id} অ্যাপে যুক্ত হয়েছে এবং WhatsApp-এ ALLOW / REJECT / BLOCK অপশনসহ পাঠানো হয়েছে!`);
+      alert(`#${rec.id} BARAK BAZAR LIVE DB ও অ্যাপে যুক্ত হয়েছে এবং WhatsApp-এ ALLOW / REJECT / BLOCK অপশনসহ পাঠানো হয়েছে!`);
     }
 
-    /* পাবলিক পেজে শুধু 'allowed' রেকর্ড দেখানো */
     function renderPublicViews() {
       const allowed = getRecords().filter(r => r.status === 'allowed');
       const carBox = document.getElementById('liveApprovedCars');
@@ -559,7 +588,6 @@
       document.getElementById('marketEmpty').style.display = itemCount === 0 ? 'block' : 'none';
     }
 
-    /* Admin Dashboard */
     function openAdminDashboard() {
       const pin = document.getElementById('adminPinBox').value.trim();
       const savedPin = localStorage.getItem('bb_admin_pin_v2') || '12193';
@@ -584,9 +612,15 @@
         return r;
       });
       saveRecords(list);
+
+      fetch(WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ actionType: 'update_status', id: id, status: newStatus })
+      }).catch(() => {});
     }
 
-    /* WhatsApp থেকে আসা ALLOW #BB101 / REJECT #BB101 / BLOCK #BB101 কমান্ড Apply করা */
     function applyWhatsAppCommand() {
       const raw = document.getElementById('waCommandInput').value.trim().toUpperCase();
       const match = raw.match(/^(ALLOW|REJECT|BLOCK)\s*#?([A-Z0-9]+)$/);
@@ -602,8 +636,17 @@
         alert(`#${targetId} আইডির কোনো রেকর্ড পাওয়া যায়নি।`);
         return;
       }
-      const updated = list.map(r => r.id.toUpperCase() === targetId ? { ...r, status: actionMap[match[1]] } : r);
+      const newStatus = actionMap[match[1]];
+      const updated = list.map(r => r.id.toUpperCase() === targetId ? { ...r, status: newStatus } : r);
       saveRecords(updated);
+
+      fetch(WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ actionType: 'update_status', id: targetId, status: newStatus })
+      }).catch(() => {});
+
       document.getElementById('waCommandInput').value = '';
       alert(`#${targetId} স্ট্যাটাস ${match[1]} হিসেবে আপডেট হয়েছে!`);
     }
