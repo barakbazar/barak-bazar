@@ -10,14 +10,14 @@
   <meta name="google-site-verification" content="lqGpYTHc4RSPUOQuf28v9J21PzEMkCi5eo3eCYC4kVk" />
 
   <!-- Google Search / SEO Meta Tags -->
-  <meta name="description" content="Barak Bazar (বরাক বাজার) — হাইলাকান্দি, শ্রীভূমি ও কাছাড়ের লোকাল Car & Auto Rent, Online Mart, মিস্ত্রি ও সার্ভিস, কেনাবেচা এবং চাকরির খবর এখন এক অ্যাপে।">
-  <meta name="keywords" content="Barak Bazar, বরাক বাজার, Car Rent Hailakandi, Auto Rent Algapur, Sribhumi, Cachar, Silchar, Local Services Barak Valley">
+  <meta name="description" content="Barak Bazar (বরাক বাজার) — হাইলাকান্দি, শ্রীভূমি ও কাছাড়ের লোকাল Online Mart, Car & Auto Rent, মিস্ত্রি ও সার্ভিস, কেনাবেচা এবং চাকরির খবর এখন এক অ্যাপে।">
+  <meta name="keywords" content="Barak Bazar, বরাক বাজার, Online Mart Barak Valley, Car Rent Hailakandi, Auto Rent Algapur, Sribhumi, Cachar, Silchar">
   <meta name="author" content="Saleh Ahmed Laskar">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://barakbazar.github.io/barak-bazar/">
 
   <meta property="og:title" content="Barak Bazar • বরাক বাজার | Hailakandi, Sribhumi & Cachar">
-  <meta property="og:description" content="হাইলাকান্দি, শ্রীভূমি ও কাছাড়ের ভাড়ার গাড়ি, Online Mart, মিস্ত্রি ও চাকরির খবর এক অ্যাপেই।">
+  <meta property="og:description" content="হাইলাকান্দি, শ্রীভূমি ও কাছাড়ের Online Mart, ভাড়ার গাড়ি, মিস্ত্রি ও চাকরির খবর এক অ্যাপেই।">
   <meta property="og:url" content="https://barakbazar.github.io/barak-bazar/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Barak Bazar">
@@ -35,12 +35,7 @@
     .sticky-top { position: sticky; top: 0; z-index: 25; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
     header {
       background: linear-gradient(135deg, #0f766e, #115e59);
-      color: #fff;
-      padding: 11px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      color: #fff; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .profile-wrap { display: flex; align-items: center; gap: 9px; cursor: pointer; }
     .profile-dp {
@@ -77,9 +72,10 @@
     .page { display: none; padding: 14px; }
     .page.active { display: block; }
 
-    .section-title { font-size: 15px; font-weight: bold; margin: 6px 0 10px; color: #0f766e; display: flex; align-items: center; justify-content: space-between; }
+    .section-title { font-size: 15px; font-weight: bold; margin: 6px 0 10px; color: #0f766e; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
     .cat-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 10px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .cat-item.highlight-mart { background: #f0fdfa; border-color: #5eead4; }
     .cat-item.highlight-car { background: #ecfdf5; border-color: #6ee7b7; }
     .cat-item.highlight-join { background: #fefce8; border-color: #fde047; }
     .cat-item.full { grid-column: span 2; background: #fef2f2; border-color: #fecaca; }
@@ -90,19 +86,19 @@
     .form-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 15px; margin-bottom: 16px; }
     .form-box h3 { font-size: 15.5px; color: #0f766e; margin-bottom: 5px; }
     .form-box p { font-size: 12.5px; color: #475569; margin-bottom: 12px; line-height: 1.4; }
-    .form-input, .form-select, .form-textarea {
+    .form-input, .form-select {
       width: 100%; padding: 10px 12px; margin-bottom: 10px; border: 1.5px solid #cbd5e1;
       border-radius: 9px; font-size: 13.5px; outline: none; background: #fff;
     }
 
     .role-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
     .role-tab-btn {
-      flex: 1; min-width: 110px; padding: 10px 8px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+      flex: 1; min-width: 100px; padding: 10px 8px; border-radius: 10px; border: 1.5px solid #cbd5e1;
       background: #f1f5f9; color: #334155; font-size: 12.5px; font-weight: bold; cursor: pointer; text-align: center;
     }
     .role-tab-btn.active { background: #0f766e; color: #fff; border-color: #0f766e; }
 
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .btn {
       flex: 1; text-align: center; text-decoration: none; padding: 9px 11px; border-radius: 8px;
       font-size: 12.5px; font-weight: bold; color: #fff; cursor: pointer; border: none;
@@ -114,13 +110,17 @@
     .btn-danger { background: #dc2626; }
     .btn-warn { background: #d97706; }
 
+    .qty-box { display: inline-flex; align-items: center; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; background: #f8fafc; }
+    .qty-btn { background: #e2e8f0; border: none; padding: 7px 11px; font-weight: bold; cursor: pointer; font-size: 14px; }
+    .qty-val { padding: 0 10px; font-weight: bold; font-size: 13px; }
+
     .card { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 13px; margin-bottom: 11px; box-shadow: 0 2px 5px rgba(0,0,0,0.03); }
     .card h3 { font-size: 15px; margin-bottom: 5px; color: #0f172a; }
     .card p { font-size: 13px; color: #475569; margin-bottom: 10px; line-height: 1.45; }
+    .price-text { font-size: 14px; font-weight: bold; color: #0f766e; margin-bottom: 8px; display: block; }
     .tags-row { display: flex; gap: 6px; margin-bottom: 7px; flex-wrap: wrap; }
     .tag { display: inline-block; background: #ccfbf1; color: #0f766e; font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: bold; }
     .tag-yellow { background: #fef9c3; color: #854d0e; }
-    .tag-red { background: #fee2e2; color: #b91c1c; }
     .dist-tag { display: inline-block; background: #e2e8f0; color: #334155; font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: bold; text-transform: capitalize; }
 
     .admin-hero {
@@ -192,6 +192,13 @@
     <div id="home" class="page active">
       <div class="section-title">Categories • ক্যাটাগরি বেছে নিন</div>
       <div class="cat-grid">
+        <div class="cat-item highlight-mart" onclick="switchTab('mart')">
+          <span class="cat-icon">🛍️</span>
+          <div>
+            <span class="cat-title">Online Mart</span>
+            <span class="cat-sub">দোকানের পণ্য ও WhatsApp অর্ডার</span>
+          </div>
+        </div>
         <div class="cat-item highlight-car" onclick="switchTab('cars')">
           <span class="cat-icon">🚕</span>
           <div>
@@ -204,13 +211,6 @@
           <div>
             <span class="cat-title">Join / Item / Ad</span>
             <span class="cat-sub">Customer, Driver, Item ও Ad</span>
-          </div>
-        </div>
-        <div class="cat-item" onclick="switchTab('market')">
-          <span class="cat-icon">🛍️</span>
-          <div>
-            <span class="cat-title">Live Items & Ads</span>
-            <span class="cat-sub">Allow হওয়া পণ্য ও বিজ্ঞাপন</span>
           </div>
         </div>
         <div class="cat-item" onclick="switchTab('admin')" style="background:#f1f5f9; border-color:#94a3b8;">
@@ -230,8 +230,8 @@
       </div>
 
       <div class="banner">
-        <h2>📲 BARAK BAZAR LIVE DB + WhatsApp Sync!</h2>
-        <p>যেকোনো Join, Item বা Ad জমা দিলে সেটি Live DB-তে যুক্ত হবে, অ্যাপে আসবে এবং সাথে সাথে আপনার WhatsApp-এ ALLOW / REJECT / BLOCK অপশনসহ চলে যাবে।</p>
+        <h2>🛍️ Online Mart + 🚕 Car Rent + 📲 BARAK BAZAR LIVE DB</h2>
+        <p>Online Mart থেকে সরাসরি WhatsApp-এ অর্ডার করুন অথবা Join ট্যাব থেকে Driver/Item/Ad জমা দিয়ে Admin থেকে Allow/Reject/Block করুন।</p>
       </div>
 
       <div class="owner-card">
@@ -249,7 +249,29 @@
       </footer>
     </div>
 
-    <!-- ২. JOIN / ITEM / AD ফর্ম পেজ -->
+    <!-- ২. ONLINE MART পেজ -->
+    <div id="mart" class="page">
+      <div class="section-title">
+        <span>🛍️ Online Mart • অনলাইন মার্ট</span>
+        <button class="join-top-btn" onclick="openJoinSubTab('item')">+ Item / Ad</button>
+      </div>
+
+      <div id="martProductsContainer"></div>
+      <div id="martApprovedItemsContainer"></div>
+      <p id="martEmpty" class="empty-msg">এই জেলায় এখনো কোনো পণ্য পাওয়া যায়নি।</p>
+    </div>
+
+    <!-- ৩. CAR RENT পেজ -->
+    <div id="cars" class="page">
+      <div class="section-title">
+        <span>🚕 Car & Auto Rent • ভাড়ার গাড়ি</span>
+        <button class="join-top-btn" onclick="syncFromLiveDB(true)">🔄 Sync DB</button>
+      </div>
+      <div id="liveApprovedCars"></div>
+      <p id="carsEmpty" class="empty-msg">এখনো কোনো গাড়ি Allow হয়নি। "+ Join / Ad" থেকে Driver Join করে Admin থেকে Allow করুন।</p>
+    </div>
+
+    <!-- ৪. JOIN / ITEM / AD ফর্ম পেজ -->
     <div id="join" class="page">
       <div class="section-title">🤝 Join / Item / Ad জমা দিন</div>
 
@@ -295,7 +317,7 @@
 
       <div id="boxItem" class="form-box" style="display:none; background:#f0fdfa; border-color:#5eead4;">
         <h3>🛍️ Item / Product / Ad জমা দিন</h3>
-        <p>নতুন পণ্য, দোকান বা বিজ্ঞাপন জমা দিন—আপনি Allow করলে এটি লাইভ হবে।</p>
+        <p>নতুন পণ্য, দোকান বা বিজ্ঞাপন জমা দিন—আপনি Allow করলে এটি Online Mart-এ লাইভ হবে।</p>
         <select id="iKind" class="form-select">
           <option value="Item / Product">🛍️ Item / Product (পণ্য)</option>
           <option value="Free Ad">📢 Ad / Shop (বিজ্ঞাপন)</option>
@@ -310,26 +332,6 @@
         <input type="tel" id="iPhone" class="form-input" placeholder="১০ সংখ্যার যোগাযোগ নম্বর" maxlength="10">
         <button class="btn btn-wa" style="width:100%;" onclick="handleSubmission('item')">🛍️ Item / Ad পাঠান (Live DB + WhatsApp)</button>
       </div>
-    </div>
-
-    <!-- ৩. CAR RENT পেজ -->
-    <div id="cars" class="page">
-      <div class="section-title">
-        <span>🚕 Car & Auto Rent • ভাড়ার গাড়ি</span>
-        <button class="join-top-btn" onclick="syncFromLiveDB(true)">🔄 Sync DB</button>
-      </div>
-      <div id="liveApprovedCars"></div>
-      <p id="carsEmpty" class="empty-msg">এখনো কোনো গাড়ি Allow হয়নি। "+ Driver Join" বা Admin Panel থেকে Allow করুন।</p>
-    </div>
-
-    <!-- ৪. LIVE ITEMS & ADS পেজ -->
-    <div id="market" class="page">
-      <div class="section-title">
-        <span>🛍️ Live Items & Ads</span>
-        <button class="join-top-btn" onclick="syncFromLiveDB(true)">🔄 Sync DB</button>
-      </div>
-      <div id="liveApprovedItems"></div>
-      <p id="marketEmpty" class="empty-msg">এখনো কোনো Item বা Ad Allow হয়নি।</p>
     </div>
 
     <!-- ৫. ADMIN CONTROL PANEL -->
@@ -350,7 +352,7 @@
               <button class="btn btn-danger" style="flex:0; padding:5px 10px; font-size:11px;" onclick="lockAdminDashboard()">Lock</button>
             </div>
           </div>
-          <p><strong>BARAK BAZAR LIVE DB</strong> যুক্ত আছে। এখানে <strong>Allow</strong>, <strong>Reject</strong>, <strong>Block</strong> করলে Live DB-তেও আপডেট হবে।</p>
+          <p><strong>BARAK BAZAR LIVE DB</strong> যুক্ত আছে। এখানে <strong>Allow</strong>, <strong>Reject</strong>, <strong>Block</strong> করলে Online Mart, Car Rent ও Live DB আপডেট হবে।</p>
           <div class="admin-stats">
             <div class="stat-card"><span id="stPending" class="stat-num">0</span><span class="stat-lbl">Pending</span></div>
             <div class="stat-card"><span id="stAllowed" class="stat-num">0</span><span class="stat-lbl">Allowed</span></div>
@@ -383,8 +385,8 @@
 
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span class="nav-icon">🏠</span>Home</button>
+      <button class="nav-btn" data-tab="mart" onclick="switchTab('mart')"><span class="nav-icon">🛍️</span>Mart</button>
       <button class="nav-btn" data-tab="cars" onclick="switchTab('cars')"><span class="nav-icon">🚕</span>Cars</button>
-      <button class="nav-btn" data-tab="market" onclick="switchTab('market')"><span class="nav-icon">🛍️</span>Items</button>
       <button class="nav-btn" data-tab="join" onclick="openJoinSubTab('customer')"><span class="nav-icon">🤝</span>Join</button>
       <button class="nav-btn admin-nav" data-tab="admin" onclick="switchTab('admin')"><span class="nav-icon">👑</span>Admin</button>
     </nav>
@@ -394,6 +396,26 @@
     const ADMIN_WA = '919101312193';
     const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbz18lov5i7FcDM5NhOqsKnf2QZEFvLu9xJI6C5rwx4LeJnDzwaq7pyl9mJkWw_OCCvyDg/exec';
     let currentDistrict = 'all';
+    const martQtyMap = {};
+
+    const MART_PRODUCTS = [
+      {
+        id: 'm1',
+        name: 'NEW STUDENT LIBRARY & SPORTS — Books & Stationery',
+        price: 150,
+        unit: 'Pack / Set',
+        district: 'hailakandi',
+        detail: 'Algapur Bazar • স্কুল-কলেজের বই, খাতা ও খেলাধুলার সামগ্রী।'
+      },
+      {
+        id: 'm2',
+        name: 'Barak Valley Daily Grocery Combo',
+        price: 499,
+        unit: 'Combo',
+        district: 'all',
+        detail: 'চাল, ডাল, সরিষার তেল ও নিত্যপ্রয়োজনীয় মুদি সামগ্রী।'
+      }
+    ];
 
     function escapeHtml(t) {
       const d = document.createElement('div');
@@ -445,8 +467,9 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      MART_PRODUCTS.forEach(p => { martQtyMap[p.id] = 1; });
       document.getElementById('adTickerText').textContent =
-        '🏫 HOLYHEART SCHOOL, North Narainpur ★ 📚 NEW STUDENT LIBRARY & SPORTS, Algapur (9864084561) ★ 📲 BARAK BAZAR LIVE DB + WhatsApp Sync চালু আছে!';
+        '🏫 HOLYHEART SCHOOL, North Narainpur ★ 📚 NEW STUDENT LIBRARY & SPORTS, Algapur (9864084561) ★ 🛍️ Online Mart + 🚕 Car Rent + BARAK BAZAR LIVE DB চালু আছে!';
       renderPublicViews();
       syncFromLiveDB(false);
     });
@@ -475,6 +498,59 @@
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       renderPublicViews();
+    }
+
+    function changeMartQty(id, delta) {
+      const next = (martQtyMap[id] || 1) + delta;
+      martQtyMap[id] = next < 1 ? 1 : next;
+      renderMartProducts();
+    }
+
+    function orderMartProduct(id) {
+      const prod = MART_PRODUCTS.find(p => p.id === id);
+      if (!prod) return;
+      const qty = martQtyMap[id] || 1;
+      const total = prod.price * qty;
+      const msg = encodeURIComponent(
+        `🛒 *Barak Bazar Online Mart Order*\n` +
+        `📦 পণ্য: ${prod.name}\n` +
+        `🔢 পরিমাণ: ${qty} (${prod.unit})\n` +
+        `💰 মোট মূল্য: ₹${total}\n` +
+        `📍 জেলা: ${currentDistrict.toUpperCase()}`
+      );
+      window.open(`https://wa.me/${ADMIN_WA}?text=${msg}`, '_blank');
+    }
+
+    function renderMartProducts() {
+      const box = document.getElementById('martProductsContainer');
+      box.innerHTML = '';
+      let shown = 0;
+
+      MART_PRODUCTS.forEach(p => {
+        if (currentDistrict !== 'all' && p.district !== 'all' && p.district !== currentDistrict) return;
+        shown++;
+        const qty = martQtyMap[p.id] || 1;
+        box.innerHTML += `
+          <div class="card">
+            <div class="tags-row">
+              <span class="tag">Online Mart</span>
+              <span class="dist-tag">${escapeHtml(p.district)}</span>
+            </div>
+            <h3>${escapeHtml(p.name)}</h3>
+            <p>${escapeHtml(p.detail)}</p>
+            <span class="price-text">₹${p.price} / ${escapeHtml(p.unit)}</span>
+            <div class="btn-row">
+              <div class="qty-box">
+                <button class="qty-btn" onclick="changeMartQty('${p.id}', -1)">-</button>
+                <span class="qty-val">${qty}</span>
+                <button class="qty-btn" onclick="changeMartQty('${p.id}', 1)">+</button>
+              </div>
+              <button class="btn btn-wa" onclick="orderMartProduct('${p.id}')">💬 WhatsApp অর্ডার (₹${p.price * qty})</button>
+            </div>
+          </div>
+        `;
+      });
+      return shown;
     }
 
     function handleSubmission(kind) {
@@ -535,17 +611,18 @@
     }
 
     function renderPublicViews() {
+      const martShown = renderMartProducts();
       const allowed = getRecords().filter(r => r.status === 'allowed');
       const carBox = document.getElementById('liveApprovedCars');
-      const itemBox = document.getElementById('liveApprovedItems');
+      const itemBox = document.getElementById('martApprovedItemsContainer');
       carBox.innerHTML = '';
       itemBox.innerHTML = '';
 
       let carCount = 0;
-      let itemCount = 0;
+      let approvedItemCount = 0;
 
       allowed.forEach(r => {
-        if (currentDistrict !== 'all' && r.district !== currentDistrict) return;
+        if (currentDistrict !== 'all' && r.district !== 'all' && r.district !== currentDistrict) return;
         const phone = String(r.phone || '').replace(/\D/g, '').slice(-10);
 
         if (r.kind === 'driver') {
@@ -566,18 +643,18 @@
             </div>
           `;
         } else if (r.kind === 'item') {
-          itemCount++;
+          approvedItemCount++;
           itemBox.innerHTML += `
             <div class="card">
               <div class="tags-row">
-                <span class="tag">${escapeHtml(r.subKind || 'Item')}</span>
+                <span class="tag">${escapeHtml(r.subKind || 'Mart Item')}</span>
                 <span class="dist-tag">${escapeHtml(r.district)}</span>
               </div>
               <h3>${escapeHtml(r.title)}</h3>
               <p>${escapeHtml(r.detail)}</p>
               <div class="btn-row">
                 <a href="tel:+91${phone}" class="btn btn-call">📞 Call</a>
-                <a href="https://wa.me/91${phone}?text=${encodeURIComponent('নমস্কার, Barak Bazar থেকে ' + r.title + ' সম্পর্কে জানতে চাই।')}" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+                <a href="https://wa.me/91${phone}?text=${encodeURIComponent('নমস্কার, Barak Bazar Online Mart থেকে ' + r.title + ' অর্ডার করতে চাই।')}" target="_blank" class="btn btn-wa">💬 WhatsApp অর্ডার</a>
               </div>
             </div>
           `;
@@ -585,7 +662,7 @@
       });
 
       document.getElementById('carsEmpty').style.display = carCount === 0 ? 'block' : 'none';
-      document.getElementById('marketEmpty').style.display = itemCount === 0 ? 'block' : 'none';
+      document.getElementById('martEmpty').style.display = (martShown + approvedItemCount) === 0 ? 'block' : 'none';
     }
 
     function openAdminDashboard() {
