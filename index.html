@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
   <title>Barak Bazar • বরাক বাজার | Hailakandi, Sribhumi & Cachar</title>
+
+  <!-- Google Search Console মালিকানা যাচাই (Verification) -->
   <meta name="google-site-verification" content="lqGpYTHc4RSPUOQuf28v9J21PzEMkCi5eo3eCYC4kVk" />
 
   <!-- Google Search / SEO Meta Tags -->
@@ -925,6 +927,12 @@
       return div.innerHTML;
     }
 
+    function isAllowedStatus(status) {
+      const s = String(status || '').trim().toLowerCase();
+      if (!s) return true;
+      return s === 'allow' || s === 'allowed' || s === 'approve' || s === 'approved';
+    }
+
     /* অ্যাপ লোড হলে লগইন চেক ও ডেটা লোড */
     window.addEventListener('DOMContentLoaded', () => {
       const savedUser = localStorage.getItem('barakBazarUser');
@@ -986,8 +994,8 @@
       fetch(MASTER_SHEET_URL)
         .then(res => res.json())
         .then(data => {
-          const posts = Array.isArray(data.posts) ? data.posts : [];
-          const martItems = Array.isArray(data.mart) ? data.mart : [];
+          const posts = (Array.isArray(data.posts) ? data.posts : []).filter(p => isAllowedStatus(p.status));
+          const martItems = (Array.isArray(data.mart) ? data.mart : []).filter(m => isAllowedStatus(m.status));
 
           ['services', 'cars', 'market', 'jobs'].forEach(cat => {
             const box = document.getElementById('live-' + cat);
