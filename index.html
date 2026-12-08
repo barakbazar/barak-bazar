@@ -72,6 +72,27 @@
     .cat-title { font-size: 13px; font-weight: bold; color: #0f172a; display: block; }
     .cat-sub { font-size: 11px; color: #475569; display: block; margin-top: 2px; }
 
+    /* Photo & Video Ad Cards */
+    .media-ad-card {
+      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px;
+      padding: 12px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .media-ad-badge {
+      display: inline-block; background: #fef08a; color: #854d0e; font-size: 10.5px;
+      font-weight: bold; padding: 2px 8px; border-radius: 20px; margin-bottom: 8px;
+    }
+    .photo-ad-img {
+      width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px;
+      display: block; margin-bottom: 10px; background: #f1f5f9;
+    }
+    .video-embed-wrap {
+      position: relative; width: 100%; padding-bottom: 56.25%; height: 0;
+      overflow: hidden; border-radius: 10px; background: #0f172a; margin-bottom: 10px;
+    }
+    .video-embed-wrap iframe {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
+    }
+
     .free-offer-pill {
       background: #fefce8; border: 1.5px solid #facc15; color: #854d0e;
       padding: 9px 12px; border-radius: 10px; font-size: 12.5px; font-weight: bold;
@@ -170,6 +191,9 @@
       <div id="search-results"></div>
 
       <div id="home-main">
+        <!-- Photo ও Video Ad কন্টেইনার (আগের কোনো সেকশন না বদলে যুক্ত) -->
+        <div id="mediaAdsContainer"></div>
+
         <div class="section-title">Categories • সব বিভাগ</div>
         <div class="cat-grid">
           <div class="cat-item highlight-mart" onclick="switchTab('mart')">
@@ -419,7 +443,7 @@
       <div class="card"><div class="tags-row"><span class="tag">Health</span></div><h3>104 Health Helpline</h3><a href="tel:104" class="btn btn-danger">📞 Call 104</a></div>
     </div>
 
-    <!-- বটম নেভিগেশন বার (কোনো Admin ট্যাব নেই) -->
+    <!-- বটম নেভিগেশন বার -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span class="nav-icon">🏠</span>Home</button>
       <button class="nav-btn" data-tab="mart" onclick="switchTab('mart')"><span class="nav-icon">🛍️</span>Mart</button>
@@ -443,6 +467,77 @@
       { id: 'm1', name: 'NEW STUDENT LIBRARY & SPORTS Pack', price: 150, unit: 'Set', district: 'hailakandi', detail: 'Algapur Bazar • বই, খাতা ও খেলাধুলার সামগ্রী।' },
       { id: 'm2', name: 'Barak Valley Daily Grocery Combo', price: 499, unit: 'Combo', district: 'all', detail: 'নিত্যপ্রয়োজনীয় মুদি সামগ্রী কম্বো।' }
     ];
+
+    /* আলাদা Photo ও Video অ্যাড তালিকা (প্রয়োজনে এখানে লিংক বসালে সাথে সাথে দেখাবে) */
+    const MEDIA_ADS = [
+      {
+        id: 'pa1',
+        type: 'photo',
+        title: 'NEW STUDENT LIBRARY & SPORTS — Algapur Bazar',
+        detail: 'স্কুল-কলেজের বই, খাতা ও স্পোর্টস সামগ্রীর বিশেষ আয়োজন।',
+        imageUrl: 'LOGO%20PNG.png',
+        phone: '9864084561',
+        district: 'hailakandi'
+      },
+      {
+        id: 'va1',
+        type: 'video',
+        title: 'Barak Bazar Promo Video',
+        detail: 'বরাক বাজারের পরিচিতি ও সার্ভিস সম্পর্কে বিস্তারিত ভিডিও।',
+        youtubeUrl: '',
+        phone: '9101312193',
+        district: 'all'
+      }
+    ];
+
+    function getYoutubeEmbedUrl(url) {
+      if (!url) return '';
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/;
+      const match = String(url).match(regExp);
+      return match ? `https://www.youtube.com/embed/${match[1]}` : '';
+    }
+
+    function renderMediaAds() {
+      const box = document.getElementById('mediaAdsContainer');
+      if (!box) return;
+      box.innerHTML = '';
+
+      MEDIA_ADS.forEach(ad => {
+        if (currentDistrict !== 'all' && ad.district !== 'all' && ad.district !== currentDistrict) return;
+        const phone = String(ad.phone || '').replace(/\D/g, '').slice(-10);
+
+        if (ad.type === 'photo' && ad.imageUrl) {
+          box.innerHTML += `
+            <div class="media-ad-card searchable" data-district="${escapeHtml(ad.district)}">
+              <span class="media-ad-badge">🖼️ Photo Ad • ${escapeHtml(ad.district)}</span>
+              <img src="${escapeHtml(ad.imageUrl)}" alt="${escapeHtml(ad.title)}" class="photo-ad-img" onerror="this.style.display='none';">
+              <h3 style="font-size:15px; color:#0f172a; margin-bottom:4px;">${escapeHtml(ad.title)}</h3>
+              <p style="font-size:12.5px; color:#475569; margin-bottom:10px;">${escapeHtml(ad.detail)}</p>
+              <div class="btn-row">
+                <a href="tel:+91${phone}" class="btn btn-call">📞 Call</a>
+                <a href="https://wa.me/91${phone}" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+              </div>
+            </div>
+          `;
+        } else if (ad.type === 'video' && ad.youtubeUrl) {
+          const embedUrl = getYoutubeEmbedUrl(ad.youtubeUrl);
+          if (!embedUrl) return;
+          box.innerHTML += `
+            <div class="media-ad-card searchable" data-district="${escapeHtml(ad.district)}">
+              <span class="media-ad-badge">🎬 Video Ad • ${escapeHtml(ad.district)}</span>
+              <div class="video-embed-wrap">
+                <iframe src="${escapeHtml(embedUrl)}" title="${escapeHtml(ad.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <h3 style="font-size:15px; color:#0f172a; margin-bottom:4px;">${escapeHtml(ad.title)}</h3>
+              <p style="font-size:12.5px; color:#475569; margin-bottom:10px;">${escapeHtml(ad.detail)}</p>
+              <div class="btn-row">
+                <a href="https://wa.me/91${phone}" target="_blank" class="btn btn-wa">💬 WhatsApp যোগাযোগ</a>
+              </div>
+            </div>
+          `;
+        }
+      });
+    }
 
     function escapeHtml(t) {
       const d = document.createElement('div');
@@ -648,6 +743,7 @@
     }
 
     function renderPublicViews() {
+      renderMediaAds();
       const martShown = renderMartProducts();
       const allowed = getRecords().filter(r => r.status === 'allowed');
 
