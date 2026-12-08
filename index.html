@@ -6,22 +6,11 @@
   <meta name="theme-color" content="#0f766e">
   <title>Barak Bazar • বরাক বাজার | Hailakandi, Sribhumi & Cachar</title>
 
-  <!-- Google Search Console মালিকানা যাচাই (Verification) -->
   <meta name="google-site-verification" content="lqGpYTHc4RSPUOQuf28v9J21PzEMkCi5eo3eCYC4kVk" />
-
-  <!-- Google Search / SEO Meta Tags -->
-  <meta name="description" content="Barak Bazar (বরাক বাজার) — হাইলাকান্দি, শ্রীভূমি ও কাছাড়ের লোকাল Online Mart, Car & Auto Rent, মিস্ত্রি ও সার্ভিস, কেনাবেচা এবং চাকরির খবর এখন এক অ্যাপে।">
-  <meta name="keywords" content="Barak Bazar, বরাক বাজার, Online Mart Barak Valley, Car Rent Hailakandi, Auto Rent Algapur, Sribhumi, Cachar, Silchar">
+  <meta name="description" content="Barak Bazar (বরাক বাজার) — হাইলাকান্দি, শ্রীভূমি ও কাছাড়ের Online Mart, Car & Auto Rent, Mistri & Services, Buy, Sell & Rent, Jobs & Tutors এবং Emergency Helpline এক অ্যাপে।">
   <meta name="author" content="Saleh Ahmed Laskar">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://barakbazar.github.io/barak-bazar/">
-
-  <meta property="og:title" content="Barak Bazar • বরাক বাজার | Hailakandi, Sribhumi & Cachar">
-  <meta property="og:description" content="হাইলাকান্দি, শ্রীভূমি ও কাছাড়ের Online Mart, ভাড়ার গাড়ি, মিস্ত্রি ও চাকরির খবর এক অ্যাপেই।">
-  <meta property="og:url" content="https://barakbazar.github.io/barak-bazar/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Barak Bazar">
-  <meta property="og:image" content="https://barakbazar.github.io/barak-bazar/LOGO%20PNG.png">
 
   <link rel="icon" href="LOGO%20PNG.png" type="image/png">
   <link rel="apple-touch-icon" href="LOGO%20PNG.png">
@@ -72,6 +61,11 @@
     .page { display: none; padding: 14px; }
     .page.active { display: block; }
 
+    .search-box { margin-bottom: 14px; position: relative; }
+    .search-box input { width: 100%; padding: 11px 14px 11px 38px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13.5px; outline: none; background: #f8fafc; }
+    .search-box input:focus { border-color: #0f766e; background: #fff; }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 16px; color: #64748b; }
+
     .section-title { font-size: 15px; font-weight: bold; margin: 6px 0 10px; color: #0f766e; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
     .cat-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 10px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
@@ -93,8 +87,8 @@
 
     .role-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
     .role-tab-btn {
-      flex: 1; min-width: 100px; padding: 10px 8px; border-radius: 10px; border: 1.5px solid #cbd5e1;
-      background: #f1f5f9; color: #334155; font-size: 12.5px; font-weight: bold; cursor: pointer; text-align: center;
+      flex: 1; min-width: 90px; padding: 9px 6px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+      background: #f1f5f9; color: #334155; font-size: 12px; font-weight: bold; cursor: pointer; text-align: center;
     }
     .role-tab-btn.active { background: #0f766e; color: #fff; border-color: #0f766e; }
 
@@ -146,12 +140,13 @@
     .owner-badge { display: inline-block; background: #0f766e; color: #fff; font-size: 10.5px; font-weight: bold; padding: 3px 10px; border-radius: 20px; margin-bottom: 6px; }
     .app-footer { text-align: center; padding: 16px 10px 6px; font-size: 11.5px; color: #64748b; line-height: 1.5; }
     .empty-msg { display: none; text-align: center; padding: 20px 10px; color: #64748b; font-size: 13px; }
+    #search-results { display: none; }
 
-    .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #fff; border-top: 1.5px solid #cbd5e1; display: flex; justify-content: space-around; padding: 6px 0; z-index: 30; }
-    .nav-btn { background: none; border: none; color: #64748b; font-size: 10px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #fff; border-top: 1.5px solid #cbd5e1; display: flex; justify-content: space-around; padding: 6px 0; z-index: 30; overflow-x: auto; }
+    .nav-btn { background: none; border: none; color: #64748b; font-size: 9px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; min-width: 46px; }
     .nav-btn.active { color: #0f766e; }
     .nav-btn.admin-nav { color: #b45309; }
-    .nav-icon { font-size: 17px; }
+    .nav-icon { font-size: 15px; }
   </style>
 </head>
 <body>
@@ -168,7 +163,7 @@
           </div>
         </div>
         <div class="header-actions">
-          <button class="join-top-btn" onclick="openJoinSubTab('customer')">+ Join / Ad</button>
+          <button class="join-top-btn" onclick="openJoinSubTab('customer')">+ Join / Post Ad</button>
           <button class="admin-top-btn" onclick="switchTab('admin')">👑 Admin</button>
         </div>
       </header>
@@ -190,114 +185,190 @@
 
     <!-- ১. HOME -->
     <div id="home" class="page active">
-      <div class="section-title">Categories • ক্যাটাগরি বেছে নিন</div>
-      <div class="cat-grid">
-        <div class="cat-item highlight-mart" onclick="switchTab('mart')">
-          <span class="cat-icon">🛍️</span>
-          <div>
-            <span class="cat-title">Online Mart</span>
-            <span class="cat-sub">দোকানের পণ্য ও WhatsApp অর্ডার</span>
-          </div>
-        </div>
-        <div class="cat-item highlight-car" onclick="switchTab('cars')">
-          <span class="cat-icon">🚕</span>
-          <div>
-            <span class="cat-title">Car & Auto Rent</span>
-            <span class="cat-sub">কাছের গাড়ি ও WhatsApp বুকিং</span>
-          </div>
-        </div>
-        <div class="cat-item highlight-join" onclick="openJoinSubTab('customer')">
-          <span class="cat-icon">🤝</span>
-          <div>
-            <span class="cat-title">Join / Item / Ad</span>
-            <span class="cat-sub">Customer, Driver, Item ও Ad</span>
-          </div>
-        </div>
-        <div class="cat-item" onclick="switchTab('admin')" style="background:#f1f5f9; border-color:#94a3b8;">
-          <span class="cat-icon">👑</span>
-          <div>
-            <span class="cat-title">Admin Control</span>
-            <span class="cat-sub">Allow / Reject / Block</span>
-          </div>
-        </div>
-        <div class="cat-item full" onclick="switchTab('emergency')">
-          <span class="cat-icon">🚑</span>
-          <div>
-            <span class="cat-title">Emergency Helpline • জরুরি নম্বর</span>
-            <span class="cat-sub">108 Ambulance, 112 Police, 101 Fire & 104 Health</span>
-          </div>
-        </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Online Mart, গাড়ি ভাড়া, মিস্ত্রি, কেনাবেচা বা চাকরি খুঁজুন..." oninput="runSearch()">
       </div>
 
-      <div class="banner">
-        <h2>🛍️ Online Mart + 🚕 Car Rent + 📲 BARAK BAZAR LIVE DB</h2>
-        <p>Online Mart থেকে সরাসরি WhatsApp-এ অর্ডার করুন অথবা Join ট্যাব থেকে Driver/Item/Ad জমা দিয়ে Admin থেকে Allow/Reject/Block করুন।</p>
-      </div>
+      <div id="search-results"></div>
 
-      <div class="owner-card">
-        <span class="owner-badge">Founder & Admin</span>
-        <h3>Saleh Ahmed Laskar</h3>
-        <p>Hailakandi, Assam • WhatsApp: 9101312193</p>
-        <div class="btn-row">
-          <button class="btn btn-dark" onclick="switchTab('admin')">👑 Admin Panel খুলুন</button>
-          <a href="https://wa.me/919101312193" target="_blank" class="btn btn-wa">💬 Admin WhatsApp</a>
+      <div id="home-main">
+        <div class="section-title">Categories • সব বিভাগ</div>
+        <div class="cat-grid">
+          <div class="cat-item highlight-mart" onclick="switchTab('mart')">
+            <span class="cat-icon">🛍️</span>
+            <div>
+              <span class="cat-title">Online Mart</span>
+              <span class="cat-sub">পণ্য ও WhatsApp অর্ডার</span>
+            </div>
+          </div>
+          <div class="cat-item highlight-car" onclick="switchTab('cars')">
+            <span class="cat-icon">🚕</span>
+            <div>
+              <span class="cat-title">Car & Auto Rent</span>
+              <span class="cat-sub">ভাড়ার গাড়ি ও বুকিং</span>
+            </div>
+          </div>
+          <div class="cat-item" onclick="switchTab('services')">
+            <span class="cat-icon">🛠️</span>
+            <div>
+              <span class="cat-title">Mistri & Services</span>
+              <span class="cat-sub">মিস্ত্রি ও লোকাল সার্ভিস</span>
+            </div>
+          </div>
+          <div class="cat-item" onclick="switchTab('buysell')">
+            <span class="cat-icon">🏷️</span>
+            <div>
+              <span class="cat-title">Buy, Sell & Rent</span>
+              <span class="cat-sub">কেনাবেচা ও ভাড়া</span>
+            </div>
+          </div>
+          <div class="cat-item" onclick="switchTab('jobs')">
+            <span class="cat-icon">💼</span>
+            <div>
+              <span class="cat-title">Jobs & Tutors</span>
+              <span class="cat-sub">কাজের খবর ও টিউটর</span>
+            </div>
+          </div>
+          <div class="cat-item highlight-join" onclick="openJoinSubTab('customer')">
+            <span class="cat-icon">🤝</span>
+            <div>
+              <span class="cat-title">Join / Post Ad</span>
+              <span class="cat-sub">জয়েন ও বিজ্ঞাপন দিন</span>
+            </div>
+          </div>
+          <div class="cat-item full" onclick="switchTab('emergency')">
+            <span class="cat-icon">🚑</span>
+            <div>
+              <span class="cat-title">Emergency Helpline • জরুরি নম্বর</span>
+              <span class="cat-sub">108 Ambulance, 112 Police, 101 Fire & 104 Health</span>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <footer class="app-footer">
-        © 2026 <strong>Barak Bazar • বরাক বাজার</strong> • Founder: Saleh Ahmed Laskar
-      </footer>
+        <div class="banner">
+          <h2>🛍️ বরাক বাজার — লোকাল মার্কেট ও সার্ভিস অ্যাপ</h2>
+          <p>Online Mart, Car & Auto Rent, Mistri & Services, Buy/Sell, Jobs এবং Emergency Helpline এখন একসাথে।</p>
+        </div>
+
+        <div class="owner-card">
+          <span class="owner-badge">Founder & Admin</span>
+          <h3>Saleh Ahmed Laskar</h3>
+          <p>Hailakandi, Assam • WhatsApp: 9101312193</p>
+          <div class="btn-row">
+            <button class="btn btn-dark" onclick="switchTab('admin')">👑 Admin Panel</button>
+            <a href="https://wa.me/919101312193" target="_blank" class="btn btn-wa">💬 Admin WhatsApp</a>
+          </div>
+        </div>
+
+        <footer class="app-footer">
+          © 2026 <strong>Barak Bazar • বরাক বাজার</strong> • Founder: Saleh Ahmed Laskar
+        </footer>
+      </div>
     </div>
 
-    <!-- ২. ONLINE MART পেজ -->
+    <!-- ২. ONLINE MART -->
     <div id="mart" class="page">
       <div class="section-title">
-        <span>🛍️ Online Mart • অনলাইন মার্ট</span>
-        <button class="join-top-btn" onclick="openJoinSubTab('item')">+ Item / Ad</button>
+        <span>🛍️ Online Mart</span>
+        <button class="join-top-btn" onclick="openJoinSubTab('item')">+ Post Ad</button>
       </div>
-
       <div id="martProductsContainer"></div>
       <div id="martApprovedItemsContainer"></div>
       <p id="martEmpty" class="empty-msg">এই জেলায় এখনো কোনো পণ্য পাওয়া যায়নি।</p>
     </div>
 
-    <!-- ৩. CAR RENT পেজ -->
+    <!-- ৩. CAR & AUTO RENT -->
     <div id="cars" class="page">
       <div class="section-title">
-        <span>🚕 Car & Auto Rent • ভাড়ার গাড়ি</span>
-        <button class="join-top-btn" onclick="syncFromLiveDB(true)">🔄 Sync DB</button>
+        <span>🚕 Car & Auto Rent</span>
+        <button class="join-top-btn" onclick="openJoinSubTab('driver')">+ Join / Ad</button>
       </div>
       <div id="liveApprovedCars"></div>
-      <p id="carsEmpty" class="empty-msg">এখনো কোনো গাড়ি Allow হয়নি। "+ Join / Ad" থেকে Driver Join করে Admin থেকে Allow করুন।</p>
+      <p id="carsEmpty" class="empty-msg">এখনো কোনো গাড়ি যুক্ত হয়নি বা Allow করা হয়নি।</p>
     </div>
 
-    <!-- ৪. JOIN / ITEM / AD ফর্ম পেজ -->
+    <!-- ৪. MISTRI & SERVICES -->
+    <div id="services" class="page">
+      <div class="section-title">
+        <span>🛠️ Mistri & Services</span>
+        <button class="join-top-btn" onclick="openJoinSubTab('service')">+ Post Ad</button>
+      </div>
+      <div class="card searchable" data-district="hailakandi">
+        <div class="tags-row"><span class="tag">Electrician</span><span class="dist-tag">Hailakandi</span></div>
+        <h3>Local Electric & Inverter Service</h3>
+        <p>বাড়ির Wiring, Fan, Inverter ও Electric কাজের জন্য যোগাযোগ করুন।</p>
+        <div class="btn-row">
+          <a href="tel:+919101312193" class="btn btn-call">📞 Call</a>
+          <a href="https://wa.me/919101312193?text=Electrician%20Service%20dorkar" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+        </div>
+      </div>
+      <div id="liveApprovedServices"></div>
+      <p id="servicesEmpty" class="empty-msg">এই জেলায় এখনো কোনো সার্ভিস নেই।</p>
+    </div>
+
+    <!-- ৫. BUY, SELL & RENT -->
+    <div id="buysell" class="page">
+      <div class="section-title">
+        <span>🏷️ Buy, Sell & Rent</span>
+        <button class="join-top-btn" onclick="openJoinSubTab('buysell')">+ Post Ad</button>
+      </div>
+      <div class="card searchable" data-district="hailakandi">
+        <div class="tags-row"><span class="tag">Books & Sports</span><span class="dist-tag">Hailakandi</span></div>
+        <h3>NEW STUDENT LIBRARY & SPORTS</h3>
+        <p>Algapur Bazar • বই, খাতা ও খেলাধুলার সামগ্রী।</p>
+        <div class="btn-row">
+          <a href="tel:+919864084561" class="btn btn-call">📞 Call</a>
+          <a href="https://wa.me/919864084561" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+        </div>
+      </div>
+      <div id="liveApprovedBuySell"></div>
+      <p id="buysellEmpty" class="empty-msg">এই জেলায় এখনো কোনো পোস্ট নেই।</p>
+    </div>
+
+    <!-- ৬. JOBS & TUTORS -->
+    <div id="jobs" class="page">
+      <div class="section-title">
+        <span>💼 Jobs & Tutors</span>
+        <button class="join-top-btn" onclick="openJoinSubTab('item')">+ Post Ad</button>
+      </div>
+      <div class="card searchable" data-district="all">
+        <div class="tags-row"><span class="tag">Jobs & Tutors</span><span class="dist-tag">All</span></div>
+        <h3>স্থানীয় কাজের খবর ও হোম টিউটর</h3>
+        <p>চাকরি বা টিউটরের তথ্যের জন্য WhatsApp-এ যোগাযোগ করুন।</p>
+        <div class="btn-row">
+          <a href="https://wa.me/919101312193?text=Job%20ba%20Tutor%20somporke%20jante%20chai" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ৭. JOIN / POST AD -->
     <div id="join" class="page">
-      <div class="section-title">🤝 Join / Item / Ad জমা দিন</div>
+      <div class="section-title">🤝 Join / Post Ad</div>
 
       <div class="role-tabs">
-        <button id="subBtnCustomer" class="role-tab-btn active" onclick="openJoinSubTab('customer')">👤 Customer Join</button>
-        <button id="subBtnDriver" class="role-tab-btn" onclick="openJoinSubTab('driver')">🚘 Driver Join</button>
-        <button id="subBtnItem" class="role-tab-btn" onclick="openJoinSubTab('item')">🛍️ Item / Ad</button>
+        <button id="subBtnCustomer" class="role-tab-btn active" onclick="openJoinSubTab('customer')">👤 Customer</button>
+        <button id="subBtnDriver" class="role-tab-btn" onclick="openJoinSubTab('driver')">🚘 Driver</button>
+        <button id="subBtnService" class="role-tab-btn" onclick="openJoinSubTab('service')">🛠️ Service</button>
+        <button id="subBtnBuysell" class="role-tab-btn" onclick="openJoinSubTab('buysell')">🏷️ Buy/Sell</button>
+        <button id="subBtnItem" class="role-tab-btn" onclick="openJoinSubTab('item')">🛍️ Mart/Ad</button>
       </div>
 
       <div id="boxCustomer" class="form-box">
         <h3>👤 Customer Join</h3>
-        <p>জয়েন করলে তথ্য Live DB ও Admin-এ যুক্ত হবে এবং সাথে সাথে আপনার WhatsApp-এ ALLOW / REJECT / BLOCK অপশনসহ চলে যাবে।</p>
-        <input type="text" id="cName" class="form-input" placeholder="কাস্টমারের নাম">
-        <input type="tel" id="cPhone" class="form-input" placeholder="১০ সংখ্যার মোবাইল / WhatsApp নম্বর" maxlength="10">
+        <input type="text" id="cName" class="form-input" placeholder="নাম">
+        <input type="tel" id="cPhone" class="form-input" placeholder="১০ সংখ্যার মোবাইল নম্বর" maxlength="10">
         <select id="cDistrict" class="form-select">
-          <option value="hailakandi">Hailakandi (হাইলাকান্দি)</option>
-          <option value="sribhumi">Sribhumi (শ্রীভূমি)</option>
-          <option value="cachar">Cachar (কাছাড়)</option>
+          <option value="hailakandi">Hailakandi</option>
+          <option value="sribhumi">Sribhumi</option>
+          <option value="cachar">Cachar</option>
         </select>
-        <input type="text" id="cArea" class="form-input" placeholder="এলাকা / বাজার (যেমন: আলগাপুর)">
-        <button class="btn btn-wa" style="width:100%;" onclick="handleSubmission('customer')">✅ Live DB-তে যুক্ত করুন + WhatsApp-এ পাঠান</button>
+        <input type="text" id="cArea" class="form-input" placeholder="এলাকা / বাজার">
+        <button class="btn btn-wa" style="width:100%;" onclick="handleSubmission('customer')">✅ Submit (App + WhatsApp)</button>
       </div>
 
       <div id="boxDriver" class="form-box" style="display:none; background:#fefce8; border-color:#fde047;">
-        <h3>🚘 Driver Join (গাড়ির মালিক / ড্রাইভার)</h3>
-        <p>জয়েন করলে Live DB ও WhatsApp-এ ALLOW / REJECT / BLOCK কমান্ডসহ তথ্য চলে যাবে।</p>
+        <h3>🚘 Driver Join (Car & Auto Rent)</h3>
         <input type="text" id="dName" class="form-input" placeholder="ড্রাইভারের নাম">
         <select id="dType" class="form-select">
           <option value="Auto">🛺 Auto / E-Rickshaw</option>
@@ -306,40 +377,70 @@
           <option value="Ambulance">🚑 Ambulance</option>
         </select>
         <select id="dDistrict" class="form-select">
-          <option value="hailakandi">Hailakandi (হাইলাকান্দি)</option>
-          <option value="sribhumi">Sribhumi (শ্রীভূমি)</option>
-          <option value="cachar">Cachar (কাছাড়)</option>
+          <option value="hailakandi">Hailakandi</option>
+          <option value="sribhumi">Sribhumi</option>
+          <option value="cachar">Cachar</option>
         </select>
-        <input type="text" id="dStand" class="form-input" placeholder="স্ট্যান্ড ও গাড়ির তথ্য (যেমন: আলগাপুর স্ট্যান্ড - Bolero)">
+        <input type="text" id="dStand" class="form-input" placeholder="স্ট্যান্ড ও গাড়ির তথ্য">
         <input type="tel" id="dPhone" class="form-input" placeholder="১০ সংখ্যার WhatsApp নম্বর" maxlength="10">
-        <button class="btn btn-wa" style="width:100%;" onclick="handleSubmission('driver')">🚘 Driver Join পাঠান (Live DB + WhatsApp)</button>
+        <button class="btn btn-wa" style="width:100%;" onclick="handleSubmission('driver')">🚘 Submit Driver (App + WhatsApp)</button>
+      </div>
+
+      <div id="boxService" class="form-box" style="display:none; background:#eff6ff; border-color:#93c5fd;">
+        <h3>🛠️ Mistri & Service Post</h3>
+        <input type="text" id="sName" class="form-input" placeholder="মিস্ত্রি বা সার্ভিসের নাম">
+        <input type="text" id="sDetail" class="form-input" placeholder="কাজের ধরন ও এলাকা">
+        <select id="sDistrict" class="form-select">
+          <option value="hailakandi">Hailakandi</option>
+          <option value="sribhumi">Sribhumi</option>
+          <option value="cachar">Cachar</option>
+        </select>
+        <input type="tel" id="sPhone" class="form-input" placeholder="১০ সংখ্যার নম্বর" maxlength="10">
+        <button class="btn btn-wa" style="width:100%;" onclick="handleSubmission('service')">🛠️ Submit Service (App + WhatsApp)</button>
+      </div>
+
+      <div id="boxBuysell" class="form-box" style="display:none; background:#fdf4ff; border-color:#f0abfc;">
+        <h3>🏷️ Buy, Sell & Rent Post Ad</h3>
+        <input type="text" id="bsTitle" class="form-input" placeholder="পণ্য বা ভাড়ার শিরোনাম">
+        <input type="text" id="bsDetail" class="form-input" placeholder="দাম ও বিবরণ">
+        <select id="bsDistrict" class="form-select">
+          <option value="hailakandi">Hailakandi</option>
+          <option value="sribhumi">Sribhumi</option>
+          <option value="cachar">Cachar</option>
+        </select>
+        <input type="tel" id="bsPhone" class="form-input" placeholder="১০ সংখ্যার নম্বর" maxlength="10">
+        <button class="btn btn-wa" style="width:100%;" onclick="handleSubmission('buysell')">🏷️ Submit Ad (App + WhatsApp)</button>
       </div>
 
       <div id="boxItem" class="form-box" style="display:none; background:#f0fdfa; border-color:#5eead4;">
-        <h3>🛍️ Item / Product / Ad জমা দিন</h3>
-        <p>নতুন পণ্য, দোকান বা বিজ্ঞাপন জমা দিন—আপনি Allow করলে এটি Online Mart-এ লাইভ হবে।</p>
-        <select id="iKind" class="form-select">
-          <option value="Item / Product">🛍️ Item / Product (পণ্য)</option>
-          <option value="Free Ad">📢 Ad / Shop (বিজ্ঞাপন)</option>
-        </select>
-        <input type="text" id="iTitle" class="form-input" placeholder="পণ্যের বা দোকানের নাম">
-        <input type="text" id="iPriceOrInfo" class="form-input" placeholder="দাম বা সংক্ষিপ্ত বিবরণ (যেমন: ₹450 / আলগাপুর বাজার)">
+        <h3>🛍️ Online Mart / Ad Post</h3>
+        <input type="text" id="iTitle" class="form-input" placeholder="পণ্যের বা বিজ্ঞাপনের নাম">
+        <input type="text" id="iPriceOrInfo" class="form-input" placeholder="দাম বা বিবরণ">
         <select id="iDistrict" class="form-select">
-          <option value="hailakandi">Hailakandi (হাইলাকান্দি)</option>
-          <option value="sribhumi">Sribhumi (শ্রীভূমি)</option>
-          <option value="cachar">Cachar (কাছাড়)</option>
+          <option value="hailakandi">Hailakandi</option>
+          <option value="sribhumi">Sribhumi</option>
+          <option value="cachar">Cachar</option>
         </select>
-        <input type="tel" id="iPhone" class="form-input" placeholder="১০ সংখ্যার যোগাযোগ নম্বর" maxlength="10">
-        <button class="btn btn-wa" style="width:100%;" onclick="handleSubmission('item')">🛍️ Item / Ad পাঠান (Live DB + WhatsApp)</button>
+        <input type="tel" id="iPhone" class="form-input" placeholder="১০ সংখ্যার নম্বর" maxlength="10">
+        <button class="btn btn-wa" style="width:100%;" onclick="handleSubmission('item')">🛍️ Submit Mart/Ad (App + WhatsApp)</button>
       </div>
     </div>
 
-    <!-- ৫. ADMIN CONTROL PANEL -->
+    <!-- ৮. EMERGENCY HELPLINE -->
+    <div id="emergency" class="page">
+      <div class="section-title">🚑 Emergency Helpline • জরুরি নম্বর</div>
+      <div class="card"><div class="tags-row"><span class="tag">Ambulance</span></div><h3>108 Free Ambulance</h3><a href="tel:108" class="btn btn-danger">📞 Call 108</a></div>
+      <div class="card"><div class="tags-row"><span class="tag">Police</span></div><h3>112 National Emergency</h3><a href="tel:112" class="btn btn-danger">📞 Call 112</a></div>
+      <div class="card"><div class="tags-row"><span class="tag">Fire</span></div><h3>101 Fire Service</h3><a href="tel:101" class="btn btn-danger">📞 Call 101</a></div>
+      <div class="card"><div class="tags-row"><span class="tag">Health</span></div><h3>104 Health Helpline</h3><a href="tel:104" class="btn btn-danger">📞 Call 104</a></div>
+    </div>
+
+    <!-- ৯. ADMIN CONTROL PANEL -->
     <div id="admin" class="page">
       <div id="adminLockCard" class="form-box" style="text-align:center; background:#0f172a; color:#fff; border:2px solid #facc15;">
         <h2 style="color:#facc15; margin-bottom:6px;">👑 Admin Control Panel</h2>
-        <p style="color:#cbd5e1;">PIN দিয়ে ঢুকুন (ডিফল্ট PIN: <code>12193</code>)</p>
-        <input type="password" id="adminPinBox" class="form-input" placeholder="Admin PIN লিখুন" style="max-width:240px; margin:0 auto 10px; text-align:center;">
+        <p style="color:#cbd5e1;">PIN দিন (ডিফল্ট: <code>12193</code>)</p>
+        <input type="password" id="adminPinBox" class="form-input" placeholder="Admin PIN" style="max-width:240px; margin:0 auto 10px; text-align:center;">
         <button class="btn btn-dark" style="max-width:240px; width:100%; border:1px solid #facc15;" onclick="openAdminDashboard()">🔓 Admin খুলুন</button>
       </div>
 
@@ -348,11 +449,11 @@
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <h2>👑 Owner Admin Control</h2>
             <div style="display:flex; gap:6px;">
-              <button class="btn btn-wa" style="flex:0; padding:5px 10px; font-size:11px;" onclick="syncFromLiveDB(true)">🔄 Sync DB</button>
+              <button class="btn btn-wa" style="flex:0; padding:5px 10px; font-size:11px;" onclick="syncFromLiveDB(true)">🔄 Sync</button>
               <button class="btn btn-danger" style="flex:0; padding:5px 10px; font-size:11px;" onclick="lockAdminDashboard()">Lock</button>
             </div>
           </div>
-          <p><strong>BARAK BAZAR LIVE DB</strong> যুক্ত আছে। এখানে <strong>Allow</strong>, <strong>Reject</strong>, <strong>Block</strong> করলে Online Mart, Car Rent ও Live DB আপডেট হবে।</p>
+          <p>সব এন্ট্রির জন্য <strong>Allow</strong>, <strong>Reject</strong> বা <strong>Block</strong> করুন অথবা WhatsApp কমান্ড Apply করুন।</p>
           <div class="admin-stats">
             <div class="stat-card"><span id="stPending" class="stat-num">0</span><span class="stat-lbl">Pending</span></div>
             <div class="stat-card"><span id="stAllowed" class="stat-num">0</span><span class="stat-lbl">Allowed</span></div>
@@ -362,32 +463,30 @@
         </div>
 
         <div class="admin-section">
-          <h3>💬 WhatsApp Command Apply (ALLOW / REJECT / BLOCK #ID)</h3>
+          <h3>💬 WhatsApp Command Apply</h3>
           <div style="display:flex; gap:8px;">
-            <input type="text" id="waCommandInput" class="form-input" placeholder="যেমন: ALLOW #BB101 বা BLOCK #BB102" style="margin-bottom:0;">
+            <input type="text" id="waCommandInput" class="form-input" placeholder="ALLOW #BB101 / REJECT #BB101 / BLOCK #BB101" style="margin-bottom:0;">
             <button class="btn btn-wa" style="flex:0; white-space:nowrap;" onclick="applyWhatsAppCommand()">Apply</button>
           </div>
         </div>
 
         <div class="admin-section">
-          <h3>📋 সব Submissions (Allow / Reject / Block)</h3>
+          <h3>📋 Submissions</h3>
           <div id="adminSubmissionsList"></div>
         </div>
       </div>
     </div>
 
-    <!-- ৬. EMERGENCY -->
-    <div id="emergency" class="page">
-      <div class="section-title">🚑 Emergency Helpline</div>
-      <div class="card"><h3>108 Ambulance</h3><a href="tel:108" class="btn btn-danger">Call 108</a></div>
-      <div class="card"><h3>112 Police</h3><a href="tel:112" class="btn btn-danger">Call 112</a></div>
-    </div>
-
+    <!-- বটম নেভিগেশন বার (সব মূল ট্যাব) -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span class="nav-icon">🏠</span>Home</button>
       <button class="nav-btn" data-tab="mart" onclick="switchTab('mart')"><span class="nav-icon">🛍️</span>Mart</button>
       <button class="nav-btn" data-tab="cars" onclick="switchTab('cars')"><span class="nav-icon">🚕</span>Cars</button>
-      <button class="nav-btn" data-tab="join" onclick="openJoinSubTab('customer')"><span class="nav-icon">🤝</span>Join</button>
+      <button class="nav-btn" data-tab="services" onclick="switchTab('services')"><span class="nav-icon">🛠️</span>Service</button>
+      <button class="nav-btn" data-tab="buysell" onclick="switchTab('buysell')"><span class="nav-icon">🏷️</span>Buy/Sell</button>
+      <button class="nav-btn" data-tab="jobs" onclick="switchTab('jobs')"><span class="nav-icon">💼</span>Jobs</button>
+      <button class="nav-btn" data-tab="join" onclick="openJoinSubTab('customer')"><span class="nav-icon">🤝</span>Join/Ad</button>
+      <button class="nav-btn" data-tab="emergency" onclick="switchTab('emergency')"><span class="nav-icon">🚑</span>Help</button>
       <button class="nav-btn admin-nav" data-tab="admin" onclick="switchTab('admin')"><span class="nav-icon">👑</span>Admin</button>
     </nav>
   </div>
@@ -399,22 +498,8 @@
     const martQtyMap = {};
 
     const MART_PRODUCTS = [
-      {
-        id: 'm1',
-        name: 'NEW STUDENT LIBRARY & SPORTS — Books & Stationery',
-        price: 150,
-        unit: 'Pack / Set',
-        district: 'hailakandi',
-        detail: 'Algapur Bazar • স্কুল-কলেজের বই, খাতা ও খেলাধুলার সামগ্রী।'
-      },
-      {
-        id: 'm2',
-        name: 'Barak Valley Daily Grocery Combo',
-        price: 499,
-        unit: 'Combo',
-        district: 'all',
-        detail: 'চাল, ডাল, সরিষার তেল ও নিত্যপ্রয়োজনীয় মুদি সামগ্রী।'
-      }
+      { id: 'm1', name: 'NEW STUDENT LIBRARY & SPORTS Pack', price: 150, unit: 'Set', district: 'hailakandi', detail: 'Algapur Bazar • বই, খাতা ও খেলাধুলার সামগ্রী।' },
+      { id: 'm2', name: 'Barak Valley Daily Grocery Combo', price: 499, unit: 'Combo', district: 'all', detail: 'নিত্যপ্রয়োজনীয় মুদি সামগ্রী কম্বো।' }
     ];
 
     function escapeHtml(t) {
@@ -424,11 +509,8 @@
     }
 
     function getRecords() {
-      try {
-        return JSON.parse(localStorage.getItem('bb_records_v2') || '[]');
-      } catch (e) {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem('bb_records_v2') || '[]'); }
+      catch (e) { return []; }
     }
 
     function saveRecords(list) {
@@ -458,18 +540,18 @@
               }))
               .reverse();
             saveRecords(cleaned);
-            if (showToast) alert('✅ BARAK BAZAR LIVE DB থেকে ডেটা সিঙ্ক হয়েছে!');
+            if (showToast) alert('✅ ডেটা সিঙ্ক হয়েছে!');
           }
         })
         .catch(() => {
-          if (showToast) alert('⚠️ Live DB সিঙ্ক করতে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।');
+          if (showToast) alert('⚠️ সিঙ্ক করতে সমস্যা হয়েছে।');
         });
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       MART_PRODUCTS.forEach(p => { martQtyMap[p.id] = 1; });
       document.getElementById('adTickerText').textContent =
-        '🏫 HOLYHEART SCHOOL, North Narainpur ★ 📚 NEW STUDENT LIBRARY & SPORTS, Algapur (9864084561) ★ 🛍️ Online Mart + 🚕 Car Rent + BARAK BAZAR LIVE DB চালু আছে!';
+        '🏫 HOLYHEART SCHOOL, North Narainpur ★ 📚 NEW STUDENT LIBRARY & SPORTS, Algapur (9864084561) ★ 🛍️ Online Mart, 🚕 Car Rent, 🛠️ Services, 🏷️ Buy/Sell ও 💼 Jobs চালু আছে!';
       renderPublicViews();
       syncFromLiveDB(false);
     });
@@ -487,9 +569,12 @@
 
     function openJoinSubTab(type) {
       switchTab('join');
-      ['customer', 'driver', 'item'].forEach(k => {
-        document.getElementById('box' + k.charAt(0).toUpperCase() + k.slice(1)).style.display = (k === type) ? 'block' : 'none';
-        document.getElementById('subBtn' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('active', k === type);
+      ['customer', 'driver', 'service', 'buysell', 'item'].forEach(k => {
+        const cap = k.charAt(0).toUpperCase() + k.slice(1);
+        const box = document.getElementById('box' + cap);
+        const btn = document.getElementById('subBtn' + cap);
+        if (box) box.style.display = (k === type) ? 'block' : 'none';
+        if (btn) btn.classList.toggle('active', k === type);
       });
     }
 
@@ -498,6 +583,7 @@
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       renderPublicViews();
+      if (document.getElementById('searchInput').value.trim()) runSearch();
     }
 
     function changeMartQty(id, delta) {
@@ -515,7 +601,7 @@
         `🛒 *Barak Bazar Online Mart Order*\n` +
         `📦 পণ্য: ${prod.name}\n` +
         `🔢 পরিমাণ: ${qty} (${prod.unit})\n` +
-        `💰 মোট মূল্য: ₹${total}\n` +
+        `💰 মোট: ₹${total}\n` +
         `📍 জেলা: ${currentDistrict.toUpperCase()}`
       );
       window.open(`https://wa.me/${ADMIN_WA}?text=${msg}`, '_blank');
@@ -531,11 +617,8 @@
         shown++;
         const qty = martQtyMap[p.id] || 1;
         box.innerHTML += `
-          <div class="card">
-            <div class="tags-row">
-              <span class="tag">Online Mart</span>
-              <span class="dist-tag">${escapeHtml(p.district)}</span>
-            </div>
+          <div class="card searchable" data-district="${escapeHtml(p.district)}">
+            <div class="tags-row"><span class="tag">Online Mart</span><span class="dist-tag">${escapeHtml(p.district)}</span></div>
             <h3>${escapeHtml(p.name)}</h3>
             <p>${escapeHtml(p.detail)}</p>
             <span class="price-text">₹${p.price} / ${escapeHtml(p.unit)}</span>
@@ -545,7 +628,7 @@
                 <span class="qty-val">${qty}</span>
                 <button class="qty-btn" onclick="changeMartQty('${p.id}', 1)">+</button>
               </div>
-              <button class="btn btn-wa" onclick="orderMartProduct('${p.id}')">💬 WhatsApp অর্ডার (₹${p.price * qty})</button>
+              <button class="btn btn-wa" onclick="orderMartProduct('${p.id}')">💬 অর্ডার (₹${p.price * qty})</button>
             </div>
           </div>
         `;
@@ -563,23 +646,36 @@
         const district = document.getElementById('cDistrict').value;
         const area = document.getElementById('cArea').value.trim();
         if (!name || !/^\d{10}$/.test(phone)) { alert('সঠিক নাম ও ১০ সংখ্যার নম্বর দিন।'); return; }
-        rec = { ...rec, title: name, phone, district, detail: `Customer Area: ${area || 'N/A'}` };
+        rec = { ...rec, title: name, phone, district, detail: `Area: ${area || 'N/A'}` };
       } else if (kind === 'driver') {
         const name = document.getElementById('dName').value.trim();
         const vtype = document.getElementById('dType').value;
         const district = document.getElementById('dDistrict').value;
         const stand = document.getElementById('dStand').value.trim();
         const phone = document.getElementById('dPhone').value.trim();
-        if (!name || !stand || !/^\d{10}$/.test(phone)) { alert('নাম, স্ট্যান্ড ও ১০ সংখ্যার WhatsApp নম্বর দিন।'); return; }
+        if (!name || !stand || !/^\d{10}$/.test(phone)) { alert('নাম, স্ট্যান্ড ও ১০ সংখ্যার নম্বর দিন।'); return; }
         rec = { ...rec, title: name, vtype, phone, district, detail: stand };
+      } else if (kind === 'service') {
+        const name = document.getElementById('sName').value.trim();
+        const detail = document.getElementById('sDetail').value.trim();
+        const district = document.getElementById('sDistrict').value;
+        const phone = document.getElementById('sPhone').value.trim();
+        if (!name || !detail || !/^\d{10}$/.test(phone)) { alert('নাম, বিবরণ ও ১০ সংখ্যার নম্বর দিন।'); return; }
+        rec = { ...rec, title: name, subKind: 'Service', phone, district, detail };
+      } else if (kind === 'buysell') {
+        const title = document.getElementById('bsTitle').value.trim();
+        const detail = document.getElementById('bsDetail').value.trim();
+        const district = document.getElementById('bsDistrict').value;
+        const phone = document.getElementById('bsPhone').value.trim();
+        if (!title || !detail || !/^\d{10}$/.test(phone)) { alert('শিরোনাম, বিবরণ ও ১০ সংখ্যার নম্বর দিন।'); return; }
+        rec = { ...rec, title, subKind: 'Buy/Sell', phone, district, detail };
       } else {
-        const subKind = document.getElementById('iKind').value;
         const title = document.getElementById('iTitle').value.trim();
         const info = document.getElementById('iPriceOrInfo').value.trim();
         const district = document.getElementById('iDistrict').value;
         const phone = document.getElementById('iPhone').value.trim();
         if (!title || !info || !/^\d{10}$/.test(phone)) { alert('নাম, বিবরণ ও ১০ সংখ্যার নম্বর দিন।'); return; }
-        rec = { ...rec, title, subKind, phone, district, detail: info };
+        rec = { ...rec, title, subKind: 'Mart/Ad', phone, district, detail: info };
       }
 
       const list = getRecords();
@@ -600,23 +696,28 @@
         `📍 জেলা: ${rec.district}\n` +
         `ℹ️ তথ্য: ${rec.detail}\n` +
         `📱 নম্বর: ${rec.phone}\n\n` +
-        `👇 *Admin Action Commands:*\n` +
         `✅ ALLOW #${rec.id}\n` +
         `❌ REJECT #${rec.id}\n` +
         `🚫 BLOCK #${rec.id}`
       );
 
       window.open(`https://wa.me/${ADMIN_WA}?text=${waMsg}`, '_blank');
-      alert(`#${rec.id} BARAK BAZAR LIVE DB ও অ্যাপে যুক্ত হয়েছে এবং WhatsApp-এ ALLOW / REJECT / BLOCK অপশনসহ পাঠানো হয়েছে!`);
+      alert(`#${rec.id} সাবমিট হয়েছে এবং WhatsApp-এ ALLOW / REJECT / BLOCK অপশন পাঠানো হয়েছে!`);
     }
 
     function renderPublicViews() {
       const martShown = renderMartProducts();
       const allowed = getRecords().filter(r => r.status === 'allowed');
+
       const carBox = document.getElementById('liveApprovedCars');
       const itemBox = document.getElementById('martApprovedItemsContainer');
+      const srvBox = document.getElementById('liveApprovedServices');
+      const bsBox = document.getElementById('liveApprovedBuySell');
+
       carBox.innerHTML = '';
       itemBox.innerHTML = '';
+      srvBox.innerHTML = '';
+      bsBox.innerHTML = '';
 
       let carCount = 0;
       let approvedItemCount = 0;
@@ -628,41 +729,103 @@
         if (r.kind === 'driver') {
           carCount++;
           carBox.innerHTML += `
-            <div class="card">
-              <div class="tags-row">
-                <span class="tag">${escapeHtml(r.vtype || 'Vehicle')}</span>
-                <span class="dist-tag">${escapeHtml(r.district)}</span>
-                <span class="tag tag-yellow">Allowed</span>
-              </div>
+            <div class="card searchable" data-district="${escapeHtml(r.district)}">
+              <div class="tags-row"><span class="tag">${escapeHtml(r.vtype || 'Vehicle')}</span><span class="dist-tag">${escapeHtml(r.district)}</span></div>
               <h3>${escapeHtml(r.title)}</h3>
               <p>${escapeHtml(r.detail)}</p>
               <div class="btn-row">
                 <a href="tel:+91${phone}" class="btn btn-call">📞 Call</a>
-                <a href="https://wa.me/91${phone}?text=${encodeURIComponent('নমস্কার ' + r.title + ', Barak Bazar থেকে গাড়ি ভাড়া নিতে চাই।')}" target="_blank" class="btn btn-wa">💬 WhatsApp বুকিং</a>
+                <a href="https://wa.me/91${phone}?text=${encodeURIComponent('নমস্কার ' + r.title + ', Barak Bazar থেকে গাড়ি ভাড়া নিতে চাই।')}" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+              </div>
+            </div>
+          `;
+        } else if (r.kind === 'service') {
+          srvBox.innerHTML += `
+            <div class="card searchable" data-district="${escapeHtml(r.district)}">
+              <div class="tags-row"><span class="tag">Service</span><span class="dist-tag">${escapeHtml(r.district)}</span></div>
+              <h3>${escapeHtml(r.title)}</h3>
+              <p>${escapeHtml(r.detail)}</p>
+              <div class="btn-row">
+                <a href="tel:+91${phone}" class="btn btn-call">📞 Call</a>
+                <a href="https://wa.me/91${phone}" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+              </div>
+            </div>
+          `;
+        } else if (r.kind === 'buysell') {
+          bsBox.innerHTML += `
+            <div class="card searchable" data-district="${escapeHtml(r.district)}">
+              <div class="tags-row"><span class="tag">Buy/Sell</span><span class="dist-tag">${escapeHtml(r.district)}</span></div>
+              <h3>${escapeHtml(r.title)}</h3>
+              <p>${escapeHtml(r.detail)}</p>
+              <div class="btn-row">
+                <a href="tel:+91${phone}" class="btn btn-call">📞 Call</a>
+                <a href="https://wa.me/91${phone}" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
               </div>
             </div>
           `;
         } else if (r.kind === 'item') {
           approvedItemCount++;
           itemBox.innerHTML += `
-            <div class="card">
-              <div class="tags-row">
-                <span class="tag">${escapeHtml(r.subKind || 'Mart Item')}</span>
-                <span class="dist-tag">${escapeHtml(r.district)}</span>
-              </div>
+            <div class="card searchable" data-district="${escapeHtml(r.district)}">
+              <div class="tags-row"><span class="tag">Online Mart</span><span class="dist-tag">${escapeHtml(r.district)}</span></div>
               <h3>${escapeHtml(r.title)}</h3>
               <p>${escapeHtml(r.detail)}</p>
               <div class="btn-row">
                 <a href="tel:+91${phone}" class="btn btn-call">📞 Call</a>
-                <a href="https://wa.me/91${phone}?text=${encodeURIComponent('নমস্কার, Barak Bazar Online Mart থেকে ' + r.title + ' অর্ডার করতে চাই।')}" target="_blank" class="btn btn-wa">💬 WhatsApp অর্ডার</a>
+                <a href="https://wa.me/91${phone}" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
               </div>
             </div>
           `;
         }
       });
 
+      ['services', 'buysell', 'jobs'].forEach(pid => {
+        const page = document.getElementById(pid);
+        if (!page) return;
+        let vis = 0;
+        page.querySelectorAll('.card').forEach(c => {
+          const d = c.getAttribute('data-district') || 'all';
+          const ok = (currentDistrict === 'all' || d === 'all' || d === currentDistrict);
+          c.style.display = ok ? 'block' : 'none';
+          if (ok) vis++;
+        });
+        const emp = page.querySelector('.empty-msg');
+        if (emp) emp.style.display = vis === 0 ? 'block' : 'none';
+      });
+
       document.getElementById('carsEmpty').style.display = carCount === 0 ? 'block' : 'none';
       document.getElementById('martEmpty').style.display = (martShown + approvedItemCount) === 0 ? 'block' : 'none';
+    }
+
+    function runSearch() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const homeMain = document.getElementById('home-main');
+      const resBox = document.getElementById('search-results');
+
+      if (!q) {
+        homeMain.style.display = 'block';
+        resBox.style.display = 'none';
+        resBox.innerHTML = '';
+        return;
+      }
+
+      homeMain.style.display = 'none';
+      resBox.style.display = 'block';
+      resBox.innerHTML = '<div class="section-title">Search Results</div>';
+
+      let count = 0;
+      document.querySelectorAll('.searchable').forEach(card => {
+        const d = card.getAttribute('data-district') || 'all';
+        const ok = (currentDistrict === 'all' || d === 'all' || d === currentDistrict);
+        if (ok && card.innerText.toLowerCase().includes(q)) {
+          const clone = card.cloneNode(true);
+          clone.style.display = 'block';
+          resBox.appendChild(clone);
+          count++;
+        }
+      });
+
+      if (count === 0) resBox.innerHTML += '<p class="empty-msg" style="display:block;">কোনো ফলাফল পাওয়া যায়নি।</p>';
     }
 
     function openAdminDashboard() {
@@ -684,12 +847,8 @@
     }
 
     function setRecordStatus(id, newStatus) {
-      const list = getRecords().map(r => {
-        if (r.id === id) r.status = newStatus;
-        return r;
-      });
+      const list = getRecords().map(r => (r.id === id ? { ...r, status: newStatus } : r));
       saveRecords(list);
-
       fetch(WEBHOOK_URL, {
         method: 'POST',
         mode: 'no-cors',
@@ -702,30 +861,26 @@
       const raw = document.getElementById('waCommandInput').value.trim().toUpperCase();
       const match = raw.match(/^(ALLOW|REJECT|BLOCK)\s*#?([A-Z0-9]+)$/);
       if (!match) {
-        alert('সঠিক ফরম্যাটে লিখুন: ALLOW #BB101 বা REJECT #BB101 বা BLOCK #BB101');
+        alert('লিখুন: ALLOW #BB101 বা REJECT #BB101 বা BLOCK #BB101');
         return;
       }
       const actionMap = { ALLOW: 'allowed', REJECT: 'rejected', BLOCK: 'blocked' };
       const targetId = match[2];
       const list = getRecords();
-      const exists = list.some(r => r.id.toUpperCase() === targetId);
-      if (!exists) {
-        alert(`#${targetId} আইডির কোনো রেকর্ড পাওয়া যায়নি।`);
+      if (!list.some(r => r.id.toUpperCase() === targetId)) {
+        alert(`#${targetId} পাওয়া যায়নি।`);
         return;
       }
       const newStatus = actionMap[match[1]];
-      const updated = list.map(r => r.id.toUpperCase() === targetId ? { ...r, status: newStatus } : r);
-      saveRecords(updated);
-
+      saveRecords(list.map(r => (r.id.toUpperCase() === targetId ? { ...r, status: newStatus } : r)));
       fetch(WEBHOOK_URL, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain' },
         body: JSON.stringify({ actionType: 'update_status', id: targetId, status: newStatus })
       }).catch(() => {});
-
       document.getElementById('waCommandInput').value = '';
-      alert(`#${targetId} স্ট্যাটাস ${match[1]} হিসেবে আপডেট হয়েছে!`);
+      alert(`#${targetId} -> ${match[1]} আপডেট হয়েছে।`);
     }
 
     function renderAdminSubmissions() {
@@ -738,14 +893,11 @@
       const box = document.getElementById('adminSubmissionsList');
       box.innerHTML = '';
       if (list.length === 0) {
-        box.innerHTML = '<p style="font-size:12.5px; color:#64748b;">এখনো কোনো Join, Item বা Ad জমা পড়েনি।</p>';
+        box.innerHTML = '<p style="font-size:12.5px; color:#64748b;">এখনো কোনো এন্ট্রি নেই।</p>';
         return;
       }
 
       list.forEach(r => {
-        const waStatusReply = encodeURIComponent(
-          `Barak Bazar Admin Update (#${r.id} - ${r.title}): স্ট্যাটাস আপডেট করা হয়েছে।`
-        );
         box.innerHTML += `
           <div class="queue-item status-${escapeHtml(r.status)}">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
@@ -753,14 +905,12 @@
               <span class="tag">${escapeHtml(r.status.toUpperCase())}</span>
             </div>
             <div style="font-size:12px; color:#475569; margin-bottom:8px;">
-              ধরন: <strong>${escapeHtml(r.kind)}</strong> | জেলা: ${escapeHtml(r.district)} | ফোন: ${escapeHtml(r.phone)}<br>
-              বিবরণ: ${escapeHtml(r.detail)}
+              ${escapeHtml(r.kind)} | ${escapeHtml(r.district)} | ${escapeHtml(r.phone)}<br>${escapeHtml(r.detail)}
             </div>
             <div class="btn-row">
               <button class="btn btn-wa" style="padding:6px; font-size:11.5px;" onclick="setRecordStatus('${r.id}', 'allowed')">✅ Allow</button>
               <button class="btn btn-warn" style="padding:6px; font-size:11.5px;" onclick="setRecordStatus('${r.id}', 'rejected')">❌ Reject</button>
               <button class="btn btn-danger" style="padding:6px; font-size:11.5px;" onclick="setRecordStatus('${r.id}', 'blocked')">🚫 Block</button>
-              <a href="https://wa.me/91${escapeHtml(r.phone)}?text=${waStatusReply}" target="_blank" class="btn btn-call" style="padding:6px; font-size:11.5px;">💬 WA</a>
             </div>
           </div>
         `;
