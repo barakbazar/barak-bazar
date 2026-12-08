@@ -38,14 +38,9 @@
     }
     .brand-info h1 { font-size: 15.5px; line-height: 1.2; font-weight: bold; }
     .brand-info p { font-size: 11px; opacity: 0.92; margin-top: 2px; }
-    .header-actions { display: flex; align-items: center; gap: 6px; }
     .join-top-btn {
-      background: #facc15; color: #0f172a; border: none; padding: 7px 10px;
-      border-radius: 20px; font-size: 11.5px; font-weight: bold; white-space: nowrap; cursor: pointer;
-    }
-    .admin-top-btn {
-      background: #0f172a; color: #facc15; border: 1.5px solid #facc15; padding: 6px 10px;
-      border-radius: 20px; font-size: 11.5px; font-weight: bold; white-space: nowrap; cursor: pointer;
+      background: #facc15; color: #0f172a; border: none; padding: 7px 12px;
+      border-radius: 20px; font-size: 12px; font-weight: bold; white-space: nowrap; cursor: pointer;
     }
 
     .filter-bar { display: flex; gap: 6px; padding: 8px 12px; background: #fff; border-bottom: 1px solid #e2e8f0; overflow-x: auto; }
@@ -84,8 +79,7 @@
     }
 
     .form-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 15px; margin-bottom: 16px; }
-    .form-box h3 { font-size: 15.5px; color: #0f766e; margin-bottom: 5px; }
-    .form-box p { font-size: 12.5px; color: #475569; margin-bottom: 12px; line-height: 1.4; }
+    .form-box h3 { font-size: 15.5px; color: #0f766e; margin-bottom: 8px; }
     .form-input, .form-select {
       width: 100%; padding: 10px 12px; margin-bottom: 10px; border: 1.5px solid #cbd5e1;
       border-radius: 9px; font-size: 13.5px; outline: none; background: #fff;
@@ -106,9 +100,7 @@
     }
     .btn-call { background: #0f766e; }
     .btn-wa { background: #16a34a; }
-    .btn-dark { background: #0f172a; color: #facc15; }
     .btn-danger { background: #dc2626; }
-    .btn-warn { background: #d97706; }
 
     .qty-box { display: inline-flex; align-items: center; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; background: #f8fafc; }
     .qty-btn { background: #e2e8f0; border: none; padding: 7px 11px; font-weight: bold; cursor: pointer; font-size: 14px; }
@@ -120,26 +112,7 @@
     .price-text { font-size: 14px; font-weight: bold; color: #0f766e; margin-bottom: 8px; display: block; }
     .tags-row { display: flex; gap: 6px; margin-bottom: 7px; flex-wrap: wrap; }
     .tag { display: inline-block; background: #ccfbf1; color: #0f766e; font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: bold; }
-    .tag-yellow { background: #fef9c3; color: #854d0e; }
     .dist-tag { display: inline-block; background: #e2e8f0; color: #334155; font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: bold; text-transform: capitalize; }
-
-    .admin-hero {
-      background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff;
-      border-radius: 14px; padding: 16px; margin-bottom: 14px; border: 2px solid #facc15;
-    }
-    .admin-hero h2 { font-size: 17px; color: #facc15; margin-bottom: 4px; }
-    .admin-hero p { font-size: 12.5px; color: #cbd5e1; line-height: 1.4; }
-    .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
-    .stat-card { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 9px 6px; text-align: center; }
-    .stat-num { font-size: 16px; font-weight: bold; color: #facc15; display: block; }
-    .stat-lbl { font-size: 10.5px; color: #e2e8f0; }
-
-    .admin-section { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
-    .admin-section h3 { font-size: 14.5px; color: #0f172a; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
-    .queue-item { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 11px; margin-bottom: 10px; }
-    .queue-item.status-allowed { border-color: #22c55e; background: #f0fdf4; }
-    .queue-item.status-rejected { border-color: #f59e0b; background: #fffbeb; opacity: 0.85; }
-    .queue-item.status-blocked { border-color: #ef4444; background: #fef2f2; opacity: 0.75; }
 
     .banner { background: linear-gradient(135deg, #0d9488, #115e59); color: #fff; padding: 15px; border-radius: 12px; margin-bottom: 14px; }
     .banner h2 { font-size: 15.5px; margin-bottom: 5px; color: #fef08a; }
@@ -151,10 +124,9 @@
     #search-results { display: none; }
 
     .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #fff; border-top: 1.5px solid #cbd5e1; display: flex; justify-content: space-around; padding: 6px 0; z-index: 30; overflow-x: auto; }
-    .nav-btn { background: none; border: none; color: #64748b; font-size: 9px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; min-width: 46px; }
+    .nav-btn { background: none; border: none; color: #64748b; font-size: 9.5px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; min-width: 48px; }
     .nav-btn.active { color: #0f766e; }
-    .nav-btn.admin-nav { color: #b45309; }
-    .nav-icon { font-size: 15px; }
+    .nav-icon { font-size: 16px; }
   </style>
 </head>
 <body>
@@ -170,10 +142,7 @@
             <p>Hailakandi, Sribhumi & Cachar</p>
           </div>
         </div>
-        <div class="header-actions">
-          <button class="join-top-btn" onclick="openJoinSubTab('customer')">+ Join / Post Ad</button>
-          <button class="admin-top-btn" onclick="switchTab('admin')">👑 Admin</button>
-        </div>
+        <button class="join-top-btn" onclick="openJoinSubTab('customer')">+ Join / Post Ad</button>
       </header>
 
       <div class="filter-bar">
@@ -267,8 +236,8 @@
           <h3>Saleh Ahmed Laskar</h3>
           <p>Hailakandi, Assam • WhatsApp: 9101312193</p>
           <div class="btn-row">
-            <button class="btn btn-dark" onclick="switchTab('admin')">👑 Admin Panel</button>
-            <a href="https://wa.me/919101312193" target="_blank" class="btn btn-wa">💬 Admin WhatsApp</a>
+            <a href="tel:+919101312193" class="btn btn-call">📞 Call</a>
+            <a href="https://wa.me/919101312193" target="_blank" class="btn btn-wa">💬 WhatsApp যোগাযোগ</a>
           </div>
         </div>
 
@@ -297,7 +266,7 @@
         <button class="join-top-btn" onclick="openJoinSubTab('driver')">+ Join / Ad (FREE)</button>
       </div>
       <div id="liveApprovedCars"></div>
-      <p id="carsEmpty" class="empty-msg">এখনো কোনো গাড়ি যুক্ত হয়নি বা Allow করা হয়নি।</p>
+      <p id="carsEmpty" class="empty-msg">এখনো কোনো গাড়ি যুক্ত হয়নি।</p>
     </div>
 
     <!-- ৪. MISTRI & SERVICES -->
@@ -379,7 +348,7 @@
           <option value="cachar">Cachar</option>
         </select>
         <input type="text" id="cArea" class="form-input" placeholder="এলাকা / বাজার">
-        <button class="btn btn-wa" style="width:100%;" onclick="handleSubmission('customer')">✅ Free Join Submit (App + WhatsApp)</button>
+        <button class="btn btn-wa" style="width:100%;" onclick="handleSubmission('customer')">✅ Free Join Submit</button>
       </div>
 
       <div id="boxDriver" class="form-box" style="display:none; background:#fefce8; border-color:#fde047;">
@@ -450,49 +419,7 @@
       <div class="card"><div class="tags-row"><span class="tag">Health</span></div><h3>104 Health Helpline</h3><a href="tel:104" class="btn btn-danger">📞 Call 104</a></div>
     </div>
 
-    <!-- ৯. ADMIN CONTROL PANEL -->
-    <div id="admin" class="page">
-      <div id="adminLockCard" class="form-box" style="text-align:center; background:#0f172a; color:#fff; border:2px solid #facc15;">
-        <h2 style="color:#facc15; margin-bottom:6px;">👑 Admin Control Panel</h2>
-        <p style="color:#cbd5e1;">PIN দিন (ডিফল্ট: <code>12193</code>)</p>
-        <input type="password" id="adminPinBox" class="form-input" placeholder="Admin PIN" style="max-width:240px; margin:0 auto 10px; text-align:center;">
-        <button class="btn btn-dark" style="max-width:240px; width:100%; border:1px solid #facc15;" onclick="openAdminDashboard()">🔓 Admin খুলুন</button>
-      </div>
-
-      <div id="adminPanelContent" style="display:none;">
-        <div class="admin-hero">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h2>👑 Owner Admin Control</h2>
-            <div style="display:flex; gap:6px;">
-              <button class="btn btn-wa" style="flex:0; padding:5px 10px; font-size:11px;" onclick="syncFromLiveDB(true)">🔄 Sync</button>
-              <button class="btn btn-danger" style="flex:0; padding:5px 10px; font-size:11px;" onclick="lockAdminDashboard()">Lock</button>
-            </div>
-          </div>
-          <p>সব এন্ট্রির জন্য <strong>Allow</strong>, <strong>Reject</strong> বা <strong>Block</strong> করুন অথবা WhatsApp কমান্ড Apply করুন।</p>
-          <div class="admin-stats">
-            <div class="stat-card"><span id="stPending" class="stat-num">0</span><span class="stat-lbl">Pending</span></div>
-            <div class="stat-card"><span id="stAllowed" class="stat-num">0</span><span class="stat-lbl">Allowed</span></div>
-            <div class="stat-card"><span id="stRejected" class="stat-num">0</span><span class="stat-lbl">Rejected</span></div>
-            <div class="stat-card"><span id="stBlocked" class="stat-num">0</span><span class="stat-lbl">Blocked</span></div>
-          </div>
-        </div>
-
-        <div class="admin-section">
-          <h3>💬 WhatsApp Command Apply</h3>
-          <div style="display:flex; gap:8px;">
-            <input type="text" id="waCommandInput" class="form-input" placeholder="ALLOW #BB101 / REJECT #BB101 / BLOCK #BB101" style="margin-bottom:0;">
-            <button class="btn btn-wa" style="flex:0; white-space:nowrap;" onclick="applyWhatsAppCommand()">Apply</button>
-          </div>
-        </div>
-
-        <div class="admin-section">
-          <h3>📋 Submissions</h3>
-          <div id="adminSubmissionsList"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- বটম নেভিগেশন বার (সব মূল ট্যাব অপরিবর্তিত) -->
+    <!-- বটম নেভিগেশন বার (কোনো Admin ট্যাব নেই) -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span class="nav-icon">🏠</span>Home</button>
       <button class="nav-btn" data-tab="mart" onclick="switchTab('mart')"><span class="nav-icon">🛍️</span>Mart</button>
@@ -502,12 +429,12 @@
       <button class="nav-btn" data-tab="jobs" onclick="switchTab('jobs')"><span class="nav-icon">💼</span>Jobs</button>
       <button class="nav-btn" data-tab="join" onclick="openJoinSubTab('customer')"><span class="nav-icon">🤝</span>Join/Ad</button>
       <button class="nav-btn" data-tab="emergency" onclick="switchTab('emergency')"><span class="nav-icon">🚑</span>Help</button>
-      <button class="nav-btn admin-nav" data-tab="admin" onclick="switchTab('admin')"><span class="nav-icon">👑</span>Admin</button>
     </nav>
   </div>
 
   <script>
     const ADMIN_WA = '919101312193';
+    const ADMIN_KEY = '12193';
     const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbz18lov5i7FcDM5NhOqsKnf2QZEFvLu9xJI6C5rwx4LeJnDzwaq7pyl9mJkWw_OCCvyDg/exec';
     let currentDistrict = 'all';
     const martQtyMap = {};
@@ -531,10 +458,9 @@
     function saveRecords(list) {
       localStorage.setItem('bb_records_v2', JSON.stringify(list));
       renderPublicViews();
-      renderAdminSubmissions();
     }
 
-    function syncFromLiveDB(showToast) {
+    function syncFromLiveDB() {
       fetch(WEBHOOK_URL)
         .then(res => res.json())
         .then(data => {
@@ -555,12 +481,9 @@
               }))
               .reverse();
             saveRecords(cleaned);
-            if (showToast) alert('✅ ডেটা সিঙ্ক হয়েছে!');
           }
         })
-        .catch(() => {
-          if (showToast) alert('⚠️ সিঙ্ক করতে সমস্যা হয়েছে।');
-        });
+        .catch(() => {});
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -568,7 +491,7 @@
       document.getElementById('adTickerText').textContent =
         '🎉 ১লা জানুয়ারি গ্র্যান্ড লঞ্চ! আগামী ১৫ই আগস্ট পর্যন্ত Ad দেওয়া, Join করা ও সব সার্ভিস সম্পূর্ণ FREE! ★ 🏫 HOLYHEART SCHOOL, North Narainpur ★ 📚 NEW STUDENT LIBRARY & SPORTS, Algapur (9864084561)';
       renderPublicViews();
-      syncFromLiveDB(false);
+      syncFromLiveDB();
     });
 
     function switchTab(id) {
@@ -704,20 +627,24 @@
         body: JSON.stringify(rec)
       }).catch(() => {});
 
+      const allowLink = `${WEBHOOK_URL}?action=ALLOW&id=${rec.id}&key=${ADMIN_KEY}`;
+      const rejectLink = `${WEBHOOK_URL}?action=REJECT&id=${rec.id}&key=${ADMIN_KEY}`;
+      const blockLink = `${WEBHOOK_URL}?action=BLOCK&id=${rec.id}&key=${ADMIN_KEY}`;
+
       const waMsg = encodeURIComponent(
-        `🔔 *Barak Bazar নতুন এন্ট্রি (#${rec.id}) [FREE Launch Offer]*\n` +
+        `🔔 *Barak Bazar নতুন এন্ট্রি (#${rec.id}) [FREE Offer]*\n` +
         `📌 ধরন: ${rec.kind.toUpperCase()} ${rec.vtype ? '(' + rec.vtype + ')' : ''}\n` +
         `📝 নাম/শিরোনাম: ${rec.title}\n` +
         `📍 জেলা: ${rec.district}\n` +
         `ℹ️ তথ্য: ${rec.detail}\n` +
         `📱 নম্বর: ${rec.phone}\n\n` +
-        `✅ ALLOW #${rec.id}\n` +
-        `❌ REJECT #${rec.id}\n` +
-        `🚫 BLOCK #${rec.id}`
+        `✅ *ALLOW (এখানে ক্লিক করুন):*\n${allowLink}\n\n` +
+        `❌ *REJECT (এখানে ক্লিক করুন):*\n${rejectLink}\n\n` +
+        `🚫 *BLOCK (এখানে ক্লিক করুন):*\n${blockLink}`
       );
 
       window.open(`https://wa.me/${ADMIN_WA}?text=${waMsg}`, '_blank');
-      alert(`#${rec.id} ফ্রি অফারে সাবমিট হয়েছে এবং WhatsApp-এ ALLOW / REJECT / BLOCK অপশন পাঠানো হয়েছে!`);
+      alert(`ধন্যবাদ! আপনার তথ্য (#${rec.id}) সফলভাবে জমা হয়েছে।`);
     }
 
     function renderPublicViews() {
@@ -841,95 +768,6 @@
       });
 
       if (count === 0) resBox.innerHTML += '<p class="empty-msg" style="display:block;">কোনো ফলাফল পাওয়া যায়নি।</p>';
-    }
-
-    function openAdminDashboard() {
-      const pin = document.getElementById('adminPinBox').value.trim();
-      const savedPin = localStorage.getItem('bb_admin_pin_v2') || '12193';
-      if (pin === savedPin) {
-        document.getElementById('adminLockCard').style.display = 'none';
-        document.getElementById('adminPanelContent').style.display = 'block';
-        renderAdminSubmissions();
-      } else {
-        alert('❌ ভুল PIN!');
-      }
-    }
-
-    function lockAdminDashboard() {
-      document.getElementById('adminPanelContent').style.display = 'none';
-      document.getElementById('adminLockCard').style.display = 'block';
-      document.getElementById('adminPinBox').value = '';
-    }
-
-    function setRecordStatus(id, newStatus) {
-      const list = getRecords().map(r => (r.id === id ? { ...r, status: newStatus } : r));
-      saveRecords(list);
-      fetch(WEBHOOK_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain' },
-        body: JSON.stringify({ actionType: 'update_status', id: id, status: newStatus })
-      }).catch(() => {});
-    }
-
-    function applyWhatsAppCommand() {
-      const raw = document.getElementById('waCommandInput').value.trim().toUpperCase();
-      const match = raw.match(/^(ALLOW|REJECT|BLOCK)\s*#?([A-Z0-9]+)$/);
-      if (!match) {
-        alert('লিখুন: ALLOW #BB101 বা REJECT #BB101 বা BLOCK #BB101');
-        return;
-      }
-      const actionMap = { ALLOW: 'allowed', REJECT: 'rejected', BLOCK: 'blocked' };
-      const targetId = match[2];
-      const list = getRecords();
-      if (!list.some(r => r.id.toUpperCase() === targetId)) {
-        alert(`#${targetId} পাওয়া যায়নি।`);
-        return;
-      }
-      const newStatus = actionMap[match[1]];
-      saveRecords(list.map(r => (r.id.toUpperCase() === targetId ? { ...r, status: newStatus } : r)));
-      fetch(WEBHOOK_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain' },
-        body: JSON.stringify({ actionType: 'update_status', id: targetId, status: newStatus })
-      }).catch(() => {});
-      document.getElementById('waCommandInput').value = '';
-      alert(`#${targetId} -> ${match[1]} আপডেট হয়েছে।`);
-    }
-
-    function renderAdminSubmissions() {
-      const list = getRecords();
-      document.getElementById('stPending').textContent = list.filter(r => r.status === 'pending').length;
-      document.getElementById('stAllowed').textContent = list.filter(r => r.status === 'allowed').length;
-      document.getElementById('stRejected').textContent = list.filter(r => r.status === 'rejected').length;
-      document.getElementById('stBlocked').textContent = list.filter(r => r.status === 'blocked').length;
-
-      const box = document.getElementById('adminSubmissionsList');
-      box.innerHTML = '';
-      if (list.length === 0) {
-        box.innerHTML = '<p style="font-size:12.5px; color:#64748b;">এখনো কোনো এন্ট্রি নেই।</p>';
-        return;
-      }
-
-      list.forEach(r => {
-        box.innerHTML += `
-          <div class="queue-item status-${escapeHtml(r.status)}">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <strong>#${escapeHtml(r.id)} • ${escapeHtml(r.title)}</strong>
-              <span class="tag">${escapeHtml(r.status.toUpperCase())}</span>
-            </div>
-            <div style="font-size:12px; color:#475569; margin-bottom:8px;">
-              ${escapeHtml(r.kind)} | ${escapeHtml(r.district)} | ${escapeHtml(r.phone)}<br>${escapeHtml(r.detail)}
-            </div>
-            <div class="btn-row">
-              <button class="btn btn-wa" style="padding:6px; font-size:11.5px;" onclick="setRecordStatus('${r.id}', 'allowed')">✅ Allow</button>
-              <button class="btn btn-warn" style="padding:6px; font-size:11.5px;" onclick="setRecordStatus('${r.id}', 'rejected')">❌ Reject</button>
-              <button class="btn btn-danger" style="padding:6px; font-size:11.5px;" onclick="setRecordStatus('${r.id}', 'blocked')">🚫 Block</button>
-            </div>
-          </div>
-        `;
-      });
     }
   </script>
 </body>
