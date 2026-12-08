@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Barak Bazar • Admin Control</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f1f5f9; color: #1e293b; padding: 16px; }
+    .container { max-width: 820px; margin: 0 auto; }
+
+    .lock-card {
+      max-width: 380px; margin: 60px auto; background: #0f172a; color: #fff;
+      border: 2px solid #facc15; border-radius: 16px; padding: 24px; text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+    .lock-card h1 { font-size: 20px; color: #facc15; margin-bottom: 8px; }
+    .lock-card p { font-size: 13px; color: #cbd5e1; margin-bottom: 16px; }
+
+    .form-input {
+      width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1;
+      border-radius: 9px; font-size: 14px; outline: none; background: #fff; color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: bold;
+      color: #fff; cursor: pointer; border: none; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-gold { background: #facc15; color: #0f172a; width: 100%; }
+    .btn-wa { background: #16a34a; }
+    .btn-warn { background: #d97706; }
+    .btn-danger { background: #dc2626; }
+    .btn-call { background: #0f766e; }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff;
+      border: 2px solid #facc15; border-radius: 14px; padding: 18px; margin-bottom: 16px;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hero h1 { font-size: 19px; color: #facc15; }
+    .hero p { font-size: 12.5px; color: #cbd5e1; margin-top: 6px; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+    .stat { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 6px; text-align: center; }
+    .stat-num { font-size: 18px; font-weight: bold; color: #facc15; display: block; }
+    .stat-lbl { font-size: 11px; color: #e2e8f0; }
+
+    .panel {
+      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px;
+      padding: 15px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .panel h2 { font-size: 15px; color: #0f172a; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0; }
+
+    .cmd-row { display: flex; gap: 8px; }
+    .cmd-row .form-input { margin-bottom: 0; }
+
+    .item-card {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      padding: 12px; margin-bottom: 10px;
+    }
+    .item-card.status-allowed { border-color: #22c55e; background: #f0fdf4; }
+    .item-card.status-rejected { border-color: #f59e0b; background: #fffbeb; }
+    .item-card.status-blocked { border-color: #ef4444; background: #fef2f2; }
+
+    .item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .badge {
+      background: #e2e8f0; color: #0f172a; font-size: 11px; font-weight: bold;
+      padding: 3px 9px; border-radius: 20px; text-transform: uppercase;
+    }
+    .item-meta { font-size: 12.5px; color: #475569; line-height: 1.5; margin-bottom: 10px; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-row .btn { flex: 1; padding: 7px 10px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- PIN লক স্ক্রিন -->
+    <div id="lockScreen" class="lock-card">
+      <h1>👑 Barak Bazar Admin</h1>
+      <p>শুধুমাত্র অ্যাডমিনের জন্য। PIN দিয়ে লগইন করুন।</p>
+      <input type="password" id="pinInput" class="form-input" placeholder="Admin PIN লিখুন" style="text-align:center;" onkeydown="if(event.key==='Enter') unlockPanel()">
+      <button class="btn btn-gold" onclick="unlockPanel()">🔓 Admin Panel খুলুন</button>
+    </div>
+
+    <!-- মূল অ্যাডমিন ড্যাশবোর্ড -->
+    <div id="adminDashboard" style="display:none;">
+      <div class="hero">
+        <div class="hero-top">
+          <h1>👑 Barak Bazar Admin Control</h1>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-wa" onclick="syncFromLiveDB(true)">🔄 Sync Live DB</button>
+            <button class="btn btn-danger" onclick="lockPanel()">Lock</button>
+          </div>
+        </div>
+        <p>Founder: Saleh Ahmed Laskar • ১লা জানুয়ারি লঞ্চ • ১৫ই আগস্ট পর্যন্ত সব সার্ভিস ও বিজ্ঞাপন FREE</p>
+
+        <div class="stats">
+          <div class="stat"><span id="cntPending" class="stat-num">0</span><span class="stat-lbl">Pending</span></div>
+          <div class="stat"><span id="cntAllowed" class="stat-num">0</span><span class="stat-lbl">Allowed</span></div>
+          <div class="stat"><span id="cntRejected" class="stat-num">0</span><span class="stat-lbl">Rejected</span></div>
+          <div class="stat"><span id="cntBlocked" class="stat-num">0</span><span class="stat-lbl">Blocked</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>💬 WhatsApp Command Apply</h2>
+        <div class="cmd-row">
+          <input type="text" id="cmdInput" class="form-input" placeholder="যেমন: ALLOW #BB101 বা REJECT #BB101 বা BLOCK #BB101">
+          <button class="btn btn-wa" onclick="runCommand()">Apply</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>📋 সব Submissions (Allow / Reject / Block)</h2>
+        <div id="recordsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PIN = '12193';
+    const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbz18lov5i7FcDM5NhOqsKnf2QZEFvLu9xJI6C5rwx4LeJnDzwaq7pyl9mJkWw_OCCvyDg/exec';
+
+    function escapeHtml(t) {
+      const d = document.createElement('div');
+      d.textContent = t || '';
+      return d.innerHTML;
+    }
+
+    function getRecords() {
+      try { return JSON.parse(localStorage.getItem('bb_records_v2') || '[]'); }
+      catch (e) { return []; }
+    }
+
+    function saveRecords(list) {
+      localStorage.setItem('bb_records_v2', JSON.stringify(list));
+      renderRecords();
+    }
+
+    function unlockPanel() {
+      const entered = document.getElementById('pinInput').value.trim();
+      if (entered === ADMIN_PIN) {
+        sessionStorage.setItem('bb_admin_auth', '1');
+        document.getElementById('lockScreen').style.display = 'none';
+        document.getElementById('adminDashboard').style.display = 'block';
+        syncFromLiveDB(false);
+        renderRecords();
+      } else {
+        alert('❌ ভুল PIN!');
+      }
+    }
+
+    function lockPanel() {
+      sessionStorage.removeItem('bb_admin_auth');
+      document.getElementById('pinInput').value = '';
+      document.getElementById('adminDashboard').style.display = 'none';
+      document.getElementById('lockScreen').style.display = 'block';
+    }
+
+    function syncFromLiveDB(showAlert) {
+      fetch(WEBHOOK_URL)
+        .then(r => r.json())
+        .then(data => {
+          if (data && Array.isArray(data.records)) {
+            const cleaned = data.records
+              .filter(item => item && item.id && item.title)
+              .map(item => ({
+                id: String(item.id),
+                kind: String(item.kind || 'item'),
+                subKind: String(item.subKind || ''),
+                vtype: String(item.vtype || ''),
+                title: String(item.title || ''),
+                detail: String(item.detail || ''),
+                phone: String(item.phone || ''),
+                district: String(item.district || 'all'),
+                status: String(item.status || 'pending').toLowerCase(),
+                createdAt: String(item.createdAt || '')
+              }))
+              .reverse();
+            saveRecords(cleaned);
+            if (showAlert) alert('✅ BARAK BAZAR LIVE DB থেকে ডেটা সিঙ্ক হয়েছে!');
+          }
+        })
+        .catch(() => {
+          if (showAlert) alert('⚠️ Live DB থেকে ডেটা আনতে সমস্যা হয়েছে।');
+        });
+    }
+
+    function updateStatus(id, newStatus) {
+      const updated = getRecords().map(r => (r.id === id ? { ...r, status: newStatus } : r));
+      saveRecords(updated);
+
+      fetch(WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({
+          actionType: 'update_status',
+          id: id,
+          status: newStatus,
+          pin: ADMIN_PIN
+        })
+      }).catch(() => {});
+    }
+
+    function runCommand() {
+      const raw = document.getElementById('cmdInput').value.trim().toUpperCase();
+      const match = raw.match(/^(ALLOW|REJECT|BLOCK)\s*#?([A-Z0-9]+)$/);
+      if (!match) {
+        alert('সঠিক ফরম্যাটে লিখুন: ALLOW #BB101 বা REJECT #BB101 বা BLOCK #BB101');
+        return;
+      }
+      const statusMap = { ALLOW: 'allowed', REJECT: 'rejected', BLOCK: 'blocked' };
+      const targetId = match[2];
+      const list = getRecords();
+      if (!list.some(r => r.id.toUpperCase() === targetId)) {
+        alert(`#${targetId} আইডির কোনো রেকর্ড পাওয়া যায়নি।`);
+        return;
+      }
+      const nextStatus = statusMap[match[1]];
+      saveRecords(list.map(r => (r.id.toUpperCase() === targetId ? { ...r, status: nextStatus } : r)));
+
+      fetch(WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({
+          actionType: 'update_status',
+          id: targetId,
+          status: nextStatus,
+          pin: ADMIN_PIN
+        })
+      }).catch(() => {});
+
+      document.getElementById('cmdInput').value = '';
+      alert(`#${targetId} স্ট্যাটাস ${match[1]} হিসেবে আপডেট হয়েছে।`);
+    }
+
+    function renderRecords() {
+      const list = getRecords();
+      document.getElementById('cntPending').textContent = list.filter(r => r.status === 'pending').length;
+      document.getElementById('cntAllowed').textContent = list.filter(r => r.status === 'allowed').length;
+      document.getElementById('cntRejected').textContent = list.filter(r => r.status === 'rejected').length;
+      document.getElementById('cntBlocked').textContent = list.filter(r => r.status === 'blocked').length;
+
+      const box = document.getElementById('recordsList');
+      box.innerHTML = '';
+
+      if (list.length === 0) {
+        box.innerHTML = '<p style="font-size:13px; color:#64748b;">এখনো কোনো সাবমিশন পাওয়া যায়নি।</p>';
+        return;
+      }
+
+      list.forEach(r => {
+        const phone = String(r.phone || '').replace(/\D/g, '').slice(-10);
+        const waReply = encodeURIComponent(
+          `Barak Bazar Update (#${r.id} - ${r.title}): আপনার তথ্য আপডেট করা হয়েছে।`
+        );
+
+        box.innerHTML += `
+          <div class="item-card status-${escapeHtml(r.status)}">
+            <div class="item-head">
+              <strong>#${escapeHtml(r.id)} • ${escapeHtml(r.title)}</strong>
+              <span class="badge">${escapeHtml(r.status)}</span>
+            </div>
+            <div class="item-meta">
+              ধরন: <strong>${escapeHtml(r.kind)}</strong> ${r.vtype ? '(' + escapeHtml(r.vtype) + ')' : ''} |
+              জেলা: <strong>${escapeHtml(r.district)}</strong> |
+              ফোন: <strong>${escapeHtml(phone)}</strong><br>
+              বিবরণ: ${escapeHtml(r.detail)}<br>
+              সময়: ${escapeHtml(r.createdAt || '-')}
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-wa" onclick="updateStatus('${r.id}', 'allowed')">✅ Allow</button>
+              <button class="btn btn-warn" onclick="updateStatus('${r.id}', 'rejected')">❌ Reject</button>
+              <button class="btn btn-danger" onclick="updateStatus('${r.id}', 'blocked')">🚫 Block</button>
+              <a href="https://wa.me/91${escapeHtml(phone)}?text=${waReply}" target="_blank" class="btn btn-call">💬 WhatsApp</a>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (sessionStorage.getItem('bb_admin_auth') === '1') {
+        document.getElementById('lockScreen').style.display = 'none';
+        document.getElementById('adminDashboard').style.display = 'block';
+        syncFromLiveDB(false);
+        renderRecords();
+      }
+    });
+  </script>
+</body>
+</html>
