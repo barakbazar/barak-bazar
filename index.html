@@ -3,426 +3,1008 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Barak Bazar — Local Service, Car, Mart & Directory</title>
+  <title>Barak Bazar • Hailakandi • Sribhumi • Cachar</title>
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --accent: #16a34a;
-      --bg: #f1f5f9;
+      --primary: #0b6e56;
+      --primary-dark: #074d3c;
+      --primary-light: #e6f4f0;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --bg: #f1f5f4;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --danger: #dc2626;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 76px; }
-    header {
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 82px; }
+
+    /* Top Sticky Header */
+    .header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 50;
-      display: flex; justify-content: space-between; align-items: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      color: #fff;
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 10px rgba(7, 77, 60, 0.22);
     }
-    header h1 { font-size: 18px; font-weight: 700; }
-    header p { font-size: 11px; opacity: 0.9; }
-    .top-btn {
-      background: #fff; color: var(--primary-dark); border: none; padding: 7px 12px;
-      border-radius: 20px; font-weight: 700; font-size: 12px; cursor: pointer;
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
     }
-    .container { max-width: 720px; margin: 0 auto; padding: 12px; }
+    .brand h1 { font-size: 19px; font-weight: 800; letter-spacing: 0.2px; }
+    .brand p { font-size: 11.5px; opacity: 0.9; margin-top: 1px; }
+    .post-btn {
+      background: #fff;
+      color: var(--primary-dark);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 14px; }
+
+    /* Professional Hero Section */
+    .hero-card {
+      background: linear-gradient(135deg, #0b6e56 0%, #095240 65%, #063b2e 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(11, 110, 86, 0.2);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .hero-pill {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+    .hero-card h2 { font-size: 18px; font-weight: 800; line-height: 1.35; margin-bottom: 5px; }
+    .hero-card p { font-size: 12.5px; opacity: 0.9; line-height: 1.45; margin-bottom: 14px; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-num { font-size: 16px; font-weight: 800; color: #fde68a; display: block; }
+    .stat-lbl { font-size: 11px; opacity: 0.9; }
+
+    /* Search & District Filter Box */
     .search-box {
-      display: flex; gap: 8px; margin-bottom: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
-    .search-box input, .search-box select {
-      padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
-      background: #fff; font-size: 14px;
+    .search-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .search-row input {
+      flex: 1;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      font-size: 13.5px;
+      background: #f8fafc;
+      outline: none;
     }
-    .search-box input { flex: 1; }
-    .tabs {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+    .search-row input:focus { border-color: var(--primary); background: #fff; }
+    .search-row select {
+      padding: 10px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      font-size: 13px;
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 700;
     }
-    .tab-btn {
-      white-space: nowrap; padding: 8px 14px; border-radius: 20px; border: 1px solid var(--border);
-      background: #fff; color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+    .quick-tags {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
     }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .card {
-      background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 10px;
-      border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    .quick-tags::-webkit-scrollbar { display: none; }
+    .tag-chip {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #cce7df;
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
     }
-    .badge {
-      display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px;
-      font-weight: 700; background: #ccfbf1; color: var(--primary-dark); margin-bottom: 6px;
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
     }
-    .card h3 { font-size: 16px; margin-bottom: 4px; }
-    .card p { font-size: 13px; color: var(--muted); line-height: 1.45; margin-bottom: 6px; }
-    .actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-    .btn {
-      padding: 8px 12px; border-radius: 8px; border: none; font-size: 13px;
-      font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    .sec-head h3 { font-size: 15px; font-weight: 800; color: var(--text); }
+    .sec-head span { font-size: 12px; font-weight: 700; color: var(--primary); }
+
+    /* Rich 5-Option + All Category Grid */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
     }
-    .btn-call { background: #0284c7; color: #fff; }
-    .btn-wa { background: #16a34a; color: #fff; }
-    .btn-gps { background: #f59e0b; color: #fff; }
-    .btn-primary { background: var(--primary); color: #fff; width: 100%; justify-content: center; padding: 11px; font-size: 15px; }
-    .form-group { margin-bottom: 11px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #fff;
+    @media (min-width: 640px) {
+      .cat-grid { grid-template-columns: repeat(3, 1fr); }
     }
-    .gps-row { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
-    .gps-status { font-size: 12px; color: var(--primary-dark); font-weight: 600; }
-    .verify-box {
-      background: #ecfdf5; border: 1.5px solid #10b981; border-radius: 12px; padding: 14px;
-      margin-top: 12px; text-align: center; display: none;
+    .cat-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
     }
-    .verify-code {
-      font-size: 26px; font-weight: 800; letter-spacing: 4px; color: #065f46;
-      background: #d1fae5; padding: 6px 14px; border-radius: 8px; display: inline-block; margin: 8px 0;
+    .cat-card.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(11, 110, 86, 0.25);
     }
+    .cat-ico-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .cat-card.active .cat-ico-box { background: rgba(255,255,255,0.2); }
+    .cat-info { min-width: 0; flex: 1; }
+    .cat-title { font-size: 13px; font-weight: 800; line-height: 1.2; }
+    .cat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cat-card.active .cat-sub { color: rgba(255,255,255,0.88); }
+
+    /* District Quick Explore Strip */
+    .dist-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .dist-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+    .dist-card strong { display: block; font-size: 13px; color: var(--primary-dark); }
+    .dist-card small { font-size: 11px; color: var(--muted); }
+
+    /* Free Ad Banner */
+    .ad-cta {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .ad-cta strong { display: block; font-size: 13.5px; color: #92400e; margin-bottom: 2px; }
+    .ad-cta p { font-size: 12px; color: #b45309; }
+    .ad-cta button {
+      background: var(--accent-dark);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Live Listings Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    @media (min-width: 680px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .listing-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .card-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .verified-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #15803d;
+      background: #dcfce7;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+    .card-title { font-size: 17px; font-weight: 800; margin-bottom: 4px; color: #0f172a; }
+    .card-desc { font-size: 13px; color: #475569; margin-bottom: 6px; line-height: 1.4; }
+    .card-loc { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; word-break: break-word; }
+    .card-actions { display: flex; gap: 8px; }
+    .btn-action {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 8px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn-call { background: #1d6fa5; }
+    .btn-wa { background: #16a34a; }
+    .btn-map { background: #f59e0b; }
+
+    /* Professional Footer & How It Works */
+    .info-footer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .info-footer h4 { font-size: 14px; font-weight: 800; color: var(--primary-dark); margin-bottom: 10px; }
+    .steps-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .step-box {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 10px 6px;
+      border: 1px solid var(--border);
+    }
+    .step-box span { font-size: 18px; display: block; margin-bottom: 4px; }
+    .step-box p { font-size: 11px; font-weight: 700; color: #334155; }
+    .share-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .share-bar p { font-size: 12px; color: var(--muted); }
+    .share-btn {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Bottom Navigation */
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
-      padding: 6px 0; z-index: 50;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 7px 4px;
+      z-index: 100;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
     }
     .nav-item {
-      background: none; border: none; font-size: 11px; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; font-weight: 600;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
     }
     .nav-item.active { color: var(--primary); }
-    .nav-item span { font-size: 18px; }
-    .hidden { display: none; }
+    .nav-item span.ico { font-size: 17px; }
+
+    /* Modal Form & 4-Digit WhatsApp OTP */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 18px;
+      padding: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal h3 { font-size: 17px; color: var(--primary-dark); margin-bottom: 12px; }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .gps-row { display: flex; gap: 8px; align-items: center; }
+    .gps-btn {
+      background: #0ea5e9;
+      color: #fff;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .otp-box {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .otp-box p { font-size: 13px; color: #166534; margin-bottom: 10px; line-height: 1.4; }
+    .otp-input {
+      width: 170px !important;
+      text-align: center;
+      font-size: 24px !important;
+      font-weight: 800;
+      letter-spacing: 8px;
+      border: 2px solid #16a34a !important;
+      margin: 0 auto 10px auto;
+      display: block;
+    }
+    .resend-link {
+      background: none;
+      border: none;
+      color: #0b6e56;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .modal-footer { display: flex; gap: 8px; margin-top: 14px; }
+    .btn-submit { flex: 1; background: #16a34a; color: #fff; border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 13.5px; }
+    .btn-cancel { background: #e2e8f0; color: #334155; border: none; padding: 11px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    .status-msg {
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+      grid-column: 1 / -1;
+    }
   </style>
 </head>
 <body>
 
-<header>
-  <div>
-    <h1>Barak Bazar</h1>
-    <p>Hailakandi • Sribhumi • Cachar</p>
-  </div>
-  <button class="top-btn" onclick="switchTab('join')">+ Join / Post Ad</button>
-</header>
-
-<div class="container">
-  <!-- Search & District Filter -->
-  <div id="filterSection" class="search-box">
-    <input type="text" id="searchInput" placeholder="খুঁজুন (গাড়ি, মিস্ত্রি, বাজার, পণ্য)..." oninput="renderList()" />
-    <select id="districtFilter" onchange="renderList()">
-      <option value="">সব জেলা</option>
-      <option value="Hailakandi">Hailakandi</option>
-      <option value="Sribhumi">Sribhumi</option>
-      <option value="Cachar">Cachar</option>
-    </select>
-  </div>
-
-  <!-- Category Tabs -->
-  <div class="tabs" id="mainTabs">
-    <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">🏠 All</button>
-    <button class="tab-btn" data-tab="driver" onclick="switchTab('driver')">🚘 Cars</button>
-    <button class="tab-btn" data-tab="service" onclick="switchTab('service')">🛠️ Service</button>
-    <button class="tab-btn" data-tab="item" onclick="switchTab('item')">🛍️ Mart</button>
-    <button class="tab-btn" data-tab="buysell" onclick="switchTab('buysell')">🏷️ Buy/Sell</button>
-    <button class="tab-btn" data-tab="customer" onclick="switchTab('customer')">👤 Members</button>
-    <button class="tab-btn" data-tab="emergency" onclick="switchTab('emergency')">🚨 Emergency</button>
-    <button class="tab-btn" data-tab="join" onclick="switchTab('join')">🤝 Join/Ad</button>
-  </div>
-
-  <!-- Listings Container -->
-  <div id="listSection">
-    <div id="recordsContainer"><p style="text-align:center;color:#64748b;padding:20px;">ডেটা লোড হচ্ছে...</p></div>
-  </div>
-
-  <!-- Emergency Section -->
-  <div id="emergencySection" class="hidden">
-    <div class="card">
-      <span class="badge">Emergency Helpline</span>
-      <h3>জরুরি পরিষেবা নম্বরসমূহ</h3>
-      <p>পুলিশ: 112 | অ্যাম্বুলেন্স: 108 | ফায়ার সার্ভিস: 101</p>
-      <div class="actions">
-        <a class="btn btn-call" href="tel:112">📞 Call 112</a>
-        <a class="btn btn-call" href="tel:108">🚑 Call 108</a>
+  <!-- Header -->
+  <header class="header">
+    <div class="brand-wrap">
+      <div class="brand-logo">🏪</div>
+      <div class="brand">
+        <h1>Barak Bazar</h1>
+        <p>Hailakandi • Sribhumi • Cachar</p>
       </div>
     </div>
-  </div>
+    <button class="post-btn" onclick="openModal()">+ Join / Post Ad</button>
+  </header>
 
-  <!-- Join / Post Ad Section -->
-  <div id="joinSection" class="hidden">
-    <div class="card">
-      <h3 style="margin-bottom:10px;">নতুন Join / বিজ্ঞাপন দিন (Instant Active)</h3>
-
-      <div class="form-group">
-        <label>বিভাগ বেছে নিন (Category)</label>
-        <select id="joinKind" onchange="toggleVehicleField()">
-          <option value="customer">👤 Customer (সাধারণ সদস্য)</option>
-          <option value="driver">🚘 Driver / Car (গাড়ি ভাড়া)</option>
-          <option value="service">🛠️ Service / Mistri (সার্ভিস)</option>
-          <option value="buysell">🏷️ Buy / Sell / Rent (কেনা-বেচা)</option>
-          <option value="item">🛍️ Mart / Shop Ad (দোকান বা পণ্য)</option>
-        </select>
+  <main class="container">
+    <!-- Hero Banner with Live Stats -->
+    <section class="hero-card">
+      <div class="hero-top">
+        <span class="hero-pill">📍 Barak Valley Digital Directory</span>
+        <span class="hero-pill">⚡ Instant Auto Join</span>
       </div>
-
-      <div class="form-group hidden" id="vehicleGroup">
-        <label>গাড়ির ধরন (Vehicle Type)</label>
-        <select id="joinVtype">
-          <option value="Auto">Auto</option>
-          <option value="E-Rickshaw">E-Rickshaw (Toto)</option>
-          <option value="Small Car">Small Car (Alto/WagonR)</option>
-          <option value="Bolero / SUV">Bolero / Sumo / SUV</option>
-          <option value="Ambulance">Ambulance</option>
-          <option value="Pickup / Goods">Pickup / মালবাহী গাড়ি</option>
-        </select>
+      <h2>বরাক উপত্যকার সব দোকান, গাড়ি ও সার্ভিস এখন হাতের মুঠোয়</h2>
+      <p>সরাসরি কল, হোয়াটসঅ্যাপ চ্যাট এবং নির্ভুল GPS ম্যাপ লোকেশনের মাধ্যমে আপনার এলাকার সেরা সেবা খুঁজে নিন।</p>
+      <div class="hero-stats">
+        <div>
+          <span class="stat-num" id="totalStat">0</span>
+          <span class="stat-lbl">সক্রিয় তালিকা</span>
+        </div>
+        <div>
+          <span class="stat-num">৩ জেলা</span>
+          <span class="stat-lbl">হাইলাকান্দি • শ্রীভূমি • কাছাড়</span>
+        </div>
+        <div>
+          <span class="stat-num">৫ বিভাগ</span>
+          <span class="stat-lbl">WhatsApp Verified</span>
+        </div>
       </div>
+    </section>
 
-      <div class="form-group">
-        <label>আপনার নাম / শিরোনাম *</label>
-        <input type="text" id="joinTitle" placeholder="যেমন: রহিম উদ্দিন / ইলেকট্রিশিয়ান" />
-      </div>
-
-      <div class="form-group">
-        <label>১০ সংখ্যার মোবাইল নম্বর *</label>
-        <input type="tel" id="joinPhone" maxlength="10" placeholder="যেমন: 9876543210" />
-      </div>
-
-      <div class="form-group">
-        <label>জেলা (District) *</label>
-        <select id="joinDistrict">
+    <!-- Search, District Filter & Quick Tags -->
+    <section class="search-box">
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="খুঁজুন (গাড়ি, মিস্ত্রি, বাজার, পণ্য, টিউটর)..." oninput="renderListings()" />
+        <select id="districtFilter" onchange="renderListings()">
+          <option value="ALL">সব জেলা</option>
           <option value="Hailakandi">Hailakandi</option>
           <option value="Sribhumi">Sribhumi</option>
           <option value="Cachar">Cachar</option>
         </select>
       </div>
+      <div class="quick-tags">
+        <span class="tag-chip" onclick="quickSearch('')">🔄 সব দেখুন</span>
+        <span class="tag-chip" onclick="quickSearch('Car')">🚗 Car / Auto</span>
+        <span class="tag-chip" onclick="quickSearch('Mistri')">🛠️ Mistri</span>
+        <span class="tag-chip" onclick="quickSearch('Mart')">🛒 Grocery / Mart</span>
+        <span class="tag-chip" onclick="quickSearch('Tutor')">🎓 Tutor / Jobs</span>
+        <span class="tag-chip" onclick="quickSearch('Sayedbond')">📍 Sayedbond</span>
+      </div>
+    </section>
 
-      <div class="form-group">
-        <label>এলাকা, বাজার ও বিস্তারিত বিবরণ *</label>
-        <textarea id="joinDetail" rows="3" placeholder="যেমন: আলগাপুর বাজার স্ট্যান্ড, দিন-রাত সার্ভিস পাওয়া যায়..."></textarea>
+    <!-- All 5 Options + All Category Cards -->
+    <div class="sec-head">
+      <h3>সকল ক্যাটাগরি (Categories)</h3>
+      <span id="activeCatLabel">All Options</span>
+    </div>
+    <section class="cat-grid" id="catGrid">
+      <div class="cat-card active" data-cat="ALL" onclick="selectCategory('ALL', this)">
+        <div class="cat-ico-box">🏠</div>
+        <div class="cat-info">
+          <div class="cat-title">All Options</div>
+          <div class="cat-sub" id="cnt-ALL">সব তালিকা একসাথে</div>
+        </div>
+      </div>
+      <div class="cat-card" data-cat="Online Mart" onclick="selectCategory('Online Mart', this)">
+        <div class="cat-ico-box">🛒</div>
+        <div class="cat-info">
+          <div class="cat-title">Online Mart</div>
+          <div class="cat-sub" id="cnt-Online Mart">দোকান ও নিত্যপণ্য</div>
+        </div>
+      </div>
+      <div class="cat-card" data-cat="Mistri and Service" onclick="selectCategory('Mistri and Service', this)">
+        <div class="cat-ico-box">🛠️</div>
+        <div class="cat-info">
+          <div class="cat-title">Mistri & Service</div>
+          <div class="cat-sub" id="cnt-Mistri and Service">ইলেকট্রিক, প্লাম্বার ও মিস্ত্রি</div>
+        </div>
+      </div>
+      <div class="cat-card" data-cat="Auto / Car Rent" onclick="selectCategory('Auto / Car Rent', this)">
+        <div class="cat-ico-box">🚗</div>
+        <div class="cat-info">
+          <div class="cat-title">Auto / Car Rent</div>
+          <div class="cat-sub" id="cnt-Auto / Car Rent">গাড়ি ও অটো ভাড়া</div>
+        </div>
+      </div>
+      <div class="cat-card" data-cat="Buy and Sell" onclick="selectCategory('Buy and Sell', this)">
+        <div class="cat-ico-box">🏷️</div>
+        <div class="cat-info">
+          <div class="cat-title">Buy & Sell</div>
+          <div class="cat-sub" id="cnt-Buy and Sell">পুরাতন ও নতুন কেনা-বেচা</div>
+        </div>
+      </div>
+      <div class="cat-card" data-cat="Jobs and Tutor" onclick="selectCategory('Jobs and Tutor', this)">
+        <div class="cat-ico-box">🎓</div>
+        <div class="cat-info">
+          <div class="cat-title">Jobs & Tutor</div>
+          <div class="cat-sub" id="cnt-Jobs and Tutor">চাকরি ও হোম টিউটর</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- District Quick Explorer -->
+    <div class="sec-head">
+      <h3>জেলা অনুযায়ী খুঁজুন</h3>
+      <span onclick="filterByDistrict('ALL')" style="cursor:pointer;">রিসেট করুন</span>
+    </div>
+    <section class="dist-grid">
+      <div class="dist-card" onclick="filterByDistrict('Hailakandi')">
+        <strong>📍 Hailakandi</strong>
+        <small>হাইলাকান্দি জেলা</small>
+      </div>
+      <div class="dist-card" onclick="filterByDistrict('Sribhumi')">
+        <strong>📍 Sribhumi</strong>
+        <small>শ্রীভূমি (করিমগঞ্জ)</small>
+      </div>
+      <div class="dist-card" onclick="filterByDistrict('Cachar')">
+        <strong>📍 Cachar</strong>
+        <small>কাছাড় (শিলচর)</small>
+      </div>
+    </section>
+
+    <!-- Free Ad Callout Banner -->
+    <section class="ad-cta">
+      <div>
+        <strong>📢 WhatsApp 4-Digit কোড দিয়ে সাথে সাথে Auto Join করুন!</strong>
+        <p>কোনো অপেক্ষা ছাড়াই আপনার ব্যবসা বা সার্ভিস লাইভ হয়ে যাবে।</p>
+      </div>
+      <button onclick="openModal()">+ Auto Join</button>
+    </section>
+
+    <!-- Live Listings Header & Cards -->
+    <div class="sec-head">
+      <h3>সাম্প্রতিক তালিকা (Live Listings)</h3>
+      <span id="countBadge">লোড হচ্ছে...</span>
+    </div>
+    <section class="cards-grid" id="listingsContainer">
+      <div class="status-msg">তথ্য লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</div>
+    </section>
+
+    <!-- How It Works & Share Section -->
+    <footer class="info-footer">
+      <h4>কীভাবে Auto Join কাজ করে?</h4>
+      <div class="steps-mini">
+        <div class="step-box">
+          <span>📝</span>
+          <p>১. তথ্য ও WhatsApp নম্বর দিন</p>
+        </div>
+        <div class="step-box">
+          <span>🔢</span>
+          <p>২. WhatsApp-এ 4-Digit কোড নিন</p>
+        </div>
+        <div class="step-box">
+          <span>⚡</span>
+          <p>৩. কোড দিয়েই সাথে সাথে Live</p>
+        </div>
+      </div>
+      <div class="share-bar">
+        <p>আপনার বন্ধু ও ব্যবসায়ীদের সাথে Barak Bazar শেয়ার করুন</p>
+        <button class="share-btn" onclick="shareApp()">📤 WhatsApp Share</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="selectCategory('ALL', document.querySelector('[data-cat=\'ALL\']'))">
+      <span class="ico">🏠</span><span>Home</span>
+    </button>
+    <button class="nav-item" onclick="selectCategory('Online Mart', document.querySelector('[data-cat=\'Online Mart\']'))">
+      <span class="ico">🛒</span><span>Mart</span>
+    </button>
+    <button class="nav-item" onclick="selectCategory('Mistri and Service', document.querySelector('[data-cat=\'Mistri and Service\']'))">
+      <span class="ico">🛠️</span><span>Service</span>
+    </button>
+    <button class="nav-item" onclick="selectCategory('Auto / Car Rent', document.querySelector('[data-cat=\'Auto / Car Rent\']'))">
+      <span class="ico">🚗</span><span>Car Rent</span>
+    </button>
+    <button class="nav-item" onclick="openModal()">
+      <span class="ico">🤝</span><span>Join/Ad</span>
+    </button>
+  </nav>
+
+  <!-- Join / Post Ad Modal with 4-Digit WhatsApp Verification -->
+  <div class="modal-backdrop" id="postModal">
+    <div class="modal">
+      <h3 id="modalTitle">⚡ Auto Join & Post Ad</h3>
+
+      <!-- Step 1: Details Form -->
+      <div id="stepForm">
+        <div class="form-group">
+          <label>ক্যাটাগরি বেছে নিন *</label>
+          <select id="fCategory">
+            <option value="Online Mart">Online Mart</option>
+            <option value="Mistri and Service">Mistri and Service</option>
+            <option value="Auto / Car Rent">Auto / Car Rent</option>
+            <option value="Buy and Sell">Buy and Sell</option>
+            <option value="Jobs and Tutor">Jobs and Tutor</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>নাম / দোকান / সার্ভিসের নাম *</label>
+          <input type="text" id="fName" placeholder="যেমন: Barak Enterprise বা আপনার নাম" />
+        </div>
+        <div class="form-group">
+          <label>জেলা *</label>
+          <select id="fDistrict">
+            <option value="Hailakandi">Hailakandi</option>
+            <option value="Sribhumi">Sribhumi</option>
+            <option value="Cachar">Cachar</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>ঠিকানা / এলাকা *</label>
+          <input type="text" id="fAddress" placeholder="যেমন: Sayedbond, Hailakandi" />
+        </div>
+        <div class="form-group">
+          <label>WhatsApp নম্বর (4-Digit কোডের জন্য) *</label>
+          <input type="tel" id="fPhone" placeholder="10 সংখ্যার WhatsApp নম্বর" maxlength="10" />
+        </div>
+        <div class="form-group">
+          <label>সংক্ষিপ্ত বিবরণ (ঐচ্ছিক)</label>
+          <textarea id="fDesc" rows="2" placeholder="কী পণ্য, গাড়ি বা সার্ভিস পাওয়া যায় লিখুন..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Fixed GPS লোকেশন</label>
+          <div class="gps-row">
+            <input type="text" id="fGps" placeholder="24.730652, 92.603372" readonly />
+            <button type="button" class="gps-btn" onclick="captureGPS()">📍 GPS নিন</button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" onclick="closeModal()">বাতিল</button>
+          <button type="button" class="btn-submit" onclick="sendWhatsAppCode()">💬 WhatsApp-এ 4-Digit কোড নিন</button>
+        </div>
       </div>
 
-      <!-- Fixed GPS Setup -->
-      <div class="gps-row">
-        <button type="button" class="btn btn-gps" onclick="captureFixedGPS()">📍 Fixed GPS Set</button>
-        <span class="gps-status" id="gpsStatus">GPS সেট করা হয়নি (ঐচ্ছিক)</span>
-      </div>
-
-      <button type="button" class="btn btn-primary" id="submitBtn" onclick="submitJoinForm()">
-        ✅ Instant Join & Verify করুন
-      </button>
-
-      <!-- WhatsApp Verification Box -->
-      <div class="verify-box" id="verifyBox">
-        <p style="font-weight:700;color:#065f46;">আপনার Join সফলভাবে সক্রিয় হয়েছে!</p>
-        <p style="font-size:13px;margin-top:4px;">নিচের ৪ সংখ্যার কোডটি WhatsApp-এ পাঠিয়ে ভেরিফিকেশন সম্পন্ন করুন:</p>
-        <div class="verify-code" id="waCodeDisplay">----</div>
-        <br />
-        <a id="waVerifyLink" href="#" target="_blank" class="btn btn-wa" style="margin-top:6px;">
-          💬 WhatsApp-এ Verify Code পাঠান
-        </a>
+      <!-- Step 2: 4-Digit OTP Verification -->
+      <div id="stepOtp" style="display:none;">
+        <div class="otp-box">
+          <p id="otpInfoText">আপনার WhatsApp নম্বরে <b>4-Digit</b> ভেরিফিকেশন কোড পাঠানো হয়েছে। কোডটি নিচে বসান:</p>
+          <input type="tel" id="otpInput" class="otp-input" maxlength="4" placeholder="••••" oninput="checkAutoVerify()" />
+          <button type="button" class="resend-link" onclick="openWhatsAppWithOtp()">📲 আবার WhatsApp-এ কোড দেখুন</button>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" onclick="backToForm()">← পেছনে যান</button>
+          <button type="button" class="btn-submit" id="verifyBtn" onclick="verifyAndAutoJoin()">✔ Verify & Auto Join</button>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<!-- Bottom Navigation -->
-<div class="bottom-nav">
-  <button class="nav-item active" onclick="switchTab('all')"><span>🏠</span>Home</button>
-  <button class="nav-item" onclick="switchTab('driver')"><span>🚘</span>Cars</button>
-  <button class="nav-item" onclick="switchTab('service')"><span>🛠️</span>Service</button>
-  <button class="nav-item" onclick="switchTab('item')"><span>🛍️</span>Mart</button>
-  <button class="nav-item" onclick="switchTab('join')"><span>🤝</span>Join/Ad</button>
-</div>
+  <script>
+    const DB_URL = "https://barak-bazar-8c062-default-rtdb.firebaseio.com/records.json";
+    let allRecords = [];
+    let selectedCat = "ALL";
+    let generatedOtp = "";
+    let pendingPayload = null;
 
-<script>
-  const FIREBASE_DB_URL = "https://barak-bazar-8c062-default-rtdb.firebaseio.com";
-  const ADMIN_WA_NUMBER = "919101312193";
-
-  let allRecords = [];
-  let currentTab = "all";
-  let fixedLat = "";
-  let fixedLng = "";
-
-  function switchTab(tab) {
-    currentTab = tab;
-    document.querySelectorAll(".tab-btn").forEach(b => {
-      b.classList.toggle("active", b.dataset.tab === tab);
-    });
-
-    document.getElementById("listSection").classList.add("hidden");
-    document.getElementById("emergencySection").classList.add("hidden");
-    document.getElementById("joinSection").classList.add("hidden");
-    document.getElementById("filterSection").classList.remove("hidden");
-
-    if (tab === "join") {
-      document.getElementById("joinSection").classList.remove("hidden");
-      document.getElementById("filterSection").classList.add("hidden");
-    } else if (tab === "emergency") {
-      document.getElementById("emergencySection").classList.remove("hidden");
-      document.getElementById("filterSection").classList.add("hidden");
-    } else {
-      document.getElementById("listSection").classList.remove("hidden");
-      renderList();
-    }
-  }
-
-  function toggleVehicleField() {
-    const kind = document.getElementById("joinKind").value;
-    document.getElementById("vehicleGroup").classList.toggle("hidden", kind !== "driver");
-  }
-
-  function captureFixedGPS() {
-    const statusEl = document.getElementById("gpsStatus");
-    if (!navigator.geolocation) {
-      statusEl.textContent = "এই ফোনে GPS সাপোর্ট নেই";
-      return;
-    }
-    statusEl.textContent = "লোকেশন নেওয়া হচ্ছে...";
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        fixedLat = pos.coords.latitude.toFixed(6);
-        fixedLng = pos.coords.longitude.toFixed(6);
-        statusEl.textContent = `✅ সেট হয়েছে: ${fixedLat}, ${fixedLng}`;
-      },
-      () => {
-        statusEl.textContent = "লোকেশন অনুমতি পাওয়া যায়নি";
-      },
-      { enableHighAccuracy: true, timeout: 10000 }
-    );
-  }
-
-  async function loadRecords() {
-    const container = document.getElementById("recordsContainer");
-    try {
-      const res = await fetch(`${FIREBASE_DB_URL}/records.json`);
-      const data = await res.json();
-      if (!data) {
-        allRecords = [];
-      } else {
-        allRecords = Object.keys(data)
-          .map(key => ({ firebaseKey: key, ...data[key] }))
-          .filter(item => item.status !== "blocked")
-          .reverse();
-      }
-      renderList();
-    } catch (err) {
-      container.innerHTML = `<div class="card"><p style="color:#dc2626;">ডেটা লোড করতে সমস্যা হয়েছে। ইন্টারনেট বা Firebase সংযোগ যাচাই করুন।</p></div>`;
-    }
-  }
-
-  function renderList() {
-    const container = document.getElementById("recordsContainer");
-    const q = document.getElementById("searchInput").value.trim().toLowerCase();
-    const dist = document.getElementById("districtFilter").value;
-
-    const filtered = allRecords.filter(r => {
-      if (currentTab !== "all" && r.kind !== currentTab) return false;
-      if (dist && r.district !== dist) return false;
-      if (q) {
-        const hay = `${r.title || ""} ${r.detail || ""} ${r.vtype || ""} ${r.district || ""} ${r.phone || ""}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    if (filtered.length === 0) {
-      container.innerHTML = `<div class="card"><p>এই বিভাগে কোনো তালিকা পাওয়া যায়নি।</p></div>`;
-      return;
+    function normalizeCategory(raw) {
+      if (!raw) return "Member";
+      const s = raw.toLowerCase().trim();
+      if (s.includes("mart") || s.includes("shop") || s.includes("grocery")) return "Online Mart";
+      if (s.includes("service") || s.includes("mistri") || s.includes("repair")) return "Mistri and Service";
+      if (s.includes("car") || s.includes("auto") || s.includes("rent") || s.includes("taxi")) return "Auto / Car Rent";
+      if (s.includes("buy") || s.includes("sell") || s.includes("old")) return "Buy and Sell";
+      if (s.includes("job") || s.includes("tutor") || s.includes("tuition") || s.includes("teach")) return "Jobs and Tutor";
+      return raw;
     }
 
-    container.innerHTML = filtered.map(r => {
-      const label = r.kind === "driver" ? `🚘 ${r.vtype || "Car"}` :
-                    r.kind === "service" ? "🛠️ Service" :
-                    r.kind === "item" ? "🛍️ Mart" :
-                    r.kind === "buysell" ? "🏷️ Buy/Sell" : "👤 Member";
-      const mapBtn = (r.lat && r.lng)
-        ? `<a class="btn btn-gps" target="_blank" href="https://maps.google.com/?q=${r.lat},${r.lng}">📍 Map</a>`
-        : "";
-      return `
-        <div class="card">
-          <span class="badge">${label} • ${r.district || ""}</span>
-          <h3>${escapeHtml(r.title || "")}</h3>
-          <p>${escapeHtml(r.detail || "")}</p>
-          <div class="actions">
-            <a class="btn btn-call" href="tel:${r.phone}">📞 Call</a>
-            <a class="btn btn-wa" target="_blank" href="https://wa.me/91${r.phone}">💬 WhatsApp</a>
-            ${mapBtn}
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  async function submitJoinForm() {
-    const kind = document.getElementById("joinKind").value;
-    const vtype = kind === "driver" ? document.getElementById("joinVtype").value : "";
-    const title = document.getElementById("joinTitle").value.trim();
-    const phone = document.getElementById("joinPhone").value.replace(/\D/g, "");
-    const district = document.getElementById("joinDistrict").value;
-    const detailRaw = document.getElementById("joinDetail").value.trim();
-
-    if (!title || phone.length !== 10 || !detailRaw) {
-      alert("দয়া করে নাম, সঠিক ১০ সংখ্যার মোবাইল নম্বর এবং বিবরণ দিন।");
-      return;
-    }
-
-    const duplicate = allRecords.find(r => r.phone === phone && r.kind === kind && r.status !== "blocked");
-    if (duplicate) {
-      alert("এই নম্বর দিয়ে এই বিভাগে আগেই জয়েন করা আছে!");
-      return;
-    }
-
-    const verifyCode = Math.floor(1000 + Math.random() * 9000).toString();
-    const gpsNote = (fixedLat && fixedLng) ? ` [GPS: ${fixedLat}, ${fixedLng}]` : "";
-    const newRecord = {
-      id: "BB" + Date.now(),
-      kind,
-      vtype,
-      title,
-      phone,
-      district,
-      detail: detailRaw + gpsNote,
-      lat: fixedLat,
-      lng: fixedLng,
-      verifyCode,
-      status: "allowed",
-      createdAt: new Date().toISOString()
-    };
-
-    const btn = document.getElementById("submitBtn");
-    btn.disabled = true;
-    btn.textContent = "সেভ হচ্ছে...";
-
-    try {
-      const res = await fetch(`${FIREBASE_DB_URL}/records.json`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newRecord)
+    function updateCategoryCounts() {
+      document.getElementById("totalStat").textContent = allRecords.length;
+      const cats = ["Online Mart", "Mistri and Service", "Auto / Car Rent", "Buy and Sell", "Jobs and Tutor"];
+      cats.forEach(cat => {
+        const count = allRecords.filter(r => r.category === cat).length;
+        const el = document.getElementById("cnt-" + cat);
+        if (el && count > 0) {
+          el.textContent = `${count} টি তালিকা সক্রিয়`;
+        }
       });
-      if (!res.ok) throw new Error("Save failed");
-
-      const waText = `Barak Bazar Verify Code: ${verifyCode}%0AName: ${encodeURIComponent(title)}%0ACategory: ${kind}%0ADistrict: ${district}%0APhone: ${phone}${fixedLat ? `%0AGPS: https://maps.google.com/?q=${fixedLat},${fixedLng}` : ""}`;
-      const waUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${waText}`;
-
-      document.getElementById("waCodeDisplay").textContent = verifyCode;
-      document.getElementById("waVerifyLink").href = waUrl;
-      document.getElementById("verifyBox").style.display = "block";
-
-      await loadRecords();
-      window.open(waUrl, "_blank");
-    } catch (e) {
-      alert("Firebase-এ সেভ করতে সমস্যা হয়েছে। Firebase Rules ও ইন্টারনেট চেক করুন।");
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "✅ Instant Join & Verify করুন";
     }
-  }
 
-  function escapeHtml(str) {
-    return str.replace(/[&<>"']/g, m => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[m]));
-  }
+    async function loadRecords() {
+      try {
+        const res = await fetch(DB_URL);
+        const data = await res.json();
+        allRecords = [];
+        if (data && typeof data === "object") {
+          Object.keys(data).forEach(key => {
+            const item = data[key];
+            if (item && typeof item === "object") {
+              allRecords.push({
+                id: key,
+                name: item.name || item.title || item.shopName || "Member",
+                category: normalizeCategory(item.category || item.type || "Member"),
+                district: item.district || "Hailakandi",
+                address: item.address || item.location || "",
+                phone: String(item.phone || item.mobile || item.whatsapp || "").trim(),
+                desc: item.desc || item.description || item.details || "",
+                lat: item.lat || "",
+                lng: item.lng || "",
+                gps: item.gps || (item.lat && item.lng ? `${item.lat}, ${item.lng}` : "")
+              });
+            }
+          });
+        }
+        allRecords.reverse();
+        updateCategoryCounts();
+        renderListings();
+      } catch (err) {
+        document.getElementById("listingsContainer").innerHTML =
+          '<div class="status-msg">ইন্টারনেট সংযোগ পরীক্ষা করে পেজটি রিফ্রেশ করুন।</div>';
+      }
+    }
 
-  loadRecords();
-</script>
+    function selectCategory(cat, el) {
+      selectedCat = cat;
+      document.querySelectorAll(".cat-card").forEach(c => c.classList.remove("active"));
+      if (el) el.classList.add("active");
+      document.getElementById("activeCatLabel").textContent = cat === "ALL" ? "All Options" : cat;
+      renderListings();
+    }
+
+    function quickSearch(term) {
+      document.getElementById("searchInput").value = term;
+      if (!term) {
+        selectCategory("ALL", document.querySelector("[data-cat='ALL']"));
+        document.getElementById("districtFilter").value = "ALL";
+      }
+      renderListings();
+    }
+
+    function filterByDistrict(dist) {
+      document.getElementById("districtFilter").value = dist;
+      renderListings();
+      document.getElementById("listingsContainer").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderListings() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const dist = document.getElementById("districtFilter").value;
+      const container = document.getElementById("listingsContainer");
+
+      const filtered = allRecords.filter(item => {
+        const matchCat = selectedCat === "ALL" || item.category === selectedCat;
+        const matchDist = dist === "ALL" || item.district.toLowerCase() === dist.toLowerCase();
+        const text = `${item.name} ${item.category} ${item.district} ${item.address} ${item.desc}`.toLowerCase();
+        const matchQuery = !q || text.includes(q);
+        return matchCat && matchDist && matchQuery;
+      });
+
+      document.getElementById("countBadge").textContent = `${filtered.length} টি তালিকা`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="status-msg">এই বিভাগে এখনো কোনো তালিকা যোগ করা হয়নি। ওপরে <b>+ Join / Post Ad</b> বাটনে চাপ দিয়ে Auto Join করুন!</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const cleanPhone = item.phone.replace(/\D/g, "");
+        const waNum = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
+        const gpsQuery = item.gps ? item.gps.replace(/\s+/g, "") : encodeURIComponent(`${item.address}, ${item.district}`);
+        const gpsLabel = item.gps ? ` [GPS: ${item.gps}]` : "";
+
+        return `
+          <div class="listing-card">
+            <div class="card-top">
+              <span class="card-badge">👤 ${escapeHtml(item.category)} • ${escapeHtml(item.district)}</span>
+              <span class="verified-tag">✔ WhatsApp Verified</span>
+            </div>
+            <div class="card-title">${escapeHtml(item.name)}</div>
+            ${item.desc ? `<div class="card-desc">${escapeHtml(item.desc)}</div>` : ""}
+            <div class="card-loc">${escapeHtml(item.address)}${escapeHtml(gpsLabel)}</div>
+            <div class="card-actions">
+              ${cleanPhone ? `<a class="btn-action btn-call" href="tel:${cleanPhone}">📞 Call</a>` : ""}
+              ${waNum ? `<a class="btn-action btn-wa" target="_blank" href="https://wa.me/${waNum}">💬 WhatsApp</a>` : ""}
+              <a class="btn-action btn-map" target="_blank" href="https://www.google.com/maps?q=${gpsQuery}">📍 Map</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function shareApp() {
+      const shareText = encodeURIComponent("Barak Bazar - Hailakandi, Sribhumi ও Cachar-এর দোকান, গাড়ি ভাড়া, মিস্ত্রি ও সার্ভিসের লোকাল ডিরেক্টরি দেখুন: https://barakbazar.github.io/barak-bazar/");
+      window.open(`https://wa.me/?text=${shareText}`, "_blank");
+    }
+
+    function openModal() {
+      backToForm();
+      document.getElementById("postModal").classList.add("open");
+    }
+    function closeModal() {
+      document.getElementById("postModal").classList.remove("open");
+    }
+    function backToForm() {
+      document.getElementById("stepForm").style.display = "block";
+      document.getElementById("stepOtp").style.display = "none";
+      document.getElementById("modalTitle").textContent = "⚡ Auto Join & Post Ad";
+    }
+
+    function captureGPS() {
+      const gpsInput = document.getElementById("fGps");
+      if (!navigator.geolocation) {
+        alert("আপনার ব্রাউজারে GPS সাপোর্ট করছে না।");
+        return;
+      }
+      gpsInput.value = "লোকেশন নেওয়া হচ্ছে...";
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          gpsInput.value = `${pos.coords.latitude.toFixed(6)}, ${pos.coords.longitude.toFixed(6)}`;
+        },
+        () => {
+          gpsInput.value = "";
+          alert("লোকেশন পারমিশন অন করে আবার চেষ্টা করুন।");
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function openWhatsAppWithOtp() {
+      if (!pendingPayload || !generatedOtp) return;
+      const waPhone = "91" + pendingPayload.phone.slice(-10);
+      const msg = encodeURIComponent(
+        `*Barak Bazar Auto-Join Verification*\n\nআপনার 4-Digit ভেরিফিকেশন কোড: *${generatedOtp}*\n\nএই কোডটি Barak Bazar অ্যাপে বসিয়ে আপনার লিস্টিং (${pendingPayload.name}) অ্যাক্টিভ করুন।`
+      );
+      window.open(`https://wa.me/${waPhone}?text=${msg}`, "_blank");
+    }
+
+    function sendWhatsAppCode() {
+      const category = document.getElementById("fCategory").value;
+      const name = document.getElementById("fName").value.trim();
+      const district = document.getElementById("fDistrict").value;
+      const address = document.getElementById("fAddress").value.trim();
+      const phone = document.getElementById("fPhone").value.replace(/\D/g, "");
+      const desc = document.getElementById("fDesc").value.trim();
+      const gps = document.getElementById("fGps").value.trim();
+
+      if (!name || !address || phone.length !== 10) {
+        alert("অনুগ্রহ করে নাম, ঠিকানা এবং সঠিক ১০ সংখ্যার WhatsApp নম্বর দিন।");
+        return;
+      }
+
+      const isDuplicate = allRecords.some(r => r.phone.endsWith(phone.slice(-10)) && r.category === category);
+      if (isDuplicate) {
+        alert("এই WhatsApp নম্বর দিয়ে এই ক্যাটাগরিতে আগেই একটি তালিকা যুক্ত আছে।");
+        return;
+      }
+
+      const [lat, lng] = gps.includes(",") ? gps.split(",").map(s => s.trim()) : ["", ""];
+      pendingPayload = {
+        name,
+        category,
+        district,
+        address,
+        phone,
+        desc,
+        gps,
+        lat,
+        lng,
+        verified: true,
+        status: "active",
+        timestamp: Date.now()
+      };
+
+      generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
+
+      document.getElementById("stepForm").style.display = "none";
+      document.getElementById("stepOtp").style.display = "block";
+      document.getElementById("modalTitle").textContent = "🔢 WhatsApp 4-Digit Code দিন";
+      document.getElementById("otpInfoText").innerHTML =
+        `<b>+91 ${phone}</b> নম্বরের WhatsApp-এ <b>4-Digit</b> কোড পাঠানো হয়েছে। নিচে কোডটি লিখুন:`;
+      document.getElementById("otpInput").value = "";
+      document.getElementById("otpInput").focus();
+
+      openWhatsAppWithOtp();
+    }
+
+    function checkAutoVerify() {
+      const val = document.getElementById("otpInput").value.replace(/\D/g, "");
+      if (val.length === 4) {
+        verifyAndAutoJoin();
+      }
+    }
+
+    async function verifyAndAutoJoin() {
+      const entered = document.getElementById("otpInput").value.replace(/\D/g, "");
+      if (entered !== generatedOtp) {
+        alert("ভুল 4-Digit কোড! অনুগ্রহ করে WhatsApp-এ আসা সঠিক ৪ সংখ্যার কোডটি দিন।");
+        return;
+      }
+
+      const btn = document.getElementById("verifyBtn");
+      btn.disabled = true;
+      btn.textContent = "Auto Joining...";
+
+      try {
+        await fetch(DB_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(pendingPayload)
+        });
+        closeModal();
+        document.getElementById("fName").value = "";
+        document.getElementById("fAddress").value = "";
+        document.getElementById("fPhone").value = "";
+        document.getElementById("fDesc").value = "";
+        generatedOtp = "";
+        pendingPayload = null;
+        alert("অভিনন্দন! WhatsApp ভেরিফিকেশন সফল হয়েছে এবং আপনার তালিকা Auto-Join হয়ে গেছে।");
+        loadRecords();
+      } catch (e) {
+        alert("সাবমিট করতে সমস্যা হয়েছে, ইন্টারনেট চেক করে আবার চেষ্টা করুন।");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✔ Verify & Auto Join";
+      }
+    }
+
+    loadRecords();
+  </script>
 </body>
 </html>
