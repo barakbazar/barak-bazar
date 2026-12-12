@@ -11,6 +11,7 @@
       --primary-light: #e6f4f0;
       --accent: #f59e0b;
       --accent-dark: #d97706;
+      --lining: #ea580c;
       --danger: #dc2626;
       --bg: #f1f5f4;
       --card: #ffffff;
@@ -19,64 +20,77 @@
       --border: #e2e8f0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 82px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
 
-    /* Top Sticky Header with Separate Join & Advertise Post Buttons */
+    /* Top Sticky Header with Separate Join, Lining Ad & Advertise Post Buttons */
     .header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
-      padding: 11px 14px;
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
       position: sticky;
       top: 0;
       z-index: 100;
       box-shadow: 0 3px 10px rgba(7, 77, 60, 0.22);
     }
-    .brand-wrap { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .brand-logo {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       background: rgba(255,255,255,0.16);
       border: 1px solid rgba(255,255,255,0.3);
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 19px;
+      font-size: 18px;
       flex-shrink: 0;
     }
-    .brand h1 { font-size: 17.5px; font-weight: 800; letter-spacing: 0.2px; white-space: nowrap; }
-    .brand p { font-size: 10.5px; opacity: 0.9; margin-top: 1px; white-space: nowrap; }
-    .header-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: 0.2px; white-space: nowrap; }
+    .brand p { font-size: 10px; opacity: 0.9; margin-top: 1px; white-space: nowrap; }
+    .header-btns { display: flex; gap: 5px; flex-wrap: wrap; }
     .join-btn {
       background: #fff;
       color: var(--primary-dark);
       border: none;
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 18px;
       font-weight: 800;
-      font-size: 12px;
+      font-size: 11.5px;
       cursor: pointer;
       box-shadow: 0 2px 6px rgba(0,0,0,0.14);
       white-space: nowrap;
     }
-    .adv-btn {
-      background: var(--accent);
+    .lining-btn {
+      background: var(--lining);
       color: #fff;
       border: none;
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 18px;
       font-weight: 800;
-      font-size: 12px;
+      font-size: 11.5px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+      white-space: nowrap;
+    }
+    .adv-btn {
+      background: var(--accent);
+      color: #1e1b08;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 18px;
+      font-weight: 800;
+      font-size: 11.5px;
       cursor: pointer;
       box-shadow: 0 2px 6px rgba(0,0,0,0.16);
       white-space: nowrap;
     }
 
-    /* Top Lining Ad Ticker */
+    /* Top Lining Ad Ticker with Quick Lining Ad Button */
     .lining-ad-bar {
       background: #fffbeb;
       border-bottom: 1.5px solid #fcd34d;
@@ -84,14 +98,14 @@
       display: flex;
       align-items: center;
       overflow: hidden;
-      height: 35px;
+      height: 36px;
       font-size: 12.5px;
       font-weight: 700;
     }
     .lining-badge {
       background: #d97706;
       color: #fff;
-      padding: 0 10px;
+      padding: 0 9px;
       height: 100%;
       display: flex;
       align-items: center;
@@ -118,13 +132,26 @@
       0% { transform: translateX(0); }
       100% { transform: translateX(-100%); }
     }
+    .lining-post-mini {
+      background: var(--lining);
+      color: #fff;
+      border: none;
+      height: 100%;
+      padding: 0 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      z-index: 2;
+    }
 
     /* Full-Width Official Barak Bazar Launch & Free Offer Banner */
     .bb-full-banner {
       width: 100%;
       background: linear-gradient(125deg, #052e24 0%, #0b6e56 48%, #0f766e 78%, #b45309 100%);
       color: #fff;
-      padding: 22px 16px;
+      padding: 20px 16px;
       border-bottom: 3px solid #f59e0b;
       box-shadow: 0 6px 20px rgba(7, 77, 60, 0.22);
       position: relative;
@@ -170,11 +197,10 @@
       border-radius: 20px;
     }
     .bb-full-banner h2 {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 900;
       line-height: 1.3;
       margin-bottom: 6px;
-      letter-spacing: 0.2px;
     }
     .bb-full-banner h2 span { color: #fde68a; }
     .bb-offer-highlight {
@@ -182,7 +208,7 @@
       border-left: 4px solid #fbbf24;
       padding: 9px 12px;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       line-height: 1.45;
       color: #fef3c7;
       font-weight: 700;
@@ -190,31 +216,26 @@
     .bb-banner-right {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       flex-shrink: 0;
     }
     .bb-banner-right button {
       border: none;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 13px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 3px 10px rgba(0,0,0,0.2);
     }
-    .bb-cta-free-join {
-      background: #ffffff;
-      color: #064e3b;
-    }
-    .bb-cta-free-ad {
-      background: #f59e0b;
-      color: #1e1b08;
-    }
+    .bb-cta-free-join { background: #ffffff; color: #064e3b; }
+    .bb-cta-free-lining { background: #ea580c; color: #ffffff; }
+    .bb-cta-free-ad { background: #f59e0b; color: #1e1b08; }
 
     .container { max-width: 980px; margin: 0 auto; padding: 13px; }
 
-    /* Top Ad Banner / Short Video Showcase Slot */
+    /* Top Ad Banner / Short Video One-by-One Showcase Slot */
     .media-ad-card {
       background: var(--card);
       border: 1.5px solid #cbd5e1;
@@ -230,9 +251,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 11.5px;
       font-weight: 700;
       color: var(--muted);
+    }
+    .media-ad-head-right { display: flex; align-items: center; gap: 6px; }
+    .media-count-pill {
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
     }
     .media-ad-head button {
       background: var(--primary-light);
@@ -249,7 +280,7 @@
       width: 100%;
       background: linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #b45309 100%);
       color: #fff;
-      min-height: 135px;
+      min-height: 145px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -273,16 +304,50 @@
     }
     .media-ad-body img {
       width: 100%;
-      max-height: 220px;
+      max-height: 240px;
       object-fit: cover;
       display: block;
     }
     .media-ad-body video, .media-ad-body iframe {
       width: 100%;
-      height: 210px;
+      height: 225px;
       border: none;
       display: block;
       background: #000;
+    }
+    .media-ad-controls {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      padding: 9px 12px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .media-ad-meta { min-width: 0; flex: 1; }
+    .media-ad-meta strong { display: block; font-size: 13px; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .media-ad-meta small { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .media-nav-btns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .slide-btn {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .slide-btn:active { background: #e2e8f0; }
+    .slide-call-link {
+      text-decoration: none;
+      background: #16a34a;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
     }
 
     /* Emergency Call Section */
@@ -484,7 +549,7 @@
     .dist-card strong { display: block; font-size: 13px; color: var(--primary-dark); }
     .dist-card small { font-size: 11px; color: var(--muted); }
 
-    /* Dual Join / Advertise CTA Banner */
+    /* Triple CTA Banner */
     .ad-cta {
       background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
       border: 1px solid #fcd34d;
@@ -499,27 +564,19 @@
     }
     .ad-cta strong { display: block; font-size: 13.5px; color: #92400e; margin-bottom: 2px; }
     .ad-cta p { font-size: 12px; color: #b45309; }
-    .cta-pair { display: flex; gap: 7px; }
-    .cta-pair button.btn-j {
-      background: var(--primary);
-      color: #fff;
+    .cta-pair { display: flex; gap: 6px; flex-wrap: wrap; }
+    .cta-pair button {
       border: none;
-      padding: 8px 12px;
+      padding: 8px 11px;
       border-radius: 10px;
       font-weight: 800;
       font-size: 12px;
       cursor: pointer;
-    }
-    .cta-pair button.btn-a {
-      background: var(--accent-dark);
       color: #fff;
-      border: none;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
     }
+    .cta-pair button.btn-j { background: var(--primary); }
+    .cta-pair button.btn-l { background: var(--lining); }
+    .cta-pair button.btn-a { background: var(--accent-dark); }
 
     /* Live Listings Cards */
     .cards-grid {
@@ -542,12 +599,17 @@
       border: 1.5px solid #fcd34d;
       background: linear-gradient(180deg, #fffdf5 0%, #ffffff 100%);
     }
+    .listing-card.is-lining {
+      border: 1.5px solid #fdba74;
+      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+    }
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       margin-bottom: 8px;
+      flex-wrap: wrap;
     }
     .card-badge {
       background: var(--primary-light);
@@ -573,6 +635,14 @@
       padding: 3px 8px;
       border-radius: 20px;
     }
+    .lining-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: #9a3412;
+      background: #ffedd5;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
     .card-title { font-size: 17px; font-weight: 800; margin-bottom: 4px; color: #0f172a; }
     .card-desc { font-size: 13px; color: #475569; margin-bottom: 6px; line-height: 1.4; }
     .card-loc { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; word-break: break-word; }
@@ -595,7 +665,7 @@
     .btn-wa { background: #16a34a; }
     .btn-map { background: #f59e0b; }
 
-    /* How It Works & Founder / Owner Footer Card */
+    /* How It Works, Founder & Bottom Admin Button Footer */
     .info-footer {
       background: var(--card);
       border: 1px solid var(--border);
@@ -684,6 +754,30 @@
       color: #fff;
     }
 
+    /* Dedicated Bottom Admin Access Button */
+    .admin-footer-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .admin-footer-bar span { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .admin-open-btn {
+      background: #0f172a;
+      color: #fde68a;
+      border: 1px solid #334155;
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+    }
+
     /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
@@ -702,7 +796,7 @@
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       display: flex;
       flex-direction: column;
@@ -718,7 +812,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.58);
+      background: rgba(15, 23, 42, 0.62);
       z-index: 200;
       align-items: center;
       justify-content: center;
@@ -728,13 +822,13 @@
     .modal {
       background: #fff;
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       border-radius: 18px;
       padding: 18px;
       max-height: 90vh;
       overflow-y: auto;
     }
-    .modal h3 { font-size: 17px; color: var(--primary-dark); margin-bottom: 8px; }
+    .modal h3 { font-size: 16.5px; color: var(--primary-dark); margin-bottom: 8px; }
     .free-offer-pill {
       background: #fef3c7;
       border: 1px solid #fcd34d;
@@ -748,8 +842,8 @@
     }
     .mode-switch {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
       background: #f1f5f9;
       padding: 4px;
       border-radius: 11px;
@@ -758,9 +852,9 @@
     .mode-tab {
       border: none;
       background: transparent;
-      padding: 8px;
+      padding: 7px 4px;
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--muted);
       cursor: pointer;
@@ -832,11 +926,179 @@
       font-size: 13.5px;
       grid-column: 1 / -1;
     }
+
+    /* Embedded Password-Protected Full Admin Dashboard Overlay */
+    .admin-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 400;
+      overflow-y: auto;
+    }
+    .admin-overlay.open { display: block; }
+    .admin-pin-wrap {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #052e24 0%, #0b6e56 60%, #0f766e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .admin-pin-box {
+      background: #fff;
+      width: 100%;
+      max-width: 370px;
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+    }
+    .admin-pin-box h3 { font-size: 19px; color: var(--primary-dark); margin: 6px 0 4px; }
+    .admin-pin-box p { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+    .admin-pin-box input {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      font-size: 20px;
+      text-align: center;
+      letter-spacing: 6px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .admin-pin-btns { display: flex; gap: 8px; }
+    .admin-err { color: var(--danger); font-size: 12px; font-weight: 700; margin-top: 9px; display: none; }
+
+    .admin-header {
+      background: #0f172a;
+      color: #fff;
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .admin-header h2 { font-size: 16px; font-weight: 800; color: #fde68a; }
+    .admin-header p { font-size: 11px; opacity: 0.85; }
+    .admin-head-btns { display: flex; gap: 6px; }
+    .admin-head-btns button {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .admin-body { max-width: 1040px; margin: 0 auto; padding: 14px; }
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 680px) {
+      .admin-stats { grid-template-columns: repeat(4, 1fr); }
+    }
+    .astat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .astat.main { background: linear-gradient(135deg, #0b6e56, #074d3c); color: #fff; border: none; }
+    .astat strong { font-size: 22px; font-weight: 900; display: block; color: var(--primary-dark); }
+    .astat.main strong { color: #fde68a; }
+    .astat span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .astat.main span { color: rgba(255,255,255,0.9); }
+
+    .admin-pills {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+    .apill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #cce7df;
+      padding: 4px 10px;
+      border-radius: 18px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .admin-toolbar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px;
+      margin-bottom: 13px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 720px) {
+      .admin-toolbar { grid-template-columns: 2fr 1fr 1fr auto auto; }
+    }
+    .admin-toolbar input, .admin-toolbar select {
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 13px;
+    }
+    .admin-toolbar button {
+      border: none;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+    }
+    .admin-rec-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 720px) {
+      .admin-rec-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .arec-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+    }
+    .arec-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .arec-actions a, .arec-actions button {
+      flex: 1;
+      min-width: 70px;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      padding: 7px 6px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
 
-  <!-- Header with Separate Join & Advertise Post Buttons -->
+  <!-- Header with Separate Join, Lining Ad & Advertise Post Buttons -->
   <header class="header">
     <div class="brand-wrap">
       <div class="brand-logo">🏪</div>
@@ -847,18 +1109,20 @@
     </div>
     <div class="header-btns">
       <button class="join-btn" onclick="openModal('join')">+ Join</button>
-      <button class="adv-btn" onclick="openModal('ad')">📢 Advertise Post</button>
+      <button class="lining-btn" onclick="openModal('lining')">⚡ Lining Ad</button>
+      <button class="adv-btn" onclick="openModal('ad')">📢 Banner/Video Ad</button>
     </div>
   </header>
 
-  <!-- Top Running Lining Ad Bar -->
+  <!-- Top Running Lining Ad Bar with Dedicated Lining Ad Button -->
   <div class="lining-ad-bar">
-    <div class="lining-badge">📢 RUNNING AD</div>
+    <div class="lining-badge">📢 LINING AD</div>
     <div class="lining-track-wrap">
-      <div class="lining-track" id="liningAdText" onclick="openModal('ad')">
-        🎉 শুভ উদ্বোধন ১লা জানুয়ারি! আগামী ১৫ই আগস্ট পর্যন্ত Barak Bazar-এ Joining এবং Advertise Post-সহ সবকিছু ১০০% ফ্রি — আজই যুক্ত হোন!
+      <div class="lining-track" id="liningAdText" onclick="openModal('lining')">
+        🎉 শুভ উদ্বোধন ১লা জানুয়ারি! আগামী ১৫ই আগস্ট পর্যন্ত Barak Bazar-এ Joining, Lining Ad এবং Banner/Video Advertise Post-সহ সবকিছু ১০০% ফ্রি — আজই যুক্ত হোন!
       </div>
     </div>
+    <button class="lining-post-mini" onclick="openModal('lining')">+ Lining Ad দিন</button>
   </div>
 
   <!-- Full-Width Barak Bazar Official Banner -->
@@ -876,24 +1140,39 @@
         </div>
       </div>
       <div class="bb-banner-right">
-        <button class="bb-cta-free-join" onclick="openModal('join')">⚡ Free Auto Join (+ Join)</button>
-        <button class="bb-cta-free-ad" onclick="openModal('ad')">📢 Free Advertise Post</button>
+        <button class="bb-cta-free-join" onclick="openModal('join')">🤝 Free Auto Join (+ Join)</button>
+        <button class="bb-cta-free-lining" onclick="openModal('lining')">⚡ Free Lining Advertise</button>
+        <button class="bb-cta-free-ad" onclick="openModal('ad')">🎬 Free Banner / Video Ad</button>
       </div>
     </div>
   </section>
 
   <main class="container">
-    <!-- Top Ad Banner / Short Video Showcase Slot -->
-    <section class="media-ad-card">
+    <!-- Top Ad Banner / Short Video Showcase Slot (Shows Multiple Ads One-by-One) -->
+    <section class="media-ad-card" id="mediaAdSection">
       <div class="media-ad-head">
-        <span>🎬 Featured Ad Banner / Short Video</span>
-        <button onclick="openModal('ad')">+ আপনার Ad দিন</button>
+        <span>🎬 Featured Banner / Video Ad (একটা একটা করে দেখুন)</span>
+        <div class="media-ad-head-right">
+          <span class="media-count-pill" id="mediaSlideCounter" style="display:none;">1 / 1</span>
+          <button onclick="openModal('ad')">+ Banner/Video Ad দিন</button>
+        </div>
       </div>
       <div class="media-ad-body" id="topAdMediaBox">
         <div class="default-banner-inner">
           <h3>১৫ই আগস্ট পর্যন্ত ফ্রি ব্যানার ও ভিডিও বিজ্ঞাপন প্রচার!</h3>
-          <p>এখানে আপনার দোকানের ব্যানার পোস্টার অথবা ছোট প্রমোশনাল ভিডিও দেখাতে আজই Advertise Post করুন।</p>
-          <button onclick="openModal('ad')">📢 Free Advertise Post করুন</button>
+          <p>এখানে আপনার দোকানের ব্যানার পোস্টার অথবা ছোট প্রমোশনাল ভিডিও একটার পর একটা দেখানো হবে। আজই Advertise Post করুন।</p>
+          <button onclick="openModal('ad')">📢 Free Banner / Video Ad দিন</button>
+        </div>
+      </div>
+      <div class="media-ad-controls" id="mediaAdControls">
+        <div class="media-ad-meta">
+          <strong id="mediaSlideTitle">Featured Ad</strong>
+          <small id="mediaSlideSub">Barak Bazar</small>
+        </div>
+        <div class="media-nav-btns">
+          <a class="slide-call-link" id="mediaSlideCall" href="#">📞 Call</a>
+          <button type="button" class="slide-btn" id="btnPrevSlide" onclick="changeMediaSlide(-1)">◀ আগের</button>
+          <button type="button" class="slide-btn" id="btnNextSlide" onclick="changeMediaSlide(1)">পরের ▶</button>
         </div>
       </div>
     </section>
@@ -1043,15 +1322,16 @@
       </div>
     </section>
 
-    <!-- Separate Join & Advertise Post CTA Banner -->
+    <!-- Separate Join, Lining Ad & Advertise Post CTA Banner -->
     <section class="ad-cta">
       <div>
-        <strong>🎁 ১৫ই আগস্ট পর্যন্ত Joining ও Advertise Post সম্পূর্ণ ফ্রি!</strong>
+        <strong>🎁 ১৫ই আগস্ট পর্যন্ত Joining, Lining Ad ও Banner/Video Ad সম্পূর্ণ ফ্রি!</strong>
         <p>WhatsApp 4-Digit কোড দিয়ে সাথে সাথে Auto Join করুন এবং আপনার ব্যবসা লাইভ করুন।</p>
       </div>
       <div class="cta-pair">
         <button class="btn-j" onclick="openModal('join')">+ Free Join</button>
-        <button class="btn-a" onclick="openModal('ad')">📢 Free Advertise</button>
+        <button class="btn-l" onclick="openModal('lining')">⚡ Lining Ad</button>
+        <button class="btn-a" onclick="openModal('ad')">📢 Banner/Video Ad</button>
       </div>
     </section>
 
@@ -1064,13 +1344,13 @@
       <div class="status-msg">তথ্য লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</div>
     </section>
 
-    <!-- How It Works & Founder / Owner Section -->
+    <!-- How It Works, Founder / Owner & Dedicated Bottom Admin Panel Button -->
     <footer class="info-footer">
       <h4>কীভাবে Auto Join কাজ করে?</h4>
       <div class="steps-mini">
         <div class="step-box">
           <span>📝</span>
-          <p>১. Join বা Advertise বেছে তথ্য দিন</p>
+          <p>১. Join, Lining বা Banner Ad বেছে তথ্য দিন</p>
         </div>
         <div class="step-box">
           <span>🔢</span>
@@ -1099,6 +1379,12 @@
           <a class="btn-wa" target="_blank" href="https://wa.me/919101312193">💬 WhatsApp</a>
         </div>
       </div>
+
+      <!-- Dedicated Bottom Admin Panel Button -->
+      <div class="admin-footer-bar">
+        <span>Barak Bazar Official App • Admin Control</span>
+        <button type="button" class="admin-open-btn" onclick="openAdminPanel()">🔐 Admin Panel</button>
+      </div>
     </footer>
   </main>
 
@@ -1110,27 +1396,28 @@
     <button class="nav-item" onclick="selectCategory('Online Mart', document.querySelector('[data-cat=\'Online Mart\']'))">
       <span class="ico">🛒</span><span>Mart</span>
     </button>
-    <button class="nav-item" onclick="selectCategory('Mistri and Service', document.querySelector('[data-cat=\'Mistri and Service\']'))">
-      <span class="ico">🛠️</span><span>Service</span>
-    </button>
     <button class="nav-item" onclick="openModal('join')">
       <span class="ico">🤝</span><span>Join</span>
     </button>
+    <button class="nav-item" onclick="openModal('lining')">
+      <span class="ico">⚡</span><span>Lining Ad</span>
+    </button>
     <button class="nav-item" onclick="openModal('ad')">
-      <span class="ico">📢</span><span>Advertise</span>
+      <span class="ico">📢</span><span>Banner Ad</span>
     </button>
   </nav>
 
-  <!-- Separate Join / Advertise Post Modal with 4-Digit WhatsApp Verification -->
+  <!-- 3-Mode Modal: Join / Lining Ad / Banner-Video Advertise Post with 4-Digit WhatsApp OTP -->
   <div class="modal-backdrop" id="postModal">
     <div class="modal">
       <h3 id="modalTitle">⚡ Auto Join &amp; Directory Listing</h3>
-      <div class="free-offer-pill">🎉 Launch Offer: ১৫ই আগস্ট পর্যন্ত Joining ও Ad Post সম্পূর্ণ ফ্রি!</div>
+      <div class="free-offer-pill">🎉 Launch Offer: ১৫ই আগস্ট পর্যন্ত Joining, Lining Ad ও Banner/Video Ad সম্পূর্ণ ফ্রি!</div>
 
-      <!-- Mode Switcher: Join vs Advertise Post -->
+      <!-- Mode Switcher: Join vs Lining Ad vs Banner/Video Ad -->
       <div class="mode-switch" id="modeSwitch">
-        <button type="button" class="mode-tab active" id="tabJoin" onclick="setModalMode('join')">🤝 Join Directory</button>
-        <button type="button" class="mode-tab" id="tabAd" onclick="setModalMode('ad')">📢 Advertise Post</button>
+        <button type="button" class="mode-tab active" id="tabJoin" onclick="setModalMode('join')">🤝 Join</button>
+        <button type="button" class="mode-tab" id="tabLining" onclick="setModalMode('lining')">⚡ Lining Ad</button>
+        <button type="button" class="mode-tab" id="tabAd" onclick="setModalMode('ad')">📢 Banner/Video</button>
       </div>
 
       <!-- Step 1: Details Form -->
@@ -1170,10 +1457,10 @@
           <textarea id="fDesc" rows="2" placeholder="কী পণ্য, গাড়ি বা সার্ভিস পাওয়া যায় লিখুন..."></textarea>
         </div>
 
-        <!-- Extra Banner / Video Field only for Advertise Post -->
+        <!-- Extra Banner / Video Field only for Banner/Video Advertise Post -->
         <div class="form-group" id="adMediaField" style="display:none;">
-          <label>Ad Banner Image বা Short Video Link (ঐচ্ছিক)</label>
-          <input type="url" id="fMediaUrl" placeholder="YouTube ভিডিও বা Banner ছবির লিংক দিন (যদি থাকে)" />
+          <label>Banner ছবির Link অথবা Short Video Link (YouTube / MP4) *</label>
+          <input type="url" id="fMediaUrl" placeholder="YouTube ভিডিও বা ব্যানার ছবির লিংক এখানে দিন" />
         </div>
 
         <div class="form-group">
@@ -1204,13 +1491,105 @@
     </div>
   </div>
 
+  <!-- Password-Protected Full Admin Dashboard Overlay -->
+  <div class="admin-overlay" id="adminOverlay">
+    <!-- Admin Password Gate -->
+    <div class="admin-pin-wrap" id="adminPinWrap">
+      <div class="admin-pin-box">
+        <div style="font-size:34px;">🔐</div>
+        <h3>Barak Bazar Admin Panel</h3>
+        <p>Owner: Saleh Ahmed Laskar • পাসওয়ার্ড (PIN) দিন</p>
+        <input type="password" id="adminPinField" placeholder="••••" maxlength="10" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+        <div class="admin-pin-btns">
+          <button type="button" class="btn-cancel" onclick="closeAdminPanel()">← ফিরে যান</button>
+          <button type="button" class="btn-submit" onclick="unlockAdmin()">Login করুন</button>
+        </div>
+        <div class="admin-err" id="adminErrMsg">ভুল পাসওয়ার্ড! সঠিক Admin PIN দিন।</div>
+      </div>
+    </div>
+
+    <!-- Admin Dashboard Content -->
+    <div id="adminDashboardContent" style="display:none;">
+      <div class="admin-header">
+        <div>
+          <h2>🛡️ Barak Bazar • Admin Dashboard</h2>
+          <p>মোট জয়েন, লাইভ তালিকা ও বিজ্ঞাপন নিয়ন্ত্রণ</p>
+        </div>
+        <div class="admin-head-btns">
+          <button type="button" onclick="closeAdminPanel()">🌐 মূল অ্যাপ</button>
+          <button type="button" onclick="logoutAdminPanel()">🔒 Lock</button>
+        </div>
+      </div>
+
+      <div class="admin-body">
+        <!-- Total & Live Summary Stats -->
+        <div class="admin-stats">
+          <div class="astat main">
+            <strong id="adStTotal">0</strong>
+            <span>🟢 মোট জয়েন ও লাইভ</span>
+          </div>
+          <div class="astat">
+            <strong id="adStJoin">0</strong>
+            <span>🤝 Directory Join</span>
+          </div>
+          <div class="astat">
+            <strong id="adStLining">0</strong>
+            <span>⚡ Lining Ad</span>
+          </div>
+          <div class="astat">
+            <strong id="adStBanner">0</strong>
+            <span>🎬 Banner/Video Ad</span>
+          </div>
+        </div>
+
+        <!-- District & Category Breakdown -->
+        <div class="admin-pills" id="adminDistrictPills"></div>
+        <div class="admin-pills" id="adminCategoryPills"></div>
+
+        <!-- Search, Filter & Export Toolbar -->
+        <div class="admin-toolbar">
+          <input type="text" id="adminSearchInput" placeholder="নাম, মোবাইল নম্বর বা ঠিকানা খুঁজুন..." oninput="renderAdminRecords()" />
+          <select id="adminDistFilter" onchange="renderAdminRecords()">
+            <option value="ALL">সব জেলা</option>
+            <option value="Hailakandi">Hailakandi</option>
+            <option value="Sribhumi">Sribhumi</option>
+            <option value="Cachar">Cachar</option>
+          </select>
+          <select id="adminTypeFilter" onchange="renderAdminRecords()">
+            <option value="ALL">সব ধরন</option>
+            <option value="join">শুধু Join</option>
+            <option value="lining">শুধু Lining Ad</option>
+            <option value="ad">শুধু Banner/Video Ad</option>
+          </select>
+          <button type="button" style="background:#0b6e56;" onclick="loadRecords()">🔄 Refresh</button>
+          <button type="button" style="background:#1d6fa5;" onclick="exportAdminCSV()">📥 Excel / CSV</button>
+        </div>
+
+        <div class="sec-head">
+          <h3>সকল জয়েন ও লাইভ সদস্যদের তালিকা</h3>
+          <span id="adminListCount">0 জন</span>
+        </div>
+        <div class="admin-rec-grid" id="adminRecordsGrid"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const DB_URL = "https://barak-bazar-8c062-default-rtdb.firebaseio.com/records.json";
+    const DB_BASE = "https://barak-bazar-8c062-default-rtdb.firebaseio.com/records";
+    const DB_URL = `${DB_BASE}.json`;
+    const ADMIN_PIN = "9101";
+
     let allRecords = [];
     let selectedCat = "ALL";
     let currentModalMode = "join";
     let generatedOtp = "";
     let pendingPayload = null;
+
+    /* Media Slideshow State (Shows Banner / Video Ads One by One) */
+    let mediaAdsList = [];
+    let currentMediaIdx = 0;
+    let mediaAutoTimer = null;
+    let adminUnlocked = sessionStorage.getItem("bb_admin_unlocked") === "1";
 
     function normalizeCategory(raw) {
       if (!raw) return "Member";
@@ -1242,29 +1621,97 @@
       return match ? `https://www.youtube.com/embed/${match[1]}?rel=0` : "";
     }
 
+    function isVideoUrl(url) {
+      if (!url) return false;
+      return Boolean(getYouTubeEmbedUrl(url)) || /\.(mp4|webm|ogg)(\?.*)?$/i.test(url);
+    }
+
     function updateTopLiningAndMedia() {
-      const adItems = allRecords.filter(r => r.listingType === "ad");
+      const basePromo = "🎉 শুভ উদ্বোধন ১লা জানুয়ারি! আগামী ১৫ই আগস্ট পর্যন্ত Barak Bazar-এ Joining, Lining Ad ও Banner/Video Ad-সহ সবকিছু ১০০% ফ্রি!";
+      const liningItems = allRecords.filter(r => r.listingType === "lining" || r.listingType === "ad");
       const liningEl = document.getElementById("liningAdText");
-      if (adItems.length > 0) {
-        const lineText = adItems
-          .map(a => `🔥 ${a.name} (${a.district}): ${a.desc || a.category} — 📞 ${a.phone}`)
+
+      if (liningItems.length > 0) {
+        const lineText = liningItems
+          .map(a => `⚡ ${a.name} (${a.district}): ${a.desc || a.category} — 📞 ${a.phone}`)
           .join("   ★   ");
-        liningEl.textContent = lineText + "   ★   " + liningEl.textContent;
+        liningEl.textContent = `${lineText}   ★   ${basePromo}`;
+      } else {
+        liningEl.textContent = basePromo;
       }
 
-      const mediaAd = adItems.find(a => a.mediaUrl);
-      if (mediaAd && mediaAd.mediaUrl) {
-        const box = document.getElementById("topAdMediaBox");
-        const url = mediaAd.mediaUrl.trim();
-        const ytEmbed = getYouTubeEmbedUrl(url);
-        if (ytEmbed) {
-          box.innerHTML = `<iframe src="${escapeHtml(ytEmbed)}" allowfullscreen></iframe>`;
-        } else if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
-          box.innerHTML = `<video src="${escapeHtml(url)}" controls playsinline muted loop></video>`;
-        } else {
-          box.innerHTML = `<img src="${escapeHtml(url)}" alt="${escapeHtml(mediaAd.name)}" onerror="this.style.display='none'" />`;
-        }
+      /* Collect ALL Banner / Video Ads to display one-by-one */
+      mediaAdsList = allRecords.filter(r => r.mediaUrl && r.mediaUrl.trim().length > 5);
+      if (currentMediaIdx >= mediaAdsList.length) currentMediaIdx = 0;
+      renderCurrentMediaSlide();
+    }
+
+    function renderCurrentMediaSlide() {
+      if (mediaAutoTimer) {
+        clearInterval(mediaAutoTimer);
+        mediaAutoTimer = null;
       }
+
+      const box = document.getElementById("topAdMediaBox");
+      const controls = document.getElementById("mediaAdControls");
+      const counter = document.getElementById("mediaSlideCounter");
+
+      if (mediaAdsList.length === 0) {
+        controls.style.display = "none";
+        counter.style.display = "none";
+        box.innerHTML = `
+          <div class="default-banner-inner">
+            <h3>১৫ই আগস্ট পর্যন্ত ফ্রি ব্যানার ও ভিডিও বিজ্ঞাপন প্রচার!</h3>
+            <p>এখানে আপনার দোকানের ব্যানার পোস্টার অথবা ছোট প্রমোশনাল ভিডিও একটার পর একটা দেখানো হবে। আজই Advertise Post করুন।</p>
+            <button onclick="openModal('ad')">📢 Free Banner / Video Ad দিন</button>
+          </div>
+        `;
+        return;
+      }
+
+      const ad = mediaAdsList[currentMediaIdx];
+      const url = ad.mediaUrl.trim();
+      const ytEmbed = getYouTubeEmbedUrl(url);
+
+      if (ytEmbed) {
+        box.innerHTML = `<iframe src="${escapeHtml(ytEmbed)}" allowfullscreen></iframe>`;
+      } else if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+        box.innerHTML = `<video src="${escapeHtml(url)}" controls playsinline muted loop></video>`;
+      } else {
+        box.innerHTML = `<img src="${escapeHtml(url)}" alt="${escapeHtml(ad.name)}" onerror="this.alt='Banner Image লোড হয়নি'" />`;
+      }
+
+      counter.style.display = "inline-block";
+      counter.textContent = `${currentMediaIdx + 1} / ${mediaAdsList.length}`;
+      controls.style.display = "flex";
+      document.getElementById("mediaSlideTitle").textContent = `${ad.name} (${ad.district})`;
+      document.getElementById("mediaSlideSub").textContent = ad.desc || ad.address || ad.category;
+
+      const cleanPhone = ad.phone.replace(/\D/g, "");
+      const callLink = document.getElementById("mediaSlideCall");
+      if (cleanPhone) {
+        callLink.style.display = "inline-block";
+        callLink.href = `tel:${cleanPhone}`;
+      } else {
+        callLink.style.display = "none";
+      }
+
+      const showNav = mediaAdsList.length > 1;
+      document.getElementById("btnPrevSlide").style.display = showNav ? "inline-block" : "none";
+      document.getElementById("btnNextSlide").style.display = showNav ? "inline-block" : "none";
+
+      /* Auto-advance to next Banner/Video ad one-by-one if current slide is an image */
+      if (mediaAdsList.length > 1 && !isVideoUrl(url)) {
+        mediaAutoTimer = setInterval(() => {
+          changeMediaSlide(1);
+        }, 6000);
+      }
+    }
+
+    function changeMediaSlide(step) {
+      if (mediaAdsList.length <= 1) return;
+      currentMediaIdx = (currentMediaIdx + step + mediaAdsList.length) % mediaAdsList.length;
+      renderCurrentMediaSlide();
     }
 
     async function loadRecords() {
@@ -1288,7 +1735,8 @@
                 desc: item.desc || item.description || item.details || "",
                 lat: item.lat || "",
                 lng: item.lng || "",
-                gps: item.gps || (item.lat && item.lng ? `${item.lat}, ${item.lng}` : "")
+                gps: item.gps || (item.lat && item.lng ? `${item.lat}, ${item.lng}` : ""),
+                timestamp: item.timestamp || 0
               });
             }
           });
@@ -1297,6 +1745,9 @@
         updateCategoryCounts();
         updateTopLiningAndMedia();
         renderListings();
+        if (adminUnlocked) {
+          renderAdminDashboard();
+        }
       } catch (err) {
         document.getElementById("listingsContainer").innerHTML =
           '<div class="status-msg">ইন্টারনেট সংযোগ পরীক্ষা করে পেজটি রিফ্রেশ করুন।</div>';
@@ -1342,7 +1793,7 @@
       document.getElementById("countBadge").textContent = `${filtered.length} টি তালিকা`;
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="status-msg">এই বিভাগে এখনো কোনো তালিকা যোগ করা হয়নি। ওপরে <b>+ Join</b> বা <b>Advertise Post</b> বাটনে চাপ দিয়ে Auto Join করুন!</div>`;
+        container.innerHTML = `<div class="status-msg">এই বিভাগে এখনো কোনো তালিকা যোগ করা হয়নি। ওপরে <b>+ Join</b>, <b>Lining Ad</b> বা <b>Banner/Video Ad</b> বাটনে চাপ দিয়ে Auto Join করুন!</div>`;
         return;
       }
 
@@ -1352,12 +1803,17 @@
         const gpsQuery = item.gps ? item.gps.replace(/\s+/g, "") : encodeURIComponent(`${item.address}, ${item.district}`);
         const gpsLabel = item.gps ? ` [GPS: ${item.gps}]` : "";
         const isAd = item.listingType === "ad";
+        const isLining = item.listingType === "lining";
+
+        let statusBadge = `<span class="verified-tag">✔ WhatsApp Verified</span>`;
+        if (isAd) statusBadge = `<span class="ad-tag">🎬 Banner / Video Ad</span>`;
+        else if (isLining) statusBadge = `<span class="lining-tag">⚡ Lining Ad</span>`;
 
         return `
-          <div class="listing-card ${isAd ? "is-ad" : ""}">
+          <div class="listing-card ${isAd ? "is-ad" : (isLining ? "is-lining" : "")}">
             <div class="card-top">
               <span class="card-badge">👤 ${escapeHtml(item.category)} • ${escapeHtml(item.district)}</span>
-              ${isAd ? `<span class="ad-tag">📢 Featured Ad</span>` : `<span class="verified-tag">✔ WhatsApp Verified</span>`}
+              ${statusBadge}
             </div>
             <div class="card-title">${escapeHtml(item.name)}</div>
             ${item.desc ? `<div class="card-desc">${escapeHtml(item.desc)}</div>` : ""}
@@ -1379,24 +1835,35 @@
     }
 
     function shareApp() {
-      const shareText = encodeURIComponent("Barak Bazar (১লা জানুয়ারি শুভ লঞ্চ • ১৫ই আগস্ট পর্যন্ত Joining ও Ad Post-সহ সবকিছু ফ্রি!) — Hailakandi, Sribhumi ও Cachar-এর লোকাল ডিরেক্টরি দেখুন: https://barakbazar.github.io/barak-bazar/");
+      const shareText = encodeURIComponent("Barak Bazar (১লা জানুয়ারি শুভ লঞ্চ • ১৫ই আগস্ট পর্যন্ত Joining, Lining Ad ও Banner/Video Ad-সহ সবকিছু ফ্রি!) — Hailakandi, Sribhumi ও Cachar-এর লোকাল ডিরেক্টরি দেখুন: https://barakbazar.github.io/barak-bazar/");
       window.open(`https://wa.me/?text=${shareText}`, "_blank");
     }
 
     function setModalMode(mode) {
-      currentModalMode = mode === "ad" ? "ad" : "join";
+      if (mode === "lining") currentModalMode = "lining";
+      else if (mode === "ad") currentModalMode = "ad";
+      else currentModalMode = "join";
+
       document.getElementById("tabJoin").classList.toggle("active", currentModalMode === "join");
+      document.getElementById("tabLining").classList.toggle("active", currentModalMode === "lining");
       document.getElementById("tabAd").classList.toggle("active", currentModalMode === "ad");
       document.getElementById("adMediaField").style.display = currentModalMode === "ad" ? "block" : "none";
 
-      if (currentModalMode === "ad") {
-        document.getElementById("modalTitle").textContent = "📢 Advertise Post (Lining & Banner Ad)";
+      if (currentModalMode === "lining") {
+        document.getElementById("modalTitle").textContent = "⚡ Lining Advertise Post";
+        document.getElementById("lblName").textContent = "দোকান / প্রতিষ্ঠানের নাম *";
+        document.getElementById("lblDesc").textContent = "চলমান লাইনিং অ্যাডের লেখা (অফার/বার্তা) *";
+        document.getElementById("fDesc").placeholder = "যেমন: শিলচর-হাইলাকান্দি গাড়ি ভাড়ায় ২০% ছাড়...";
+      } else if (currentModalMode === "ad") {
+        document.getElementById("modalTitle").textContent = "🎬 Banner / Video Advertise Post";
         document.getElementById("lblName").textContent = "বিজ্ঞাপনের শিরোনাম / দোকানের নাম *";
-        document.getElementById("lblDesc").textContent = "অফার বা বিজ্ঞাপনের বিস্তারিত লেখা *";
+        document.getElementById("lblDesc").textContent = "বিজ্ঞাপনের সংক্ষিপ্ত বিবরণ *";
+        document.getElementById("fDesc").placeholder = "আপনার অফার বা পণ্যের বিবরণ লিখুন...";
       } else {
         document.getElementById("modalTitle").textContent = "⚡ Auto Join Directory";
         document.getElementById("lblName").textContent = "নাম / দোকান / সার্ভিসের নাম *";
         document.getElementById("lblDesc").textContent = "সংক্ষিপ্ত বিবরণ (ঐচ্ছিক)";
+        document.getElementById("fDesc").placeholder = "কী পণ্য, গাড়ি বা সার্ভিস পাওয়া যায় লিখুন...";
       }
     }
 
@@ -1437,9 +1904,12 @@
     function openWhatsAppWithOtp() {
       if (!pendingPayload || !generatedOtp) return;
       const waPhone = "91" + pendingPayload.phone.slice(-10);
-      const typeLabel = pendingPayload.listingType === "ad" ? "Advertise Post" : "Auto-Join";
+      let typeLabel = "Auto-Join";
+      if (pendingPayload.listingType === "lining") typeLabel = "Lining Advertise";
+      else if (pendingPayload.listingType === "ad") typeLabel = "Banner/Video Advertise";
+
       const msg = encodeURIComponent(
-        `*Barak Bazar ${typeLabel} Verification*\n\nআপনার 4-Digit ভেরিফিকেশন কোড: *${generatedOtp}*\n\nএই কোডটি Barak Bazar অ্যাপে বসিয়ে আপনার তালিকা (${pendingPayload.name}) লাইভ করুন। (১৫ই আগস্ট পর্যন্ত সম্পূর্ণ ফ্রি)`
+        `*Barak Bazar ${typeLabel} Verification*\n\nআপনার 4-Digit ভেরিফিকেশন কোড: *${generatedOtp}*\n\nএই কোডটি Barak Bazar অ্যাপে বসিয়ে আপনার পোস্ট (${pendingPayload.name}) লাইভ করুন। (১৫ই আগস্ট পর্যন্ত সম্পূর্ণ ফ্রি)`
       );
       window.open(`https://wa.me/${waPhone}?text=${msg}`, "_blank");
     }
@@ -1456,6 +1926,10 @@
 
       if (!name || !address || phone.length !== 10) {
         alert("অনুগ্রহ করে নাম, ঠিকানা এবং সঠিক ১০ সংখ্যার WhatsApp নম্বর দিন।");
+        return;
+      }
+      if (currentModalMode === "lining" && !desc) {
+        alert("অনুগ্রহ করে চলমান লাইনিং অ্যাডের লেখা দিন।");
         return;
       }
 
@@ -1539,6 +2013,174 @@
         btn.disabled = false;
         btn.textContent = "✔ Verify & Auto Join";
       }
+    }
+
+    /* ==================== EMBEDDED ADMIN PANEL LOGIC ==================== */
+    function openAdminPanel() {
+      document.getElementById("adminOverlay").classList.add("open");
+      document.getElementById("adminErrMsg").style.display = "none";
+      if (adminUnlocked) {
+        document.getElementById("adminPinWrap").style.display = "none";
+        document.getElementById("adminDashboardContent").style.display = "block";
+        renderAdminDashboard();
+      } else {
+        document.getElementById("adminPinWrap").style.display = "flex";
+        document.getElementById("adminDashboardContent").style.display = "none";
+        document.getElementById("adminPinField").value = "";
+        setTimeout(() => document.getElementById("adminPinField").focus(), 100);
+      }
+    }
+
+    function closeAdminPanel() {
+      document.getElementById("adminOverlay").classList.remove("open");
+    }
+
+    function unlockAdmin() {
+      const pin = document.getElementById("adminPinField").value.trim();
+      if (pin === ADMIN_PIN) {
+        adminUnlocked = true;
+        sessionStorage.setItem("bb_admin_unlocked", "1");
+        document.getElementById("adminPinWrap").style.display = "none";
+        document.getElementById("adminDashboardContent").style.display = "block";
+        renderAdminDashboard();
+      } else {
+        document.getElementById("adminErrMsg").style.display = "block";
+      }
+    }
+
+    function logoutAdminPanel() {
+      adminUnlocked = false;
+      sessionStorage.removeItem("bb_admin_unlocked");
+      document.getElementById("adminDashboardContent").style.display = "none";
+      document.getElementById("adminPinWrap").style.display = "flex";
+      document.getElementById("adminPinField").value = "";
+    }
+
+    function formatJoinTime(ts) {
+      if (!ts) return "পূর্বের এন্ট্রি";
+      const d = new Date(Number(ts));
+      return isNaN(d.getTime()) ? "পূর্বের এন্ট্রি" : d.toLocaleString("en-IN");
+    }
+
+    function renderAdminDashboard() {
+      const total = allRecords.length;
+      const joins = allRecords.filter(r => r.listingType !== "ad" && r.listingType !== "lining").length;
+      const linings = allRecords.filter(r => r.listingType === "lining").length;
+      const banners = allRecords.filter(r => r.listingType === "ad").length;
+
+      document.getElementById("adStTotal").textContent = total;
+      document.getElementById("adStJoin").textContent = joins;
+      document.getElementById("adStLining").textContent = linings;
+      document.getElementById("adStBanner").textContent = banners;
+
+      const dHail = allRecords.filter(r => r.district.toLowerCase() === "hailakandi").length;
+      const dSri = allRecords.filter(r => r.district.toLowerCase() === "sribhumi").length;
+      const dCach = allRecords.filter(r => r.district.toLowerCase() === "cachar").length;
+      document.getElementById("adminDistrictPills").innerHTML = `
+        <strong style="font-size:12px; color:#334155;">জেলা হিসাব:</strong>
+        <span class="apill">📍 Hailakandi: ${dHail}</span>
+        <span class="apill">📍 Sribhumi: ${dSri}</span>
+        <span class="apill">📍 Cachar: ${dCach}</span>
+      `;
+
+      const cats = ["Online Mart", "Mistri and Service", "Auto / Car Rent", "Buy and Sell", "Jobs and Tutor", "Member"];
+      const catHtml = cats.map(c => {
+        const cnt = allRecords.filter(r => r.category === c).length;
+        return `<span class="apill">${c}: ${cnt}</span>`;
+      }).join("");
+      document.getElementById("adminCategoryPills").innerHTML =
+        `<strong style="font-size:12px; color:#334155;">ক্যাটাগরি হিসাব:</strong> ${catHtml}`;
+
+      renderAdminRecords();
+    }
+
+    function renderAdminRecords() {
+      const q = document.getElementById("adminSearchInput").value.toLowerCase().trim();
+      const dist = document.getElementById("adminDistFilter").value;
+      const type = document.getElementById("adminTypeFilter").value;
+      const grid = document.getElementById("adminRecordsGrid");
+
+      const list = allRecords.filter(r => {
+        const mDist = dist === "ALL" || r.district.toLowerCase() === dist.toLowerCase();
+        let mType = true;
+        if (type === "join") mType = r.listingType !== "ad" && r.listingType !== "lining";
+        else if (type === "lining") mType = r.listingType === "lining";
+        else if (type === "ad") mType = r.listingType === "ad";
+        const text = `${r.name} ${r.phone} ${r.category} ${r.district} ${r.address} ${r.desc}`.toLowerCase();
+        const mQ = !q || text.includes(q);
+        return mDist && mType && mQ;
+      });
+
+      document.getElementById("adminListCount").textContent = `দেখাচ্ছে: ${list.length} / ${allRecords.length} জন`;
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="status-msg">কোনো তথ্য পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((r, idx) => {
+        const cleanPhone = r.phone.replace(/\D/g, "");
+        const waNum = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
+        const gpsQuery = r.gps ? r.gps.replace(/\s+/g, "") : encodeURIComponent(`${r.address}, ${r.district}`);
+        let typeTag = `<span class="verified-tag">🟢 Live Join</span>`;
+        if (r.listingType === "lining") typeTag = `<span class="lining-tag">⚡ Lining Ad</span>`;
+        else if (r.listingType === "ad") typeTag = `<span class="ad-tag">🎬 Banner/Video Ad</span>`;
+
+        return `
+          <div class="arec-card">
+            <div class="card-top">
+              <span class="card-badge">#${list.length - idx} • ${escapeHtml(r.category)} • ${escapeHtml(r.district)}</span>
+              ${typeTag}
+            </div>
+            <div class="card-title">${escapeHtml(r.name)}</div>
+            <div class="card-desc">📞 <b>${escapeHtml(r.phone || "নম্বর নেই")}</b> | 📍 ${escapeHtml(r.address)}${r.desc ? `<br/>📝 ${escapeHtml(r.desc)}` : ""}</div>
+            <div style="font-size:11px; color:#64748b;">🕒 জয়েন সময়: ${formatJoinTime(r.timestamp)} ${r.gps ? `• GPS: ${escapeHtml(r.gps)}` : ""}</div>
+            <div class="arec-actions">
+              ${cleanPhone ? `<a style="background:#1d6fa5;" href="tel:${cleanPhone}">📞 Call</a>` : ""}
+              ${waNum ? `<a style="background:#16a34a;" target="_blank" href="https://wa.me/${waNum}">💬 WhatsApp</a>` : ""}
+              <a style="background:#f59e0b;" target="_blank" href="https://www.google.com/maps?q=${gpsQuery}">📍 Map</a>
+              <button type="button" style="background:#dc2626;" onclick="deleteAdminRecord('${escapeHtml(r.id)}')">🗑️ Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function deleteAdminRecord(id) {
+      const target = allRecords.find(r => r.id === id);
+      const name = target ? target.name : "এই এন্ট্রি";
+      if (!confirm(`আপনি কি নিশ্চিতভাবে "${name}"-এর তালিকাটি মুছে ফেলতে চান?`)) return;
+      try {
+        await fetch(`${DB_BASE}/${id}.json`, { method: "DELETE" });
+        loadRecords();
+      } catch (e) {
+        alert("ডিলিট করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।");
+      }
+    }
+
+    function exportAdminCSV() {
+      if (allRecords.length === 0) return alert("ডাউনলোড করার মতো কোনো ডেটা নেই।");
+      const rows = [["Name", "Phone", "Category", "Type", "District", "Address", "GPS", "MediaURL", "Description"]];
+      allRecords.forEach(r => {
+        rows.push([
+          `"${(r.name || "").replace(/"/g, '""')}"`,
+          `"${r.phone || ""}"`,
+          `"${r.category || ""}"`,
+          `"${r.listingType || "join"}"`,
+          `"${r.district || ""}"`,
+          `"${(r.address || "").replace(/"/g, '""')}"`,
+          `"${r.gps || ""}"`,
+          `"${(r.mediaUrl || "").replace(/"/g, '""')}"`,
+          `"${(r.desc || "").replace(/"/g, '""')}"`
+        ]);
+      });
+      const csvContent = "data:text/csv;charset=utf-8,\uFEFF" + rows.map(e => e.join(",")).join("\n");
+      const link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", "Barak_Bazar_Full_Report.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     }
 
     loadRecords();
