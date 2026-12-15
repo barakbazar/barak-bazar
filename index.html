@@ -55,6 +55,7 @@
     .bb-cta-free-join { background: #fff; color: #064e3b; }
     .bb-cta-free-lining { background: #ea580c; color: #fff; }
     .bb-cta-free-ad { background: #f59e0b; color: #1e1b08; }
+    .bb-cta-install { background: #10b981; color: #fff; border: 1px solid rgba(255,255,255,.35) !important; }
 
     .container { max-width: 980px; margin: 0 auto; padding: 13px; }
 
@@ -328,6 +329,7 @@
         <button class="bb-cta-free-join" onclick="openModal('join')">🤝 Free Auto Join (+ Join)</button>
         <button class="bb-cta-free-lining" onclick="openModal('lining')">⚡ Free Lining Advertise</button>
         <button class="bb-cta-free-ad" onclick="openModal('ad')">🎬 Free Banner / Video Ad</button>
+        <button type="button" class="bb-cta-install" id="installAppBtn" onclick="triggerInstallApp()">📲 Install App</button>
       </div>
     </div>
   </section>
@@ -741,6 +743,34 @@
     let currentModalMode = "join", lastAdminAlertUrl = "", activeThanaFilter = "ALL";
     let mediaAdsList = [], currentMediaIdx = 0, mediaAutoTimer = null;
     let adminUnlocked = sessionStorage.getItem("bb_admin_unlocked") === "1";
+    let deferredInstallPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById("installAppBtn");
+      if (btn) btn.style.display = "inline-block";
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById("installAppBtn");
+      if (btn) btn.textContent = "✔ Installed";
+    });
+
+    async function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (choice && choice.outcome === "accepted") {
+          const btn = document.getElementById("installAppBtn");
+          if (btn) btn.textContent = "✔ Installed";
+        }
+      } else {
+        alert("Chrome-এর ওপরের ডানদিকে ⋮ (Three dots menu) থেকে 'Install app' অথবা 'Add to Home screen' সিলেক্ট করে Barak Bazar হোম স্ক্রিনে যুক্ত করুন।");
+      }
+    }
 
     function normalizeCategory(raw) {
       if (!raw) return "Member";
