@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://barakbazar.github.io/barak-bazar/sitemap.xml
