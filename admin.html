@@ -267,7 +267,7 @@
   <div id="listContainer">Loading...</div>
 </main>
 
-<!-- Join Modal -->
+<!-- Join Modal (Step 1: Form, Step 2: Free / Pay Choice, Step 3: UPI QR) -->
 <div id="joinModal" class="modal">
   <div class="modal-box">
     <!-- Step 1: Details Form -->
@@ -364,7 +364,7 @@
 </div>
 
 <script>
-  // ====== নিচের ৫টি লাইন আপনার নিজের তথ্য দিয়ে বদলে নিন ======
+  // ====== নিচের ৪টি লাইন আপনার নিজের তথ্য দিয়ে বদলে নিন ======
   const UPI_ID = "yourupi@okaxis";      // আপনার আসল UPI ID বসান
   const UPI_NAME = "Barak Bazar";       // পেমেন্টে যে নাম দেখাবে
   const LISTING_FEE = 99;               // সাধারণ লিস্টিং ফি (টাকা)
@@ -489,6 +489,7 @@
       return;
     }
 
+    // Paid mode -> Show UPI QR & WhatsApp button
     const upiUrl = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_NAME)}&am=${fee}&cu=INR&tn=${encodeURIComponent("BarakBazar-" + code)}`;
     const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`;
     const waText = `Hello Barak Bazar Admin, ami payment korechi.%0AName: ${name}%0ACategory: ${category}%0AAmount: ₹${fee}%0ACode: ${code}%0A(Screenshot niche dichi)`;
@@ -549,6 +550,7 @@
       return matchCat && matchDist && (!q || text.includes(q));
     });
 
+    // Paid / Verified এন্ট্রিগুলো তালিকার ওপরে দেখাবে
     filtered.sort((a, b) => (b.plan === "paid" ? 1 : 0) - (a.plan === "paid" ? 1 : 0));
 
     if (!filtered.length) {
