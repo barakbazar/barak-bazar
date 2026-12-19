@@ -1,542 +1,636 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Barak Bazar • Admin Dashboard</title>
+  <title>Barak Bazar — Hailakandi, Sribhumi & Cachar Directory</title>
+  <meta name="description" content="Barak Bazar digital directory, emergency services, auto/car booking, shops, doctors, and local advertisements for Hailakandi, Sribhumi, and Cachar." />
+  <meta name="theme-color" content="#0b6e56" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" type="image/png" />
   <style>
     :root {
       --primary: #0b6e56;
-      --primary-dark: #074d3c;
-      --primary-light: #e6f4f0;
-      --accent: #f59e0b;
-      --danger: #dc2626;
+      --primary-dark: #075240;
       --bg: #f1f5f4;
       --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --text: #1b2a26;
+      --muted: #5a6d68;
+      --border: #dce5e2;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
-
-    /* Login Screen */
-    .login-screen {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, #052e24 0%, #0b6e56 60%, #0f766e 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 999;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 70px;
     }
-    .login-box {
-      background: #fff;
-      width: 100%;
-      max-width: 380px;
-      border-radius: 18px;
-      padding: 24px 20px;
-      text-align: center;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
-    }
-    .login-box .ico { font-size: 36px; margin-bottom: 8px; display: block; }
-    .login-box h2 { font-size: 19px; font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; }
-    .login-box p { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
-    .login-box input {
-      width: 100%;
-      padding: 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 11px;
-      font-size: 18px;
-      text-align: center;
-      letter-spacing: 4px;
-      font-weight: 800;
-      margin-bottom: 12px;
-      outline: none;
-    }
-    .login-box input:focus { border-color: var(--primary); }
-    .login-box button {
-      width: 100%;
+    header {
       background: var(--primary);
       color: #fff;
-      border: none;
-      padding: 12px;
-      border-radius: 11px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .err-txt { color: var(--danger); font-size: 12px; font-weight: 700; margin-top: 8px; display: none; }
-
-    /* Header */
-    .header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff;
-      padding: 13px 16px;
+      padding: 12px 14px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.16);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
-    .header h1 { font-size: 17px; font-weight: 800; }
-    .header p { font-size: 11px; opacity: 0.9; }
-    .head-actions { display: flex; gap: 7px; }
-    .btn-top {
-      background: rgba(255,255,255,0.18);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.3);
-      padding: 7px 11px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .container { max-width: 1060px; margin: 0 auto; padding: 14px; }
-
-    /* Main Live Stats Grid */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    .brand-wrap {
+      display: flex;
+      align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      min-width: 0;
     }
-    @media (min-width: 680px) {
-      .stats-grid { grid-template-columns: repeat(6, 1fr); }
-    }
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 10px;
-      text-align: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    }
-    .stat-card.highlight {
-      background: linear-gradient(135deg, #0b6e56, #074d3c);
-      color: #fff;
-      border: none;
-    }
-    .stat-val { font-size: 22px; font-weight: 900; display: block; color: var(--primary-dark); }
-    .stat-card.highlight .stat-val { color: #fde68a; }
-    .stat-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 2px; display: block; }
-    .stat-card.highlight .stat-lbl { color: rgba(255,255,255,0.9); }
-
-    /* Category Summary Strip */
-    .cat-summary {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    .cat-pill {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      border: 1px solid #cce7df;
-      padding: 5px 11px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    /* Filter & Action Toolbar */
-    .toolbar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 14px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-    @media (min-width: 720px) {
-      .toolbar { grid-template-columns: 2fr 1fr 1fr auto auto; }
-    }
-    .toolbar input, .toolbar select {
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
+    .brand-icon, .brand-fallback {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      font-size: 13px;
-      background: #f8fafc;
+      background: var(--primary-dark);
+      border: 2px solid rgba(255,255,255,0.35);
+      flex-shrink: 0;
     }
-    .btn-tool {
+    .brand-icon { object-fit: cover; }
+    .brand-fallback {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .brand-title h1 { margin: 0; font-size: 19px; line-height: 1.15; }
+    .brand-title small { font-size: 11px; opacity: 0.9; display: block; }
+    .header-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .btn {
       border: none;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-refresh { background: var(--primary); color: #fff; }
-    .btn-csv { background: #1d6fa5; color: #fff; }
-
-    /* Member List Cards */
-    .list-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .list-header h3 { font-size: 15px; font-weight: 800; }
-    .list-header span { font-size: 12px; font-weight: 700; color: var(--primary); }
-
-    .records-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 720px) {
-      .records-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .rec-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    }
-    .rec-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 7px;
-      flex-wrap: wrap;
-    }
-    .badge-cat {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
       border-radius: 8px;
-    }
-    .badge-type {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 20px;
-    }
-    .type-join { background: #dcfce7; color: #166534; }
-    .type-ad { background: #fef3c7; color: #92400e; }
-    .rec-name { font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 3px; }
-    .rec-meta { font-size: 12.5px; color: #334155; margin-bottom: 4px; line-height: 1.4; }
-    .rec-time { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
-    .rec-actions { display: flex; gap: 7px; flex-wrap: wrap; }
-    .act-btn {
-      flex: 1;
-      min-width: 75px;
-      text-align: center;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-block;
       text-decoration: none;
-      border: none;
-      padding: 8px 8px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 800;
+      text-align: center;
+    }
+    .btn-light { background: #fff; color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: #2e7d32; color: #fff; }
+    .btn-wa { background: #25D366; color: #fff; }
+    .btn-danger { background: #c62828; color: #fff; }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.5); }
+
+    main { max-width: 820px; margin: 0 auto; padding: 14px; }
+
+    .ad-banner {
+      background: linear-gradient(135deg, #0b6e56, #149677);
       color: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+    }
+    .ad-banner img, .ad-banner video {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .tab {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 7px 14px;
+      font-size: 13px;
+      white-space: nowrap;
       cursor: pointer;
     }
-    .act-call { background: #1d6fa5; }
-    .act-wa { background: #16a34a; }
-    .act-map { background: #f59e0b; }
-    .act-del { background: var(--danger); }
-
-    .empty-msg {
-      background: #fff;
-      border: 1px dashed #cbd5e1;
-      border-radius: 14px;
-      padding: 24px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13.5px;
-      grid-column: 1 / -1;
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .badge {
+      background: #e3f4ef;
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .badge-paid { background: #fff3cd; color: #856404; }
+    .badge-pending { background: #fdecea; color: #b71c1c; }
+    .card p { margin: 6px 0; font-size: 14px; color: var(--muted); }
+    .card-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .qr-box {
+      text-align: center;
+      background: #f8faf9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+    .qr-box img {
+      width: 190px;
+      height: 190px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 6px;
+    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-  <!-- Admin Password Gate -->
-  <div class="login-screen" id="loginScreen">
-    <div class="login-box">
-      <span class="ico">🔐</span>
-      <h2>Barak Bazar Admin Panel</h2>
-      <p>Owner: Saleh Ahmed Laskar • Admin PIN দিন</p>
-      <input type="password" id="adminPinInput" placeholder="••••" maxlength="10" onkeydown="if(event.key==='Enter') checkLogin()" />
-      <button onclick="checkLogin()">Login করুন</button>
-      <div class="err-txt" id="loginErr">ভুল PIN দিয়েছেন! আবার চেষ্টা করুন।</div>
+<header>
+  <div class="brand-wrap">
+    <img
+      src="icon-192.png"
+      alt="Barak Bazar"
+      class="brand-icon"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+    />
+    <div class="brand-fallback">🏪</div>
+    <div class="brand-title">
+      <h1>Barak Bazar</h1>
+      <small>Hailakandi • Sribhumi • Cachar</small>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button id="installBtn" class="btn btn-light hidden">📲 Install</button>
+    <button class="btn btn-light" onclick="openJoinModal()">+ Join</button>
+    <button class="btn btn-outline" onclick="openAdmin()">Admin</button>
+  </div>
+</header>
+
+<main>
+  <!-- Banner / Video Ad Area -->
+  <div id="adBanner" class="ad-banner">
+    <div>
+      <h3 style="margin:0 0 6px;">Barak Bazar Advertisement</h3>
+      <p style="margin:0; font-size:13px; opacity:0.95;">Hailakandi, Sribhumi & Cachar-এ আপনার ব্যবসা বা সেবা প্রচার করুন।</p>
     </div>
   </div>
 
-  <!-- Admin Header -->
-  <header class="header">
-    <div>
-      <h1>🛡️ Barak Bazar • Admin Dashboard</h1>
-      <p>Live Member &amp; Advertise Control • Saleh Ahmed Laskar</p>
+  <!-- Search & District Filter -->
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="Search name, service, area..." oninput="renderList()" />
+    <select id="districtFilter" onchange="renderList()">
+      <option value="">All Districts</option>
+      <option value="Hailakandi">Hailakandi</option>
+      <option value="Sribhumi">Sribhumi</option>
+      <option value="Cachar">Cachar</option>
+    </select>
+  </div>
+
+  <!-- 7 Categories -->
+  <div class="tabs" id="categoryTabs">
+    <button class="tab active" onclick="setCategory('', this)">All</button>
+    <button class="tab" onclick="setCategory('Emergency', this)">Emergency</button>
+    <button class="tab" onclick="setCategory('Doctor & Health', this)">Doctor & Health</button>
+    <button class="tab" onclick="setCategory('Auto / Car Booking', this)">Auto / Car Booking</button>
+    <button class="tab" onclick="setCategory('Shops & Business', this)">Shops & Business</button>
+    <button class="tab" onclick="setCategory('Home Services', this)">Home Services</button>
+    <button class="tab" onclick="setCategory('Jobs & Education', this)">Jobs & Education</button>
+    <button class="tab" onclick="setCategory('Banner / Video Ad', this)">Banner / Video Ad</button>
+  </div>
+
+  <!-- Directory Listing -->
+  <div id="listContainer">Loading...</div>
+</main>
+
+<!-- Join Modal -->
+<div id="joinModal" class="modal">
+  <div class="modal-box">
+    <!-- Step 1: Details Form -->
+    <div id="joinStepForm">
+      <h3 style="margin-top:0;">নতুন লিস্টিং / অ্যাড যোগ করুন</h3>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="jCategory">
+          <option>Emergency</option>
+          <option>Doctor & Health</option>
+          <option>Auto / Car Booking</option>
+          <option>Shops & Business</option>
+          <option>Home Services</option>
+          <option>Jobs & Education</option>
+          <option>Banner / Video Ad</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>District</label>
+        <select id="jDistrict">
+          <option>Hailakandi</option>
+          <option>Sribhumi</option>
+          <option>Cachar</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Name / Shop / Service Title</label>
+        <input type="text" id="jName" placeholder="যেমন: Barak Medical / Car Service" />
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp Number</label>
+        <input type="tel" id="jPhone" placeholder="10 digit number" />
+      </div>
+      <div class="form-group">
+        <label>Address / Details</label>
+        <textarea id="jDetails" rows="2" placeholder="এলাকা, সময় বা সংক্ষিপ্ত তথ্য"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Banner Image / Video URL (Optional)</label>
+        <input type="url" id="jMedia" placeholder="https://..." />
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn" onclick="closeModal('joinModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="goToPaymentChoice()">Next →</button>
+      </div>
     </div>
-    <div class="head-actions">
-      <a class="btn-top" href="index.html">🌐 Main App</a>
-      <button class="btn-top" onclick="logoutAdmin()">Logout</button>
+
+    <!-- Step 2: Free vs Pay Choice -->
+    <div id="joinStepChoice" class="hidden">
+      <h3 style="margin-top:0;">সাবমিট করার ধরন বেছে নিন</h3>
+      <p id="offerNote" style="font-size:13px; color:var(--muted); margin-top:0;"></p>
+      <div style="display:flex; flex-direction:column; gap:10px; margin:14px 0;">
+        <button id="freeSubmitBtn" class="btn btn-success" style="padding:12px;" onclick="submitEntry('free')">
+          ✅ Free Submit (১৫ই আগস্ট পর্যন্ত ফ্রি)
+        </button>
+        <button id="paySubmitBtn" class="btn btn-primary" style="padding:12px;" onclick="submitEntry('paid')">
+          💳 Pay & Submit (Verified / Top Priority)
+        </button>
+      </div>
+      <div style="text-align:right;">
+        <button class="btn" onclick="showJoinStep('joinStepForm')">← Back</button>
+      </div>
     </div>
-  </header>
 
-  <main class="container">
-    <!-- Top Live Summary Counters -->
-    <section class="stats-grid">
-      <div class="stat-card highlight">
-        <span class="stat-val" id="stTotal">0</span>
-        <span class="stat-lbl">🟢 মোট Live তালিকা</span>
+    <!-- Step 3: UPI QR & WhatsApp Screenshot -->
+    <div id="joinStepUpi" class="hidden">
+      <h3 style="margin-top:0;">UPI পেমেন্ট সম্পন্ন করুন</h3>
+      <p style="font-size:13px; color:var(--muted); margin:0;">
+        আপনার তথ্য <strong>Pending</strong> হিসেবে জমা হয়েছে। নিচের QR স্ক্যান করে পেমেন্ট করুন এবং স্ক্রিনশট WhatsApp-এ পাঠান। অ্যাডমিন চেক করার সাথে সাথেই লাইভ হয়ে যাবে।
+      </p>
+      <div class="qr-box">
+        <img id="upiQrImg" src="" alt="UPI QR Code" />
+        <p style="margin:8px 0 2px; font-weight:700;" id="upiAmountText"></p>
+        <small style="color:var(--muted);" id="upiIdText"></small>
       </div>
-      <div class="stat-card">
-        <span class="stat-val" id="stJoin">0</span>
-        <span class="stat-lbl">🤝 Directory Join</span>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <a id="upiAppLink" href="#" class="btn btn-primary">📲 PhonePe / GPay দিয়ে পেমেন্ট করুন</a>
+        <a id="waScreenshotLink" href="#" target="_blank" class="btn btn-wa">💬 WhatsApp-এ স্ক্রিনশট পাঠান</a>
+        <button class="btn" onclick="closeModal('joinModal')">Close</button>
       </div>
-      <div class="stat-card">
-        <span class="stat-val" id="stAd">0</span>
-        <span class="stat-lbl">📢 Advertise Post</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-val" id="stHailakandi">0</span>
-        <span class="stat-lbl">📍 Hailakandi</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-val" id="stSribhumi">0</span>
-        <span class="stat-lbl">📍 Sribhumi</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-val" id="stCachar">0</span>
-        <span class="stat-lbl">📍 Cachar</span>
-      </div>
-    </section>
-
-    <!-- Category Breakdown Pills -->
-    <section class="cat-summary" id="catSummaryBar">
-      <strong style="font-size:12.5px; color:#334155;">ক্যাটাগরি হিসাব:</strong>
-    </section>
-
-    <!-- Filter & Export Toolbar -->
-    <section class="toolbar">
-      <input type="text" id="adminSearch" placeholder="নাম, মোবাইল নম্বর বা ঠিকানা লিখে খুঁজুন..." oninput="renderAdminList()" />
-      <select id="adminDist" onchange="renderAdminList()">
-        <option value="ALL">সব জেলা</option>
-        <option value="Hailakandi">Hailakandi</option>
-        <option value="Sribhumi">Sribhumi</option>
-        <option value="Cachar">Cachar</option>
-      </select>
-      <select id="adminType" onchange="renderAdminList()">
-        <option value="ALL">সব ধরন (Join + Ad)</option>
-        <option value="join">শুধু Join</option>
-        <option value="ad">শুধু Advertise Post</option>
-      </select>
-      <button class="btn-tool btn-refresh" onclick="fetchAdminData()">🔄 Refresh</button>
-      <button class="btn-tool btn-csv" onclick="downloadCSV()">📥 Excel / CSV</button>
-    </section>
-
-    <!-- Live Records List -->
-    <div class="list-header">
-      <h3>সকল জয়েন করা সদস্য ও বিজ্ঞাপন (Live Records)</h3>
-      <span id="filteredCount">লোড হচ্ছে...</span>
     </div>
-    <section class="records-grid" id="adminList">
-      <div class="empty-msg">Firebase থেকে লাইভ ডেটা লোড হচ্ছে...</div>
-    </section>
-  </main>
+  </div>
+</div>
 
-  <script>
-    const DB_BASE = "https://barak-bazar-8c062-default-rtdb.firebaseio.com/records";
-    const ADMIN_PIN = "9101"; // আপনার Admin PIN (চাইলে পরিবর্তন করতে পারেন)
-    let records = [];
+<!-- Admin Panel Modal -->
+<div id="adminModal" class="modal">
+  <div class="modal-box">
+    <h3 style="margin-top:0;">Admin Panel (Pending & Live)</h3>
+    <div id="adminList"></div>
+    <div style="margin-top:12px; text-align:right;">
+      <button class="btn" onclick="closeModal('adminModal')">Close</button>
+    </div>
+  </div>
+</div>
 
-    function checkLogin() {
-      const val = document.getElementById("adminPinInput").value.trim();
-      if (val === ADMIN_PIN) {
-        sessionStorage.setItem("bb_admin_auth", "1");
-        document.getElementById("loginScreen").style.display = "none";
-        fetchAdminData();
-      } else {
-        document.getElementById("loginErr").style.display = "block";
-      }
+<script>
+  const UPI_ID = "ankurenterprise.alg-2@okicici";
+  const UPI_NAME = "SALEH AHMED LASKAR";
+  const LISTING_FEE = 99;
+  const AD_FEE = 199;
+  const FREE_UNTIL = "2027-08-15";
+
+  const DB_URL = "https://barak-bazar-8c062-default-rtdb.firebaseio.com/records";
+  const ADMIN_PIN = "9101";
+  const ADMIN_WA = "919101312193";
+
+  let allRecords = [];
+  let activeCategory = "";
+  let deferredPrompt = null;
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById("installBtn").classList.remove("hidden");
+  });
+
+  document.getElementById("installBtn").addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    document.getElementById("installBtn").classList.add("hidden");
+  });
+
+  function openModal(id) { document.getElementById(id).classList.add("open"); }
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+  function showJoinStep(stepId) {
+    ["joinStepForm", "joinStepChoice", "joinStepUpi"].forEach(id => {
+      document.getElementById(id).classList.toggle("hidden", id !== stepId);
+    });
+  }
+
+  function openJoinModal() {
+    showJoinStep("joinStepForm");
+    openModal("joinModal");
+  }
+
+  function isFreeActive() {
+    const today = new Date().toISOString().slice(0, 10);
+    return today <= FREE_UNTIL;
+  }
+
+  function getSelectedFee() {
+    const cat = document.getElementById("jCategory").value;
+    return cat === "Banner / Video Ad" ? AD_FEE : LISTING_FEE;
+  }
+
+  function goToPaymentChoice() {
+    const name = document.getElementById("jName").value.trim();
+    const phone = document.getElementById("jPhone").value.trim();
+    if (!name || !phone) {
+      alert("অনুগ্রহ করে Name এবং Phone Number দিন।");
+      return;
     }
 
-    function logoutAdmin() {
-      sessionStorage.removeItem("bb_admin_auth");
-      location.reload();
+    const fee = getSelectedFee();
+    const freeOk = isFreeActive();
+    const freeBtn = document.getElementById("freeSubmitBtn");
+    const payBtn = document.getElementById("paySubmitBtn");
+    const offerNote = document.getElementById("offerNote");
+
+    freeBtn.classList.toggle("hidden", !freeOk);
+    payBtn.textContent = `💳 Pay ₹${fee} (Verified / Top Priority)`;
+    offerNote.textContent = freeOk
+      ? `১৫ই আগস্ট পর্যন্ত ফ্রি অফার চলছে। চাইলে ₹${fee} দিয়ে Verified ব্যাজও নিতে পারেন।`
+      : `ফ্রি অফার শেষ হয়েছে। লিস্টিং লাইভ করতে ₹${fee} পেমেন্ট করুন।`;
+
+    showJoinStep("joinStepChoice");
+  }
+
+  async function submitEntry(mode) {
+    const category = document.getElementById("jCategory").value;
+    const district = document.getElementById("jDistrict").value;
+    const name = document.getElementById("jName").value.trim();
+    const phone = document.getElementById("jPhone").value.trim();
+    const details = document.getElementById("jDetails").value.trim();
+    const media = document.getElementById("jMedia").value.trim();
+    const code = Math.floor(1000 + Math.random() * 9000);
+    const fee = mode === "paid" ? getSelectedFee() : 0;
+
+    const payload = {
+      category,
+      district,
+      name,
+      phone,
+      details,
+      media,
+      code,
+      plan: mode,
+      amount: fee,
+      status: mode === "paid" ? "pending" : "approved",
+      createdAt: Date.now()
+    };
+
+    await fetch(`${DB_URL}.json`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    document.getElementById("jName").value = "";
+    document.getElementById("jPhone").value = "";
+    document.getElementById("jDetails").value = "";
+    document.getElementById("jMedia").value = "";
+    await loadRecords();
+
+    if (mode === "free") {
+      closeModal("joinModal");
+      alert(`সফলভাবে যুক্ত হয়েছে! আপনার কোড: ${code}`);
+      return;
     }
 
-    if (sessionStorage.getItem("bb_admin_auth") === "1") {
-      document.getElementById("loginScreen").style.display = "none";
-      fetchAdminData();
+    const upiUrl = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_NAME)}&am=${fee}&cu=INR&tn=${encodeURIComponent("BarakBazar-" + code)}`;
+    const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`;
+    const waText = `Hello Barak Bazar Admin, ami payment korechi.%0AName: ${name}%0ACategory: ${category}%0AAmount: ₹${fee}%0ACode: ${code}%0A(Screenshot niche dichi)`;
+
+    document.getElementById("upiQrImg").src = qrApi;
+    document.getElementById("upiAmountText").textContent = `মোট ফি: ₹${fee} (কোড: ${code})`;
+    document.getElementById("upiIdText").textContent = `UPI ID: ${UPI_ID}`;
+    document.getElementById("upiAppLink").href = upiUrl;
+    document.getElementById("waScreenshotLink").href = `https://wa.me/${ADMIN_WA}?text=${waText}`;
+
+    showJoinStep("joinStepUpi");
+  }
+
+  function setCategory(cat, btn) {
+    activeCategory = cat;
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+    renderList();
+  }
+
+  async function loadRecords() {
+    try {
+      const res = await fetch(`${DB_URL}.json`);
+      const data = await res.json();
+      allRecords = data
+        ? Object.entries(data).map(([id, val]) => ({ id, ...val })).reverse()
+        : [];
+      renderAd();
+      renderList();
+    } catch (err) {
+      document.getElementById("listContainer").innerHTML = "<div class='card'>ডেটা লোড করা যায়নি। ইন্টারনেট চেক করুন।</div>";
+    }
+  }
+
+  function renderAd() {
+    const adBox = document.getElementById("adBanner");
+    const ads = allRecords.filter(r => r.category === "Banner / Video Ad" && r.media && r.status !== "pending");
+    if (!ads.length) return;
+    const ad = ads[0];
+    const isVideo = /\.(mp4|webm|ogg)$/i.test(ad.media);
+    if (isVideo) {
+      adBox.innerHTML = `<video src="${ad.media}" controls muted playsinline onerror="this.parentElement.innerHTML='<div><h3>Barak Bazar Advertisement</h3><p>Hailakandi, Sribhumi & Cachar</p></div>'"></video>`;
+    } else {
+      adBox.innerHTML = `<img src="${ad.media}" alt="${ad.name || 'Ad'}" onerror="this.parentElement.innerHTML='<div><h3>Barak Bazar Advertisement</h3><p>Hailakandi, Sribhumi & Cachar</p></div>'" />`;
+    }
+  }
+
+  function renderList() {
+    const q = document.getElementById("searchInput").value.toLowerCase().trim();
+    const dist = document.getElementById("districtFilter").value;
+    const container = document.getElementById("listContainer");
+
+    const filtered = allRecords.filter(r => {
+      if (r.status === "pending") return false;
+      const matchCat = !activeCategory || r.category === activeCategory;
+      const matchDist = !dist || r.district === dist;
+      const text = `${r.name || ""} ${r.details || ""} ${r.phone || ""} ${r.category || ""}`.toLowerCase();
+      return matchCat && matchDist && (!q || text.includes(q));
+    });
+
+    filtered.sort((a, b) => (b.plan === "paid" ? 1 : 0) - (a.plan === "paid" ? 1 : 0));
+
+    if (!filtered.length) {
+      container.innerHTML = "<div class='card'>কোনো এন্ট্রি পাওয়া যায়নি।</div>";
+      return;
     }
 
-    function normalizeCategory(raw) {
-      if (!raw) return "Member";
-      const s = raw.toLowerCase().trim();
-      if (s.includes("mart") || s.includes("shop") || s.includes("grocery")) return "Online Mart";
-      if (s.includes("service") || s.includes("mistri") || s.includes("repair")) return "Mistri and Service";
-      if (s.includes("car") || s.includes("auto") || s.includes("rent") || s.includes("taxi")) return "Auto / Car Rent";
-      if (s.includes("buy") || s.includes("sell") || s.includes("old")) return "Buy and Sell";
-      if (s.includes("job") || s.includes("tutor") || s.includes("tuition") || s.includes("teach")) return "Jobs and Tutor";
-      return raw;
+    container.innerHTML = filtered.map(r => `
+      <div class="card">
+        <div class="card-head">
+          <strong>${r.name || "Untitled"} ${r.plan === "paid" ? '<span class="badge badge-paid">⭐ Verified</span>' : ""}</strong>
+          <span class="badge">${r.category || "General"}</span>
+        </div>
+        <p>${r.district || ""} ${r.details ? "• " + r.details : ""}</p>
+        <div class="card-actions">
+          ${r.phone ? `<a class="btn btn-primary" href="tel:${r.phone}">📞 Call</a>` : ""}
+          ${r.phone ? `<a class="btn btn-wa" target="_blank" href="https://wa.me/91${r.phone.replace(/\D/g,'').slice(-10)}">WhatsApp</a>` : ""}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function openAdmin() {
+    const pin = prompt("Admin PIN দিন:");
+    if (pin !== ADMIN_PIN) {
+      alert("ভুল PIN!");
+      return;
     }
+    renderAdminList();
+    openModal("adminModal");
+  }
 
-    async function fetchAdminData() {
-      try {
-        const res = await fetch(`${DB_BASE}.json`);
-        const data = await res.json();
-        records = [];
-        if (data && typeof data === "object") {
-          Object.keys(data).forEach(key => {
-            const item = data[key];
-            if (item && typeof item === "object") {
-              records.push({
-                id: key,
-                name: item.name || item.title || item.shopName || "Member",
-                category: normalizeCategory(item.category || item.type || "Member"),
-                listingType: item.listingType || "join",
-                district: item.district || "Hailakandi",
-                address: item.address || item.location || "",
-                phone: String(item.phone || item.mobile || item.whatsapp || "").trim(),
-                desc: item.desc || item.description || "",
-                gps: item.gps || (item.lat && item.lng ? `${item.lat}, ${item.lng}` : ""),
-                timestamp: item.timestamp || 0
-              });
-            }
-          });
-        }
-        records.reverse();
-        updateDashboardStats();
-        renderAdminList();
-      } catch (e) {
-        document.getElementById("adminList").innerHTML =
-          '<div class="empty-msg">ডেটা লোড করতে সমস্যা হয়েছে। ইন্টারনেট চেক করে Refresh চাপুন।</div>';
-      }
-    }
+  function renderAdminList() {
+    const box = document.getElementById("adminList");
+    const pending = allRecords.filter(r => r.status === "pending");
+    const approved = allRecords.filter(r => r.status !== "pending");
 
-    function updateDashboardStats() {
-      document.getElementById("stTotal").textContent = records.length;
-      document.getElementById("stJoin").textContent = records.filter(r => r.listingType !== "ad").length;
-      document.getElementById("stAd").textContent = records.filter(r => r.listingType === "ad").length;
-      document.getElementById("stHailakandi").textContent = records.filter(r => r.district.toLowerCase() === "hailakandi").length;
-      document.getElementById("stSribhumi").textContent = records.filter(r => r.district.toLowerCase() === "sribhumi").length;
-      document.getElementById("stCachar").textContent = records.filter(r => r.district.toLowerCase() === "cachar").length;
+    let html = `<h4 style="margin:6px 0;">⏳ Pending Approvals (${pending.length})</h4>`;
+    html += pending.map(r => `
+      <div class="card" style="border-left:4px solid #c62828;">
+        <div class="card-head">
+          <strong>${r.name} (Code: ${r.code || "-"})</strong>
+          <span class="badge badge-pending">Pending ₹${r.amount || 0}</span>
+        </div>
+        <p>${r.category} • ${r.district} • ${r.phone || ""}</p>
+        <div class="card-actions">
+          <button class="btn btn-success" onclick="approveRecord('${r.id}')">✅ Approve</button>
+          <button class="btn btn-danger" onclick="deleteRecord('${r.id}')">Delete</button>
+        </div>
+      </div>
+    `).join("") || "<p style='font-size:13px;color:var(--muted);'>কোনো Pending এন্ট্রি নেই।</p>";
 
-      const cats = ["Online Mart", "Mistri and Service", "Auto / Car Rent", "Buy and Sell", "Jobs and Tutor", "Member"];
-      const bar = document.getElementById("catSummaryBar");
-      const pills = cats.map(c => {
-        const cnt = records.filter(r => r.category === c).length;
-        return `<span class="cat-pill">${c}: ${cnt}</span>`;
-      }).join("");
-      bar.innerHTML = `<strong style="font-size:12.5px; color:#334155;">ক্যাটাগরি হিসাব:</strong> ${pills}`;
-    }
+    html += `<h4 style="margin:14px 0 6px;">✅ Live Entries (${approved.length})</h4>`;
+    html += approved.map(r => `
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div>
+          <strong>${r.name}</strong><br/>
+          <small>${r.category} • ${r.district} • ${r.phone || ""}</small>
+        </div>
+        <button class="btn btn-danger" onclick="deleteRecord('${r.id}')">Delete</button>
+      </div>
+    `).join("") || "<p style='font-size:13px;color:var(--muted);'>কোনো লাইভ এন্ট্রি নেই।</p>";
 
-    function formatTime(ts) {
-      if (!ts) return "পূর্বের এন্ট্রি";
-      const d = new Date(Number(ts));
-      return isNaN(d.getTime()) ? "পূর্বের এন্ট্রি" : d.toLocaleString("en-IN");
-    }
+    box.innerHTML = html;
+  }
 
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
+  async function approveRecord(id) {
+    await fetch(`${DB_URL}/${id}.json`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: "approved" })
+    });
+    await loadRecords();
+    renderAdminList();
+  }
 
-    function renderAdminList() {
-      const q = document.getElementById("adminSearch").value.toLowerCase().trim();
-      const dist = document.getElementById("adminDist").value;
-      const type = document.getElementById("adminType").value;
-      const box = document.getElementById("adminList");
+  async function deleteRecord(id) {
+    if (!confirm("এই এন্ট্রিটি ডিলিট করবেন?")) return;
+    await fetch(`${DB_URL}/${id}.json`, { method: "DELETE" });
+    await loadRecords();
+    renderAdminList();
+  }
 
-      const list = records.filter(r => {
-        const mDist = dist === "ALL" || r.district.toLowerCase() === dist.toLowerCase();
-        const mType = type === "ALL" || (type === "ad" ? r.listingType === "ad" : r.listingType !== "ad");
-        const text = `${r.name} ${r.phone} ${r.category} ${r.district} ${r.address} ${r.desc}`.toLowerCase();
-        const mQ = !q || text.includes(q);
-        return mDist && mType && mQ;
-      });
-
-      document.getElementById("filteredCount").textContent = `দেখাচ্ছে: ${list.length} / ${records.length} জন`;
-
-      if (list.length === 0) {
-        box.innerHTML = '<div class="empty-msg">কোনো তথ্য পাওয়া যায়নি।</div>';
-        return;
-      }
-
-      box.innerHTML = list.map((r, idx) => {
-        const cleanPhone = r.phone.replace(/\D/g, "");
-        const waNum = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
-        const gpsQuery = r.gps ? r.gps.replace(/\s+/g, "") : encodeURIComponent(`${r.address}, ${r.district}`);
-
-        return `
-          <div class="rec-card">
-            <div class="rec-top">
-              <span class="badge-cat">#${list.length - idx} • ${escapeHtml(r.category)} • ${escapeHtml(r.district)}</span>
-              <span class="badge-type ${r.listingType === "ad" ? "type-ad" : "type-join"}">
-                ${r.listingType === "ad" ? "📢 Advertise Post" : "🟢 Live Member"}
-              </span>
-            </div>
-            <div class="rec-name">${escapeHtml(r.name)}</div>
-            <div class="rec-meta">
-              📞 <b>${escapeHtml(r.phone || "নম্বর নেই")}</b> | 📍 ${escapeHtml(r.address)}
-              ${r.desc ? `<br/>📝 ${escapeHtml(r.desc)}` : ""}
-            </div>
-            <div class="rec-time">🕒 জয়েন সময়: ${formatTime(r.timestamp)} ${r.gps ? `• GPS: ${escapeHtml(r.gps)}` : ""}</div>
-            <div class="rec-actions">
-              ${cleanPhone ? `<a class="act-btn act-call" href="tel:${cleanPhone}">📞 Call</a>` : ""}
-              ${waNum ? `<a class="act-btn act-wa" target="_blank" href="https://wa.me/${waNum}">💬 WhatsApp</a>` : ""}
-              <a class="act-btn act-map" target="_blank" href="https://www.google.com/maps?q=${gpsQuery}">📍 Map</a>
-              <button class="act-btn act-del" onclick="deleteRecord('${r.id}', '${escapeHtml(r.name)}')">🗑️ Delete</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    async function deleteRecord(id, name) {
-      if (!confirm(`আপনি কি নিশ্চিতভাবে "${name}"-এর তালিকাটি স্থায়ীভাবে মুছে ফেলতে চান?`)) return;
-      try {
-        await fetch(`${DB_BASE}/${id}.json`, { method: "DELETE" });
-        fetchAdminData();
-      } catch (e) {
-        alert("ডিলিট করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।");
-      }
-    }
-
-    function downloadCSV() {
-      if (records.length === 0) return alert("ডাউনলোড করার মতো কোনো ডেটা নেই।");
-      const rows = [["Name", "Phone", "Category", "Type", "District", "Address", "GPS", "Description"]];
-      records.forEach(r => {
-        rows.push([
-          `"${(r.name || "").replace(/"/g, '""')}"`,
-          `"${r.phone || ""}"`,
-          `"${r.category || ""}"`,
-          `"${r.listingType || "join"}"`,
-          `"${r.district || ""}"`,
-          `"${(r.address || "").replace(/"/g, '""')}"`,
-          `"${r.gps || ""}"`,
-          `"${(r.desc || "").replace(/"/g, '""')}"`
-        ]);
-      });
-      const csvContent = "data:text/csv;charset=utf-8,\uFEFF" + rows.map(e => e.join(",")).join("\n");
-      const link = document.createElement("a");
-      link.setAttribute("href", encodeURI(csvContent));
-      link.setAttribute("download", "Barak_Bazar_Members.csv");
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-  </script>
+  loadRecords();
+</script>
 </body>
 </html>
