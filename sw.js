@@ -1,60 +1,82 @@
-const CACHE_NAME = "barak-bazar-v10";
+const CACHE_NAME = "barak-bazar-v14";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json"
+  "./manifest.json",
+  "./png%20192.png",
+  "./png%20512.png"
 ];
 
-// নতুন Service Worker ইনস্টল ও সাথে সাথে চালু করা
+// নতুন Service Worker ইনস্টল ও কোর ফাইল ক্যাশ করা
 self.addEventListener("install", (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(CORE_ASSETS).catch(() => {});
-    })
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        CORE_ASSETS.map((url) => cache.add(url).catch(() => {}))
+      )
+    )
   );
 });
 
-// আগের সব পুরনো ক্যাশ মুছে ফেলা
+// পুরনো ক্যাশ মুছে ফেলে সাথে সাথে নতুন Service Worker চালু করা
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
       )
-    ).then(() => self.clients.claim())
+      .then(() => self.clients.claim())
   );
 });
 
-// Network-first: সবসময় নতুন ফাইল লোড করবে, আর Firebase কখনোই ক্যাশ করবে না
+// রিকোয়েস্ট হ্যান্ডেল করা (Network-First, অফলাইন হলে ক্যাশ থেকে দেখাবে)
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
+  // Firebase বা বাইরের লিংক এবং sw.js নিজে বাদ রাখা
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith("/sw.js")) return;
 
-  // Firebase ও বাইরের API সরাসরি নেটওয়ার্ক থেকে চলবে
-  if (
-    url.hostname.includes("firebaseio.com") ||
-    url.hostname.includes("firebasedatabase.app") ||
-    url.hostname.includes("googleapis.com") ||
-    url.hostname.includes("gstatic.com") ||
-    url.origin !== self.location.origin
-  ) {
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req)
+        .then((response) => {
+          if (response && response.ok && response.type === "basic") {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return response;
+        })
+        .catch(() =>
+          caches
+            .match(req)
+            .then((cached) => cached || caches.match("./index.html"))
+            .then((cached) => cached || caches.match("./"))
+            .then((cached) => cached || new Response("Offline", { status: 503 }))
+        )
+    );
     return;
   }
 
   event.respondWith(
     fetch(req)
-      .then((res) => {
-        if (res && res.status === 200) {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+      .then((response) => {
+        if (response && response.ok && response.type === "basic") {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
         }
-        return res;
+        return response;
       })
-      .catch(() => caches.match(req).then((cached) => cached || caches.match("./index.html")))
+      .catch(() =>
+        caches.match(req).then((cached) => cached || Response.error())
+      )
   );
 });
