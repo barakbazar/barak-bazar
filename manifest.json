@@ -1,24 +1,25 @@
 {
   "name": "Barak Bazar",
   "short_name": "Barak Bazar",
-  "description": "Local directory for Hailakandi, Sribhumi, and Cachar",
-  "start_url": "./index.html",
-  "scope": "./",
+  "description": "Barak Bazar — Hailakandi, Sribhumi & Cachar Digital Directory",
+  "start_url": "/barak-bazar/",
+  "scope": "/barak-bazar/",
   "display": "standalone",
-  "background_color": "#f4f7f6",
-  "theme_color": "#0f766e",
+  "background_color": "#0d7a5f",
+  "theme_color": "#0d7a5f",
+  "orientation": "portrait",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "/barak-bazar/LOGO%20PNG.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
-      "src": "./icon-512.png",
+      "src": "/barak-bazar/LOGO%20PNG.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
