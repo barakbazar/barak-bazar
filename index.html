@@ -229,6 +229,14 @@
     .gps-row { display: flex; gap: 8px; }
     .gps-btn { background: #0ea5e9; color: #fff; border: none; padding: 9px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 
+    /* Banner Upload / Drop Zone */
+    .banner-drop-zone { border: 2px dashed #f59e0b; background: #fffbeb; border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: background .2s, border-color .2s; }
+    .banner-drop-zone.drag-over { background: #fef3c7; border-color: #d97706; }
+    .banner-drop-zone strong { display: block; font-size: 13px; color: #92400e; margin-bottom: 3px; }
+    .banner-drop-zone small { display: block; font-size: 11px; color: #b45309; }
+    .banner-preview-img { width: 100%; max-height: 150px; object-fit: cover; border-radius: 9px; margin-top: 8px; display: none; border: 1px solid #fcd34d; }
+    .banner-upload-status { font-size: 11.5px; font-weight: 700; color: #047857; margin-top: 6px; }
+
     /* Fixed GPS Warning & Customer Privacy Notice */
     .fixed-gps-warning { background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 10px; padding: 10px 11px; margin-bottom: 8px; }
     .fixed-gps-warning p { font-size: 12px; color: #92400e; font-weight: 800; line-height: 1.4; margin-bottom: 7px; }
@@ -618,7 +626,7 @@
     </div>
   </div>
 
-  <!-- Emergency Vehicle / Mechanic Request Modal (Call First -> Request Nearby) -->
+  <!-- Emergency Vehicle / Mechanic Request Modal -->
   <div class="modal-backdrop" id="emergencyReqModal">
     <div class="modal">
       <h3>🚨 জরুরি গাড়ি বা মেকানিক রিকোয়েস্ট</h3>
@@ -729,10 +737,25 @@
           <label id="lblDesc">সংক্ষিপ্ত বিবরণ (ঐচ্ছিক)</label>
           <textarea id="fDesc" rows="2" placeholder="কী পণ্য, ডাক্তার, নার্সিং হোম, স্কুল বা সার্ভিস পাওয়া যায় লিখুন..."></textarea>
         </div>
-        <div class="form-group" id="adMediaField" style="display:none;">
-          <label id="lblMediaUrl">Media Link *</label>
-          <input type="url" id="fMediaUrl" placeholder="লিঙ্ক এখানে দিন" />
+
+        <!-- Banner Ad: Direct Image Upload / Drag & Drop -->
+        <div class="form-group" id="bannerUploadField" style="display:none;">
+          <label>Banner ছবি আপলোড বা ড্রপ করুন *</label>
+          <div class="banner-drop-zone" id="bannerDropZone" onclick="document.getElementById('fBannerFile').click()">
+            <strong>📤 এখানে ক্লিক করে ছবি বেছে নিন বা টেনে ছেড়ে দিন</strong>
+            <small>JPG / PNG / WebP • ছবি অটো-কম্প্রেস হয়ে সেভ হবে</small>
+            <input type="file" id="fBannerFile" accept="image/*" style="display:none;" onchange="handleBannerFileSelect(this.files[0])" />
+            <img id="bannerPreviewImg" class="banner-preview-img" alt="Banner Preview" />
+            <div id="bannerUploadStatus" class="banner-upload-status"></div>
+          </div>
         </div>
+
+        <!-- Video Ad: Existing Link Setup -->
+        <div class="form-group" id="adMediaField" style="display:none;">
+          <label id="lblMediaUrl">Video Link (YouTube বা MP4 / WebM লিংক) *</label>
+          <input type="url" id="fMediaUrl" placeholder="YouTube বা MP4 ভিডিওর লিঙ্ক এখানে দিন" />
+        </div>
+
         <div class="form-group" id="gpsFormGroup">
           <label id="lblGps">Fixed GPS লোকেশন *</label>
           <div class="fixed-gps-warning" id="fixedGpsNotice">
@@ -892,6 +915,64 @@
     let adminUnlocked = sessionStorage.getItem("bb_admin_unlocked") === "1";
     let deferredInstallPrompt = null;
     let userLat = null, userLng = null, erLat = null, erLng = null;
+    let uploadedBannerDataUrl = "";
+
+    /* Banner Drag & Drop Setup */
+    const dropZoneEl = document.getElementById("bannerDropZone");
+    if (dropZoneEl) {
+      ["dragenter", "dragover"].forEach(ev => dropZoneEl.addEventListener(ev, e => { e.preventDefault(); dropZoneEl.classList.add("drag-over"); }));
+      ["dragleave", "drop"].forEach(ev => dropZoneEl.addEventListener(ev, e => { e.preventDefault(); dropZoneEl.classList.remove("drag-over"); }));
+      dropZoneEl.addEventListener("drop", e => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) handleBannerFileSelect(file);
+      });
+    }
+
+    function resetBannerUpload() {
+      uploadedBannerDataUrl = "";
+      const fInp = document.getElementById("fBannerFile");
+      const prev = document.getElementById("bannerPreviewImg");
+      const st = document.getElementById("bannerUploadStatus");
+      if (fInp) fInp.value = "";
+      if (prev) { prev.src = ""; prev.style.display = "none"; }
+      if (st) st.textContent = "";
+    }
+
+    function handleBannerFileSelect(file) {
+      if (!file) return;
+      if (!file.type || !file.type.startsWith("image/")) {
+        alert("অনুগ্রহ করে সঠিক ছবি (JPG / PNG / WebP) বেছে নিন।");
+        return;
+      }
+      const st = document.getElementById("bannerUploadStatus");
+      const prev = document.getElementById("bannerPreviewImg");
+      st.textContent = "ছবি প্রসেস ও কম্প্রেস করা হচ্ছে...";
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const maxW = 900;
+          let w = img.width, h = img.height;
+          if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+          const canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          uploadedBannerDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+          const kb = Math.round((uploadedBannerDataUrl.length * 3) / 4 / 1024);
+          prev.src = uploadedBannerDataUrl;
+          prev.style.display = "block";
+          st.textContent = `✔ ব্যানার প্রস্তুত (${kb} KB)`;
+        };
+        img.onerror = function() {
+          st.textContent = "ছবিটি পড়া যায়নি, অন্য ছবি চেষ্টা করুন।";
+          uploadedBannerDataUrl = "";
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
@@ -1148,7 +1229,6 @@
       const container = document.getElementById("listingsContainer");
 
       let filtered = allRecords.filter(it => {
-        // All Options-এ Customers দেখাবে না; Customers ট্যাবে শুধু Customers দেখাবে
         const mCat = selectedCat === "ALL" ? it.category !== "Customers" : it.category === selectedCat;
         const mDist = dist === "ALL" || it.district.toLowerCase() === dist.toLowerCase();
         const txt = selectedCat === "Customers"
@@ -1185,7 +1265,6 @@
       }
 
       container.innerHTML = filtered.map(it => {
-        // Customers Privacy Card: শুধুমাত্র নাম ও জেলা দেখাবে
         if (it.category === "Customers") {
           return `
             <div class="listing-card is-customer">
@@ -1415,26 +1494,30 @@
       document.getElementById("tabBanner").classList.toggle("active", currentModalMode === "banner");
       document.getElementById("tabVideo").classList.toggle("active", currentModalMode === "video");
 
-      const mediaField = document.getElementById("adMediaField"), mediaLbl = document.getElementById("lblMediaUrl"), mediaInp = document.getElementById("fMediaUrl");
+      const bannerField = document.getElementById("bannerUploadField");
+      const videoField = document.getElementById("adMediaField");
+
       if (currentModalMode === "lining") {
-        mediaField.style.display = "none";
+        bannerField.style.display = "none";
+        videoField.style.display = "none";
         document.getElementById("modalTitle").textContent = "⚡ Lining Advertise Post";
         document.getElementById("lblName").textContent = "দোকান / প্রতিষ্ঠানের নাম *";
         document.getElementById("lblDesc").textContent = "চলমান লাইনিং অ্যাডের লেখা (অফার/বার্তা) *";
       } else if (currentModalMode === "banner") {
-        mediaField.style.display = "block";
-        mediaLbl.textContent = "Banner ছবির Link (JPG / PNG / WebP) *"; mediaInp.placeholder = "ব্যানার ছবির লিঙ্ক এখানে দিন";
+        bannerField.style.display = "block";
+        videoField.style.display = "none";
         document.getElementById("modalTitle").textContent = "🖼️ Banner Advertise Post";
         document.getElementById("lblName").textContent = "ব্যানার বিজ্ঞাপনের শিরোনাম / দোকানের নাম *";
         document.getElementById("lblDesc").textContent = "ব্যানারের সংক্ষিপ্ত বিবরণ *";
       } else if (currentModalMode === "video") {
-        mediaField.style.display = "block";
-        mediaLbl.textContent = "Video Link (YouTube বা MP4 / WebM লিংক) *"; mediaInp.placeholder = "YouTube বা MP4 ভিডিওর লিঙ্ক এখানে দিন";
+        bannerField.style.display = "none";
+        videoField.style.display = "block";
         document.getElementById("modalTitle").textContent = "🎬 Video Advertise Post";
         document.getElementById("lblName").textContent = "ভিডিও বিজ্ঞাপনের শিরোনাম / দোকানের নাম *";
         document.getElementById("lblDesc").textContent = "ভিডিওর সংক্ষিপ্ত বিবরণ *";
       } else {
-        mediaField.style.display = "none";
+        bannerField.style.display = "none";
+        videoField.style.display = "none";
         document.getElementById("modalTitle").textContent = "⚡ Direct Auto Join Directory";
         document.getElementById("lblName").textContent = "নাম / দোকান / ডাক্তার / স্কুলের নাম *";
         document.getElementById("lblDesc").textContent = "সংক্ষিপ্ত বিবরণ (ঐচ্ছিক)";
@@ -1446,6 +1529,7 @@
       document.getElementById("stepSuccess").style.display = "none";
       document.getElementById("modeSwitch").style.display = "grid";
       document.getElementById("fAtShopConfirm").checked = false;
+      resetBannerUpload();
       setModalMode(mode || "join");
       syncCategoryFormUI();
       document.getElementById("postModal").classList.add("open");
@@ -1460,7 +1544,9 @@
       const address = document.getElementById("fAddress").value.trim();
       const phone = document.getElementById("fPhone").value.replace(/\D/g, "");
       const desc = document.getElementById("fDesc").value.trim();
-      const mediaUrl = (currentModalMode === "banner" || currentModalMode === "video") ? document.getElementById("fMediaUrl").value.trim() : "";
+      const mediaUrl = currentModalMode === "banner"
+        ? uploadedBannerDataUrl
+        : (currentModalMode === "video" ? document.getElementById("fMediaUrl").value.trim() : "");
       const gps = category === "Customers" ? "" : document.getElementById("fGps").value.trim();
       const isFixed = FIXED_CATEGORIES.includes(category);
       const isMobile = MOBILE_CATEGORIES.includes(category);
@@ -1468,7 +1554,8 @@
 
       if (!name || !address || phone.length !== 10) return alert("অনুগ্রহ করে নাম, ঠিকানা এবং সঠিক ১০ সংখ্যার মোবাইল নম্বর দিন।");
       if (currentModalMode === "lining" && !desc) return alert("অনুগ্রহ করে চলমান লাইনিং অ্যাডের লেখা দিন।");
-      if ((currentModalMode === "banner" || currentModalMode === "video") && !mediaUrl) return alert("অনুগ্রহ করে সঠিক Banner ছবি বা Video-র লিংক দিন।");
+      if (currentModalMode === "banner" && !mediaUrl) return alert("অনুগ্রহ করে একটি Banner ছবি আপলোড বা ড্রপ করুন।");
+      if (currentModalMode === "video" && !mediaUrl) return alert("অনুগ্রহ করে সঠিক Video-র লিংক দিন।");
 
       if (isFixed) {
         if (!atShopChecked) return alert("আগে টিক-বক্সে ক্লিক করে নিশ্চিত করুন যে আপনি এখন দোকানেই / প্রতিষ্ঠানেই আছেন।");
@@ -1495,13 +1582,15 @@
       try {
         await fetch(DB_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
         const tLbl = currentModalMode === "lining" ? "Lining Advertise" : (currentModalMode === "banner" ? "Banner Advertise" : (currentModalMode === "video" ? "Video Advertise" : (category === "Customers" ? "Customer Join" : "Directory Auto-Join")));
+        const mediaSummary = mediaUrl ? (mediaUrl.startsWith("data:") ? "🖼️ Banner Image Uploaded" : `🎬 Media: ${mediaUrl}`) : "";
         const msg = encodeURIComponent(
-          `*Barak Bazar • New ${tLbl}*\n\n🔢 4-Digit Code: *${memberCode}*\n👤 নাম: ${name}\n📂 ক্যাটাগরি: ${category}\n📍 ঠিকানা: ${address}, ${district}\n📞 নম্বর: +91 ${phone}${desc ? `\n📝 বিবরণ: ${desc}` : ""}${gps ? `\n🗺️ GPS: ${gps}` : ""}${mediaUrl ? `\n🎬 Media: ${mediaUrl}` : ""}\n\n✅ স্ট্যাটাস: সরাসরি অ্যাপে Live হয়েছে।`
+          `*Barak Bazar • New ${tLbl}*\n\n🔢 4-Digit Code: *${memberCode}*\n👤 নাম: ${name}\n📂 ক্যাটাগরি: ${category}\n📍 ঠিকানা: ${address}, ${district}\n📞 নম্বর: +91 ${phone}${desc ? `\n📝 বিবরণ: ${desc}` : ""}${gps ? `\n🗺️ GPS: ${gps}` : ""}${mediaSummary ? `\n${mediaSummary}` : ""}\n\n✅ স্ট্যাটাস: সরাসরি অ্যাপে Live হয়েছে।`
         );
         lastAdminAlertUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${msg}`;
 
         ["fName", "fAddress", "fPhone", "fDesc", "fMediaUrl", "fGps"].forEach(id => document.getElementById(id).value = "");
         document.getElementById("fAtShopConfirm").checked = false;
+        resetBannerUpload();
         document.getElementById("stepForm").style.display = "none";
         document.getElementById("modeSwitch").style.display = "none";
         document.getElementById("stepSuccess").style.display = "block";
@@ -1624,12 +1713,15 @@
     function exportAdminCSV() {
       if (allRecords.length === 0) return alert("ডাউনলোড করার মতো কোনো ডেটা নেই।");
       const rows = [["Code", "Name", "Phone", "Category", "Type", "Status", "District", "Address", "GPS", "MediaURL", "Description"]];
-      allRecords.forEach(r => rows.push([
-        `"${r.memberCode || ""}"`, `"${(r.name || "").replace(/"/g, '""')}"`, `"${r.phone || ""}"`,
-        `"${r.category || ""}"`, `"${r.listingType || "join"}"`, `"${r.availabilityStatus || ""}"`,
-        `"${r.district || ""}"`, `"${(r.address || "").replace(/"/g, '""')}"`, `"${r.gps || ""}"`,
-        `"${(r.mediaUrl || "").replace(/"/g, '""')}"`, `"${(r.desc || "").replace(/"/g, '""')}"`
-      ]));
+      allRecords.forEach(r => {
+        const mediaVal = (r.mediaUrl || "").startsWith("data:") ? "[Uploaded Banner Image]" : (r.mediaUrl || "");
+        rows.push([
+          `"${r.memberCode || ""}"`, `"${(r.name || "").replace(/"/g, '""')}"`, `"${r.phone || ""}"`,
+          `"${r.category || ""}"`, `"${r.listingType || "join"}"`, `"${r.availabilityStatus || ""}"`,
+          `"${r.district || ""}"`, `"${(r.address || "").replace(/"/g, '""')}"`, `"${r.gps || ""}"`,
+          `"${mediaVal.replace(/"/g, '""')}"`, `"${(r.desc || "").replace(/"/g, '""')}"`
+        ]);
+      });
       const link = document.createElement("a");
       link.setAttribute("href", encodeURI("data:text/csv;charset=utf-8,\uFEFF" + rows.map(e => e.join(",")).join("\n")));
       link.setAttribute("download", "Barak_Bazar_Full_Report.csv");
