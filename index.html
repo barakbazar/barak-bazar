@@ -9,17 +9,18 @@
   <style>
     :root{--primary:#0b6e56;--primary-dark:#074d3c;--primary-light:#e6f4f0;--accent:#f59e0b;--accent-dark:#d97706;--lining:#ea580c;--danger:#dc2626;--bg:#f1f5f4;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;}
     *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;}
+    html,body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;}
     body{background:var(--bg);color:var(--text);padding-bottom:84px;}
-    .header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:100;box-shadow:0 3px 10px rgba(7,77,60,.22);}
+    .header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:100;box-shadow:0 3px 10px rgba(7,77,60,.22);width:100%;max-width:100%;}
     .brand-wrap{display:flex;align-items:center;gap:8px;}
     .brand-logo{width:34px;height:34px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
     .brand h1{font-size:17px;font-weight:800;} .brand p{font-size:10px;opacity:.9;}
     .header-btns{display:flex;gap:5px;flex-wrap:wrap;}
     .join-btn,.lining-btn,.adv-btn,.vid-btn{border:none;padding:6px 10px;border-radius:18px;font-weight:800;font-size:11px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.15);}
     .join-btn{background:#fff;color:var(--primary-dark);} .lining-btn{background:var(--lining);color:#fff;} .adv-btn{background:var(--accent);color:#1e1b08;} .vid-btn{background:#e11d48;color:#fff;}
-    .lining-ad-wrapper{background:#fffbeb;border-bottom:1.5px solid #fcd34d;display:flex;align-items:stretch;overflow:hidden;}
+    .lining-ad-wrapper{background:#fffbeb;border-bottom:1.5px solid #fcd34d;display:flex;align-items:stretch;overflow:hidden;width:100%;max-width:100%;}
     .lining-badge{background:#d97706;color:#fff;padding:6px 9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;line-height:1.2;text-align:center;flex-shrink:0;z-index:2;}
-    .lining-lines-col{flex:1;min-width:0;display:flex;flex-direction:column;}
+    .lining-lines-col{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;}
     .lining-row{height:31px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;font-size:12.5px;font-weight:700;}
     .lining-row.row-1{background:#fffbeb;color:#78350f;border-bottom:1px dashed #fcd34d;} .lining-row.row-2{background:#fef3c7;color:#9a3412;}
     .lining-track{display:inline-block;padding-left:100%;cursor:pointer;}
@@ -27,10 +28,10 @@
     .lining-track:hover{animation-play-state:paused;}
     @keyframes liningScroll{0%{transform:translateX(0);}100%{transform:translateX(-100%);}}
     .lining-post-mini{background:var(--lining);color:#fff;border:none;padding:6px 10px;font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0;z-index:2;}
-    .bb-full-banner{width:100%;background:linear-gradient(125deg,#052e24 0%,#0b6e56 48%,#0f766e 78%,#b45309 100%);color:#fff;padding:18px 16px;border-bottom:3px solid #f59e0b;box-shadow:0 6px 20px rgba(7,77,60,.22);}
+    .bb-full-banner{width:100%;max-width:100%;overflow:hidden;background:linear-gradient(125deg,#052e24 0%,#0b6e56 48%,#0f766e 78%,#b45309 100%);color:#fff;padding:18px 16px;border-bottom:3px solid #f59e0b;box-shadow:0 6px 20px rgba(7,77,60,.22);}
     .bb-banner-inner{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
     @media(min-width:720px){.bb-banner-inner{flex-direction:row;align-items:center;justify-content:space-between;}}
-    .bb-banner-left{max-width:650px;}
+    .bb-banner-left{max-width:650px;min-width:0;}
     .bb-launch-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
     .bb-tag-gold{background:#f59e0b;color:#1e1b08;font-size:11px;font-weight:900;padding:4px 10px;border-radius:20px;}
     .bb-tag-glass{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;}
@@ -38,36 +39,40 @@
     .bb-offer-highlight{background:rgba(0,0,0,.26);border-left:4px solid #fbbf24;padding:8px 12px;border-radius:8px;font-size:12.5px;line-height:1.45;color:#fef3c7;font-weight:700;}
     .bb-banner-right{display:flex;flex-direction:column;gap:7px;flex-shrink:0;}
     .bb-banner-right button{border:none;padding:9px 14px;border-radius:11px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;}
-    .bb-cta-free-join{background:#fff;color:#064e3b;} .bb-cta-free-lining{background:#ea580c;color:#fff;} .bb-cta-free-ad{background:#f59e0b;color:#1e1b08;} .bb-cta-free-vid{background:#e11d48;color:#fff;} .bb-cta-install{background:#10b981;color:#fff;border:1px solid rgba(255,255,255,.35)!important;}
-    .container{max-width:980px;margin:0 auto;padding:13px;}
+    .bb-banner-pair{display:flex;gap:7px;} .bb-banner-pair button{flex:1;padding:9px 10px;}
+    .bb-cta-free-join{background:#fff;color:#064e3b;} .bb-cta-free-lining{background:#ea580c;color:#fff;} .bb-cta-free-ad{background:#f59e0b;color:#1e1b08;} .bb-cta-free-vid{background:#e11d48;color:#fff;} .bb-cta-install{background:#10b981;color:#fff;border:1px solid rgba(255,255,255,.35)!important;} .bb-cta-share{background:#16a34a;color:#fff;border:1px solid rgba(255,255,255,.35)!important;}
+    .container{max-width:980px;width:100%;margin:0 auto;padding:13px;overflow-x:hidden;}
     .media-ad-card{background:var(--card);border:1.5px solid #cbd5e1;border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:0 3px 10px rgba(0,0,0,.05);}
     .media-ad-card.video-card{border-color:#fda4af;}
     .media-ad-head{background:#f8fafc;padding:7px 12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--muted);}
+    .media-ad-head>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
     .media-ad-card.video-card .media-ad-head{background:#fff1f2;color:#9f1239;border-bottom-color:#fecdd3;}
-    .media-ad-head-right{display:flex;align-items:center;gap:6px;}
+    .media-ad-head-right{display:flex;align-items:center;gap:6px;flex-shrink:0;}
     .media-count-pill{background:#e2e8f0;color:#1e293b;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:800;}
-    .media-ad-head button{background:var(--primary-light);color:var(--primary-dark);border:1px solid #cce7df;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;cursor:pointer;}
+    .media-ad-head button{background:var(--primary-light);color:var(--primary-dark);border:1px solid #cce7df;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;}
     .media-ad-card.video-card .media-ad-head button{background:#ffe4e6;color:#9f1239;border-color:#fecdd3;}
-    .media-ad-body{width:100%;background:linear-gradient(135deg,#064e3b 0%,#0f766e 55%,#b45309 100%);color:#fff;min-height:150px;display:flex;align-items:center;justify-content:center;}
-    .media-ad-body img{width:100%;max-height:240px;object-fit:cover;display:block;}
-    .media-ad-body video,.media-ad-body iframe{width:100%;height:225px;border:none;display:block;background:#000;}
-    .media-fallback-card{width:100%;padding:22px 16px;text-align:center;background:linear-gradient(135deg,#064e3b 0%,#0f766e 58%,#b45309 100%);color:#fff;}
+    .media-ad-body{width:100%;height:190px;overflow:hidden;background:linear-gradient(135deg,#064e3b 0%,#0f766e 55%,#b45309 100%);color:#fff;display:flex;align-items:center;justify-content:center;}
+    @media(min-width:640px){.media-ad-body{height:240px;}}
+    .media-ad-card.video-card .media-ad-body{height:225px;}
+    .media-ad-body img{width:100%;height:100%;object-fit:contain;display:block;}
+    .media-ad-body video,.media-ad-body iframe{width:100%;height:100%;border:none;display:block;background:#000;}
+    .media-fallback-card{width:100%;height:100%;padding:16px;text-align:center;background:linear-gradient(135deg,#064e3b 0%,#0f766e 58%,#b45309 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
     .media-fallback-card.vid-promo{background:linear-gradient(135deg,#881337 0%,#be123c 55%,#ea580c 100%);}
-    .media-fallback-card h4{font-size:17px;font-weight:900;margin-bottom:5px;color:#fde68a;}
-    .media-fallback-card p{font-size:12.5px;opacity:.95;margin-bottom:10px;line-height:1.4;}
+    .media-fallback-card h4{font-size:16px;font-weight:900;margin-bottom:5px;color:#fde68a;}
+    .media-fallback-card p{font-size:12px;opacity:.95;margin-bottom:10px;line-height:1.4;max-width:460px;}
     .media-fallback-btn{background:#fff;color:#0f172a;border:none;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;}
     .media-ad-controls{background:#f8fafc;border-top:1px solid var(--border);padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
     .media-ad-meta{min-width:0;flex:1;}
     .media-ad-meta strong{display:block;font-size:13px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
     .media-ad-meta small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-    .media-nav-btns{display:flex;align-items:center;gap:6px;}
+    .media-nav-btns{display:flex;align-items:center;gap:6px;flex-shrink:0;}
     .slide-btn{background:#fff;border:1px solid #cbd5e1;color:#0f172a;padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:800;cursor:pointer;}
     .slide-call-link{text-decoration:none;background:#16a34a;color:#fff;padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:800;}
     .emergency-card{background:#fef2f2;border:1.5px solid #fecaca;border-radius:16px;padding:12px;margin-bottom:14px;}
     .emg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;}
     .emg-head strong{font-size:13.5px;color:#991b1b;font-weight:800;} .emg-head span{font-size:11px;color:#b91c1c;font-weight:700;}
     .emg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px;}
-    .emg-btn{background:#fff;border:1px solid #fca5a5;border-radius:11px;padding:8px 4px;text-align:center;text-decoration:none;color:#991b1b;display:block;}
+    .emg-btn{background:#fff;border:1px solid #fca5a5;border-radius:11px;padding:8px 4px;text-align:center;text-decoration:none;color:#991b1b;display:block;min-width:0;}
     .emg-btn:active{background:#fee2e2;} .emg-ico{font-size:16px;display:block;margin-bottom:2px;} .emg-num{font-size:13px;font-weight:900;color:var(--danger);display:block;} .emg-lbl{font-size:10px;font-weight:700;color:#7f1d1d;display:block;}
     .emg-dropdown{width:100%;padding:10px 12px;border:1.5px solid #fca5a5;border-radius:11px;background:#fff;color:#7f1d1d;font-size:12.5px;font-weight:800;cursor:pointer;outline:none;}
     .hero-card{background:linear-gradient(135deg,#0b6e56 0%,#095240 65%,#063b2e 100%);color:#fff;border-radius:18px;padding:16px;margin-bottom:14px;}
@@ -78,8 +83,8 @@
     .stat-num{font-size:15px;font-weight:800;color:#fde68a;display:block;} .stat-lbl{font-size:10.5px;opacity:.9;}
     .search-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:16px;}
     .search-row{display:flex;gap:8px;margin-bottom:10px;}
-    .search-row input{flex:1;padding:10px 12px;border:1.5px solid var(--border);border-radius:11px;font-size:13.5px;background:#f8fafc;outline:none;}
-    .search-row select{padding:10px;border:1.5px solid var(--border);border-radius:11px;font-size:13px;background:#f8fafc;font-weight:700;}
+    .search-row input{flex:1;min-width:0;padding:10px 12px;border:1.5px solid var(--border);border-radius:11px;font-size:13.5px;background:#f8fafc;outline:none;}
+    .search-row select{padding:10px;border:1.5px solid var(--border);border-radius:11px;font-size:13px;background:#f8fafc;font-weight:700;flex-shrink:0;}
     .quick-tags{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;} .quick-tags::-webkit-scrollbar{display:none;}
     .tag-chip{background:var(--primary-light);color:var(--primary-dark);border:1px solid #cce7df;border-radius:20px;padding:5px 11px;font-size:11.5px;font-weight:700;white-space:nowrap;cursor:pointer;}
     .near-me-bar{margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
@@ -89,18 +94,18 @@
     .emg-req-btn{background:#dc2626;color:#fff;border:none;padding:8px 11px;border-radius:10px;font-size:11.5px;font-weight:800;cursor:pointer;}
     .near-reset-btn{background:#e2e8f0;color:#334155;border:none;padding:7px 10px;border-radius:9px;font-size:11.5px;font-weight:700;cursor:pointer;display:none;}
     .near-status{width:100%;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px;}
-    .sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+    .sec-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;}
     .sec-head h3{font-size:15px;font-weight:800;} .sec-head span{font-size:12px;font-weight:700;color:var(--primary);}
-    .cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px;}
-    @media(min-width:640px){.cat-grid{grid-template-columns:repeat(3,1fr);}}
-    .cat-card{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:11px;display:flex;align-items:center;gap:10px;cursor:pointer;}
+    .cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px;}
+    @media(min-width:640px){.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+    .cat-card{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:11px;display:flex;align-items:center;gap:10px;cursor:pointer;min-width:0;}
     .cat-card.active{background:var(--primary);color:#fff;border-color:var(--primary);}
     .cat-ico-box{width:38px;height:38px;border-radius:10px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
     .cat-card.active .cat-ico-box{background:rgba(255,255,255,.2);}
-    .cat-info{min-width:0;flex:1;} .cat-title{font-size:12.5px;font-weight:800;}
+    .cat-info{min-width:0;flex:1;} .cat-title{font-size:12.5px;font-weight:800;overflow-wrap:anywhere;}
     .cat-sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
     .cat-card.active .cat-sub{color:rgba(255,255,255,.88);}
-    .dist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px;}
+    .dist-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px;}
     .dist-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;}
     .dist-card strong{display:block;font-size:13px;color:var(--primary-dark);} .dist-card small{font-size:11px;color:var(--muted);}
     .ad-cta{background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);border:1px solid #fcd34d;border-radius:14px;padding:13px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
@@ -108,9 +113,9 @@
     .cta-pair{display:flex;gap:6px;flex-wrap:wrap;}
     .cta-pair button{border:none;padding:8px 11px;border-radius:10px;font-weight:800;font-size:11.5px;cursor:pointer;color:#fff;}
     .cta-pair .btn-j{background:var(--primary);} .cta-pair .btn-l{background:var(--lining);} .cta-pair .btn-a{background:var(--accent-dark);} .cta-pair .btn-v{background:#e11d48;}
-    .cards-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:20px;}
-    @media(min-width:680px){.cards-grid{grid-template-columns:repeat(2,1fr);}}
-    .listing-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+    .cards-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:20px;}
+    @media(min-width:680px){.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    .listing-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04);min-width:0;overflow-wrap:anywhere;}
     .listing-card.is-ad{border:1.5px solid #fcd34d;background:#fffdf5;} .listing-card.is-video{border:1.5px solid #fda4af;background:#fff1f2;} .listing-card.is-lining{border:1.5px solid #fdba74;background:#fff7ed;} .listing-card.is-customer{border:1.5px solid #c7d2fe;background:#f8fafc;}
     .card-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;}
     .card-badge{background:var(--primary-light);color:var(--primary-dark);font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:8px;}
@@ -118,6 +123,7 @@
     .ad-tag{font-size:11px;font-weight:800;color:#92400e;background:#fef3c7;padding:3px 8px;border-radius:20px;}
     .vid-tag{font-size:11px;font-weight:800;color:#9f1239;background:#ffe4e6;padding:3px 8px;border-radius:20px;}
     .lining-tag{font-size:11px;font-weight:800;color:#9a3412;background:#ffedd5;padding:3px 8px;border-radius:20px;}
+    .pending-tag{font-size:11px;font-weight:800;color:#9a3412;background:#ffedd5;border:1px solid #fb923c;padding:3px 8px;border-radius:20px;}
     .dist-badge{font-size:11px;font-weight:800;color:#0369a1;background:#e0f2fe;border:1px solid #bae6fd;padding:3px 8px;border-radius:20px;}
     .st-avail{font-size:11px;font-weight:800;color:#166534;background:#dcfce7;border:1px solid #86efac;padding:3px 8px;border-radius:20px;}
     .st-busy{font-size:11px;font-weight:800;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;padding:3px 8px;border-radius:20px;}
@@ -128,18 +134,18 @@
     .btn-call{background:#1d6fa5;} .btn-wa{background:#16a34a;} .btn-map{background:#f59e0b;}
     .info-footer{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px;}
     .info-footer h4{font-size:14px;font-weight:800;color:var(--primary-dark);margin-bottom:10px;}
-    .steps-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;text-align:center;}
+    .steps-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px;text-align:center;}
     .step-box{background:#f8fafc;border-radius:10px;padding:9px 6px;border:1px solid var(--border);}
     .step-box span{font-size:18px;display:block;margin-bottom:3px;} .step-box p{font-size:11px;font-weight:700;color:#334155;}
     .share-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-    .share-bar p{font-size:12px;color:var(--muted);} .share-btn{background:#16a34a;color:#fff;border:none;padding:8px 13px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;}
+    .share-bar p{font-size:12px;color:var(--muted);} .share-btn{background:#16a34a;color:#fff;border:none;padding:8px 13px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
     .founder-card{margin-top:14px;background:linear-gradient(135deg,#f0fdf4 0%,#e6f4f0 100%);border:1px solid #bbf7d0;border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
     .founder-info small{display:block;font-size:11px;font-weight:800;color:var(--primary);} .founder-info strong{display:block;font-size:15.5px;font-weight:800;margin:2px 0;} .founder-info span{font-size:13px;font-weight:700;color:#334155;}
     .founder-actions{display:flex;gap:7px;} .founder-actions a{text-decoration:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;color:#fff;}
     .admin-footer-bar{margin-top:14px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
     .admin-footer-bar span{font-size:12px;color:var(--muted);font-weight:600;}
     .admin-open-btn{background:#0f172a;color:#fde68a;border:1px solid #334155;padding:9px 15px;border-radius:11px;font-size:12.5px;font-weight:800;cursor:pointer;}
-    .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:7px 4px;z-index:100;}
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;width:100%;max-width:100%;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:7px 4px;z-index:100;}
     .nav-item{background:none;border:none;color:var(--muted);font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;}
     .nav-item.active{color:var(--primary);} .nav-item .ico{font-size:17px;}
     .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.62);z-index:200;align-items:center;justify-content:center;padding:14px;}
@@ -159,53 +165,61 @@
     .form-group{margin-bottom:10px;}
     .form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:#334155;}
     .form-group input,.form-group select,.form-group textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:10px;font-size:14px;}
-    .gps-row{display:flex;gap:8px;}
+    .gps-row{display:flex;gap:8px;} .gps-row input{min-width:0;flex:1;}
     .gps-btn{background:#0ea5e9;color:#fff;border:none;padding:9px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
     .banner-drop-zone{border:2px dashed #f59e0b;background:#fffbeb;border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s;}
     .banner-drop-zone.drag-over{background:#fef3c7;border-color:#d97706;}
     .banner-drop-zone strong{display:block;font-size:13px;color:#92400e;margin-bottom:3px;}
     .banner-drop-zone small{display:block;font-size:11px;color:#b45309;}
-    .banner-preview-img{width:100%;max-height:150px;object-fit:cover;border-radius:9px;margin-top:8px;display:none;border:1px solid #fcd34d;}
+    .banner-preview-img{width:100%;max-height:150px;object-fit:contain;background:#f8fafc;border-radius:9px;margin-top:8px;display:none;border:1px solid #fcd34d;}
     .banner-upload-status{font-size:11.5px;font-weight:700;color:#047857;margin-top:6px;}
     .fixed-gps-warning{background:#fffbeb;border:1.5px solid #f59e0b;border-radius:10px;padding:10px 11px;margin-bottom:8px;}
     .fixed-gps-warning p{font-size:12px;color:#92400e;font-weight:800;line-height:1.4;margin-bottom:7px;}
     .fixed-gps-check{display:flex!important;align-items:center;gap:8px;margin-bottom:0!important;font-size:12.5px!important;color:#78350f!important;cursor:pointer;}
     .fixed-gps-check input{width:17px!important;height:17px;flex-shrink:0;cursor:pointer;}
     .privacy-note-box{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;font-size:12px;font-weight:700;padding:8px 10px;border-radius:10px;margin-bottom:10px;line-height:1.4;display:none;}
+    .approval-note-box{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;font-size:12px;font-weight:700;padding:8px 10px;border-radius:10px;margin-bottom:10px;line-height:1.4;display:none;}
     .success-box{background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;padding:18px 14px;text-align:center;margin-bottom:12px;}
-    .success-box .s-ico{font-size:36px;display:block;margin-bottom:6px;} .success-box h4{font-size:16px;color:#166534;font-weight:900;margin-bottom:6px;} .success-box p{font-size:13px;color:#15803d;line-height:1.45;margin-bottom:10px;}
+    .success-box.is-pending{background:#fff7ed;border-color:#fb923c;}
+    .success-box .s-ico{font-size:36px;display:block;margin-bottom:6px;} .success-box h4{font-size:16px;color:#166534;font-weight:900;margin-bottom:6px;} .success-box.is-pending h4{color:#9a3412;} .success-box p{font-size:13px;color:#15803d;line-height:1.45;margin-bottom:10px;} .success-box.is-pending p{color:#9a3412;}
     .code-display{display:inline-block;background:#fff;border:2px dashed #16a34a;color:#064e3b;font-size:26px;font-weight:900;letter-spacing:6px;padding:6px 18px;border-radius:12px;margin-bottom:10px;}
     .modal-footer{display:flex;gap:8px;margin-top:14px;}
     .btn-submit{flex:1;background:#16a34a;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:800;cursor:pointer;font-size:13.5px;}
     .btn-cancel{background:#e2e8f0;color:#334155;border:none;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer;}
     .status-msg{background:#fff;border:1px dashed #cbd5e1;border-radius:14px;text-align:center;padding:24px 16px;color:var(--muted);font-size:13.5px;grid-column:1/-1;}
-    .admin-overlay{display:none;position:fixed;inset:0;background:var(--bg);z-index:400;overflow-y:auto;}
+    .admin-overlay{display:none;position:fixed;inset:0;background:var(--bg);z-index:400;overflow-y:auto;overflow-x:hidden;}
     .admin-overlay.open{display:block;}
     .admin-pin-wrap{min-height:100vh;background:linear-gradient(135deg,#052e24 0%,#0b6e56 60%,#0f766e 100%);display:flex;align-items:center;justify-content:center;padding:16px;}
     .admin-pin-box{background:#fff;width:100%;max-width:370px;border-radius:18px;padding:24px 20px;text-align:center;}
     .admin-pin-box h3{font-size:19px;color:var(--primary-dark);margin:6px 0 4px;} .admin-pin-box p{font-size:12.5px;color:var(--muted);margin-bottom:14px;}
     .admin-pin-box input{width:100%;padding:12px;border:1.5px solid var(--border);border-radius:11px;font-size:20px;text-align:center;letter-spacing:6px;font-weight:800;margin-bottom:12px;}
     .admin-pin-btns{display:flex;gap:8px;} .admin-err{color:var(--danger);font-size:12px;font-weight:700;margin-top:9px;display:none;}
-    .admin-header{background:#0f172a;color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;}
+    .admin-header{background:#0f172a;color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:20;}
     .admin-header h2{font-size:16px;font-weight:800;color:#fde68a;} .admin-header p{font-size:11px;opacity:.85;}
-    .admin-head-btns{display:flex;gap:6px;}
+    .admin-head-btns{display:flex;gap:6px;flex-shrink:0;}
     .admin-head-btns button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);padding:7px 11px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;}
     .admin-body{max-width:1040px;margin:0 auto;padding:14px;}
-    .admin-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:12px;}
-    @media(min-width:680px){.admin-stats{grid-template-columns:repeat(6,1fr);}}
-    .astat{background:#fff;border:1px solid var(--border);border-radius:13px;padding:12px 10px;text-align:center;}
+    .admin-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:12px;}
+    @media(min-width:680px){.admin-stats{grid-template-columns:repeat(7,minmax(0,1fr));}}
+    .astat{background:#fff;border:1px solid var(--border);border-radius:13px;padding:12px 8px;text-align:center;}
     .astat.main{background:linear-gradient(135deg,#0b6e56,#074d3c);color:#fff;border:none;}
-    .astat strong{font-size:22px;font-weight:900;display:block;color:var(--primary-dark);} .astat.main strong{color:#fde68a;}
-    .astat span{font-size:11px;font-weight:700;color:var(--muted);} .astat.main span{color:rgba(255,255,255,.9);}
+    .astat.pend{background:#fff7ed;border-color:#fb923c;}
+    .astat strong{font-size:21px;font-weight:900;display:block;color:var(--primary-dark);} .astat.main strong{color:#fde68a;} .astat.pend strong{color:#c2410c;}
+    .astat span{font-size:10.5px;font-weight:700;color:var(--muted);} .astat.main span{color:rgba(255,255,255,.9);} .astat.pend span{color:#9a3412;}
+    .pending-box{background:#fff7ed;border:1.5px solid #fb923c;border-radius:14px;padding:12px;margin-bottom:13px;display:none;}
+    .pending-box h3{font-size:14.5px;color:#9a3412;font-weight:800;margin-bottom:9px;}
+    .pending-preview-img{width:100%;max-height:150px;object-fit:contain;background:#f8fafc;border:1px solid var(--border);border-radius:9px;margin:7px 0;display:block;}
+    .pending-vid-link{display:inline-block;background:#be123c;color:#fff;text-decoration:none;padding:6px 11px;border-radius:8px;font-size:11.5px;font-weight:800;margin:6px 0;word-break:break-all;}
     .admin-pills{background:#fff;border:1px solid var(--border);border-radius:13px;padding:11px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
     .apill{background:var(--primary-light);color:var(--primary-dark);border:1px solid #cce7df;padding:4px 10px;border-radius:18px;font-size:11.5px;font-weight:800;}
-    .admin-toolbar{background:#fff;border:1px solid var(--border);border-radius:13px;padding:11px;margin-bottom:13px;display:grid;grid-template-columns:1fr;gap:8px;}
+    .admin-toolbar{background:#fff;border:1px solid var(--border);border-radius:13px;padding:11px;margin-bottom:13px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;}
     @media(min-width:720px){.admin-toolbar{grid-template-columns:2fr 1fr 1fr auto auto;}}
-    .admin-toolbar input,.admin-toolbar select{padding:9px 11px;border:1.5px solid var(--border);border-radius:9px;font-size:13px;}
+    .admin-toolbar input,.admin-toolbar select{padding:9px 11px;border:1.5px solid var(--border);border-radius:9px;font-size:13px;min-width:0;}
     .admin-toolbar button{border:none;padding:9px 12px;border-radius:9px;font-size:12px;font-weight:800;color:#fff;cursor:pointer;}
-    .admin-rec-grid{display:grid;grid-template-columns:1fr;gap:10px;}
-    @media(min-width:720px){.admin-rec-grid{grid-template-columns:repeat(2,1fr);}}
-    .arec-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:13px;}
+    .admin-rec-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;}
+    @media(min-width:720px){.admin-rec-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    .arec-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:13px;min-width:0;overflow-wrap:anywhere;}
+    .arec-card.is-pending{border:1.5px solid #fb923c;background:#fffbf5;}
     .arec-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
     .arec-actions a,.arec-actions button{flex:1;min-width:70px;text-align:center;text-decoration:none;border:none;padding:7px 6px;border-radius:8px;font-size:11.5px;font-weight:800;color:#fff;cursor:pointer;}
   </style>
@@ -250,7 +264,10 @@
         <button class="bb-cta-free-lining" onclick="openModal('lining')">⚡ Free Lining Advertise</button>
         <button class="bb-cta-free-ad" onclick="openModal('banner')">🖼️ Free Banner Ad</button>
         <button class="bb-cta-free-vid" onclick="openModal('video')">🎬 Free Video Ad</button>
-        <button type="button" class="bb-cta-install" id="installAppBtn" onclick="triggerInstallApp()">📲 Install App</button>
+        <div class="bb-banner-pair">
+          <button type="button" class="bb-cta-install" id="installAppBtn" onclick="triggerInstallApp()">📲 Install App</button>
+          <button type="button" class="bb-cta-share" onclick="shareApp()">📤 Share App</button>
+        </div>
       </div>
     </div>
   </section>
@@ -379,7 +396,7 @@
       <h4>কীভাবে ডাইরেক্ট Auto Join কাজ করে?</h4>
       <div class="steps-mini">
         <div class="step-box"><span>📝</span><p>১. Join, Lining, Banner বা Video Ad বেছে তথ্য দিন</p></div>
-        <div class="step-box"><span>⚡</span><p>২. বাটনে চাপেই সাথে সাথে Live হয়ে যাবে</p></div>
+        <div class="step-box"><span>⚡</span><p>২. Join সাথে সাথে Live ও অ্যাড অনুমোদনের পর Live হবে</p></div>
         <div class="step-box"><span>📲</span><p>৩. ৪ সংখ্যার কোডসহ অ্যাডমিন WhatsApp অ্যালার্ট</p></div>
       </div>
       <div class="share-bar"><p>আপনার বন্ধু ও ব্যবসায়ীদের সাথে Barak Bazar শেয়ার করুন</p><button class="share-btn" onclick="shareApp()">📤 WhatsApp Share</button></div>
@@ -474,6 +491,7 @@
         <button type="button" class="mode-tab" id="tabVideo" onclick="setModalMode('video')">🎬 Video</button>
       </div>
       <div id="stepForm">
+        <div class="approval-note-box" id="adApprovalNote">🛡️ নিরাপত্তা যাচাই: <b>Lining, Banner ও Video Ad</b> জমা দেওয়ার পর অ্যাডমিন যাচাই করে <b>Approve</b> করলেই সবার জন্য লাইভ হবে।</div>
         <div class="form-group"><label>ক্যাটাগরি বেছে নিন *</label>
           <select id="fCategory" onchange="syncCategoryFormUI()">
             <option value="Online Mart & Shop">Online Mart &amp; Shop (দোকান, শপ ও বাজার)</option>
@@ -517,11 +535,11 @@
         <div class="modal-footer"><button type="button" class="btn-cancel" onclick="closeModal()">বাতিল</button><button type="button" class="btn-submit" id="directJoinBtn" onclick="directAutoJoin()">⚡ সাথে সাথে Auto Join করুন</button></div>
       </div>
       <div id="stepSuccess" style="display:none;">
-        <div class="success-box">
-          <span class="s-ico">✅</span><h4>অভিনন্দন! আপনার পোস্ট লাইভ হয়ে গেছে</h4>
+        <div class="success-box" id="successBoxWrap">
+          <span class="s-ico" id="successIcon">✅</span><h4 id="successHeading">অভিনন্দন! আপনার পোস্ট লাইভ হয়ে গেছে</h4>
           <p id="successSubText">কোনো অপেক্ষা ছাড়াই আপনার তথ্য Barak Bazar অ্যাপে যুক্ত হয়ে গেছে। আপনার ৪ সংখ্যার মেম্বার কোড:</p>
           <div class="code-display" id="generatedCodeText">0000</div>
-          <p style="font-size:12px;margin-bottom:0;">অ্যাডমিন WhatsApp নম্বরে (<b>9101312193</b>) কোডটি পাঠাতে নিচের বাটনে ক্লিক করুন:</p>
+          <p id="successWaNote" style="font-size:12px;margin-bottom:0;">অ্যাডমিন WhatsApp নম্বরে (<b>9101312193</b>) কোডটি পাঠাতে নিচের বাটনে ক্লিক করুন:</p>
         </div>
         <div class="modal-footer"><button type="button" class="btn-cancel" onclick="closeModal()">বন্ধ করুন</button><button type="button" class="btn-submit" onclick="sendAdminWhatsAppAlert()">📲 Admin WhatsApp-এ কোড পাঠান</button></div>
       </div>
@@ -539,24 +557,29 @@
     </div>
     <div id="adminDashboardContent" style="display:none;">
       <div class="admin-header">
-        <div><h2>🛡️ Barak Bazar • Admin Dashboard</h2><p>মোট জয়েন, কাস্টমার, লাইভ তালিকা ও বিজ্ঞাপন নিয়ন্ত্রণ</p></div>
+        <div><h2>🛡️ Barak Bazar • Admin Dashboard</h2><p>মোট জয়েন, কাস্টমার, পেন্ডিং অ্যাড অনুমোদন ও বিজ্ঞাপন নিয়ন্ত্রণ</p></div>
         <div class="admin-head-btns"><button type="button" onclick="closeAdminPanel()">🌐 মূল অ্যাপ</button><button type="button" onclick="logoutAdminPanel()">🔒 Lock</button></div>
       </div>
       <div class="admin-body">
         <div class="admin-stats">
           <div class="astat main"><strong id="adStTotal">0</strong><span>🟢 মোট রেকর্ড</span></div>
+          <div class="astat pend"><strong id="adStPending">0</strong><span>⏳ Pending Ads</span></div>
           <div class="astat"><strong id="adStJoin">0</strong><span>🤝 Service Join</span></div>
           <div class="astat"><strong id="adStCust">0</strong><span>👥 Customers</span></div>
           <div class="astat"><strong id="adStLining">0</strong><span>⚡ Lining Ad</span></div>
           <div class="astat"><strong id="adStBanner">0</strong><span>🖼️ Banner Ad</span></div>
           <div class="astat"><strong id="adStVideo">0</strong><span>🎬 Video Ad</span></div>
         </div>
+        <div class="pending-box" id="adminPendingSection">
+          <h3 id="adminPendingHeading">⏳ অনুমোদনের অপেক্ষায় থাকা বিজ্ঞাপন (Pending Ads)</h3>
+          <div class="admin-rec-grid" id="adminPendingGrid"></div>
+        </div>
         <div class="admin-pills" id="adminDistrictPills"></div>
         <div class="admin-pills" id="adminCategoryPills"></div>
         <div class="admin-toolbar">
           <input type="text" id="adminSearchInput" placeholder="নাম, মোবাইল নম্বর বা কোড খুঁজুন..." oninput="renderAdminRecords()" />
           <select id="adminDistFilter" onchange="renderAdminRecords()"><option value="ALL">সব জেলা</option><option value="Hailakandi">Hailakandi</option><option value="Sribhumi">Sribhumi</option><option value="Cachar">Cachar</option></select>
-          <select id="adminTypeFilter" onchange="renderAdminRecords()"><option value="ALL">সব ধরন</option><option value="join">শুধু Service Join</option><option value="customers">শুধু Customers</option><option value="lining">শুধু Lining Ad</option><option value="banner">শুধু Banner Ad</option><option value="video">শুধু Video Ad</option></select>
+          <select id="adminTypeFilter" onchange="renderAdminRecords()"><option value="ALL">সব ধরন</option><option value="pending">⏳ শুধু Pending Ads</option><option value="join">শুধু Service Join</option><option value="customers">শুধু Customers</option><option value="lining">শুধু Lining Ad</option><option value="banner">শুধু Banner Ad</option><option value="video">শুধু Video Ad</option></select>
           <button type="button" style="background:#0b6e56;" onclick="loadRecords()">🔄 Refresh</button>
           <button type="button" style="background:#1d6fa5;" onclick="exportAdminCSV()">📥 Excel / CSV</button>
         </div>
@@ -607,6 +630,11 @@
     let bannerAdsList=[], currentBannerIdx=0, bannerAutoTimer=null, videoAdsList=[], currentVideoIdx=0;
     let adminUnlocked=sessionStorage.getItem("bb_admin_unlocked")==="1", deferredInstallPrompt=null;
     let userLat=null, userLng=null, erLat=null, erLng=null, uploadedBannerDataUrl="";
+
+    function isAdType(t){return ["lining","banner","ad","video"].includes(t);}
+    function isPendingAd(r){return Boolean(r)&&isAdType(r.listingType)&&(r.status==="pending"||r.approved===false);}
+    function isSafeHttpUrl(u){return typeof u==="string"&&/^https?:\/\//i.test(u.trim());}
+    function isSafeRasterDataUrl(u){return typeof u==="string"&&/^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(u.trim());}
 
     const dropZoneEl=document.getElementById("bannerDropZone");
     if(dropZoneEl){
@@ -721,9 +749,10 @@
       document.getElementById("lblGps").textContent=isFixed?"Fixed GPS লোকেশন (বাধ্যতামূলক) *":(isMob?"বর্তমান অবস্থান / GPS (আপডেটযোগ্য)":"GPS লোকেশন (ঐচ্ছিক)");
     }
     function updateCategoryCounts(){
-      document.getElementById("totalStat").textContent=allRecords.filter(r=>r.category!=="Customers").length;
+      const liveRecs=allRecords.filter(r=>!isPendingAd(r));
+      document.getElementById("totalStat").textContent=liveRecs.filter(r=>r.category!=="Customers").length;
       ALL_CATS.forEach(cat=>{
-        const cnt=allRecords.filter(r=>r.category===cat).length, el=document.getElementById("cnt-"+cat);
+        const cnt=liveRecs.filter(r=>r.category===cat).length, el=document.getElementById("cnt-"+cat);
         if(el&&cnt>0)el.textContent=cat==="Customers"?`${cnt} জন গ্রাহক যুক্ত`:`${cnt} টি তালিকা সক্রিয়`;
       });
     }
@@ -735,9 +764,10 @@
     function isVideoUrl(url){return Boolean(getYouTubeEmbedUrl(url))||/\.(mp4|webm|ogg)(\?.*)?$/i.test(url||"");}
 
     function updateTopLiningAndMedia(){
+      const liveRecs=allRecords.filter(r=>!isPendingAd(r));
       const p1="🎉 শুভ উদ্বোধন ১লা জানুয়ারি! আগামী ১৫ই আগস্ট পর্যন্ত Barak Bazar-এ Joining, Lining Ad এবং Banner/Video Advertise Post-সহ সবকিছু ১০০% ফ্রি!";
       const p2="⚡ আপনার দোকান, গাড়ি বুকিং, ডাক্তার, ফার্মেসি, হাসপাতাল, স্কুল বা কোচিং-এর চলমান লাইনিং অ্যাড ফ্রিতে চালাতে '+ Lining Ad দিন' বাটনে ক্লিক করুন!";
-      const items=allRecords.filter(r=>["lining","ad","banner","video"].includes(r.listingType));
+      const items=liveRecs.filter(r=>isAdType(r.listingType));
       const el1=document.getElementById("liningAdLine1"), el2=document.getElementById("liningAdLine2");
       if(items.length===0){el1.textContent=p1;el2.textContent=p2;}
       else if(items.length===1){const a=items[0],t=`⚡ ${a.name} (${a.district}): ${a.desc||a.category} — 📞 ${a.phone}`;el1.textContent=`${t}   ★   ${p1}`;el2.textContent=`${p2}   ★   ${t}`;}
@@ -746,8 +776,8 @@
         items.forEach((a,i)=>{const t=`⚡ ${a.name} (${a.district}): ${a.desc||a.category} — 📞 ${a.phone}`;(i%2===0?r1:r2).push(t);});
         el1.textContent=`${r1.join("   ★   ")}   ★   ${p1}`; el2.textContent=`${r2.join("   ★   ")}   ★   ${p2}`;
       }
-      const realBanners=allRecords.filter(r=>r.mediaUrl&&r.mediaUrl.trim().length>5&&!isVideoUrl(r.mediaUrl));
-      const realVideos=allRecords.filter(r=>r.mediaUrl&&r.mediaUrl.trim().length>5&&isVideoUrl(r.mediaUrl));
+      const realBanners=liveRecs.filter(r=>r.listingType!=="video"&&r.mediaUrl&&r.mediaUrl.trim().length>5&&!isVideoUrl(r.mediaUrl));
+      const realVideos=liveRecs.filter(r=>r.mediaUrl&&r.mediaUrl.trim().length>5&&isVideoUrl(r.mediaUrl));
       bannerAdsList=realBanners.length>0?[...realBanners,DEMO_BANNER_AD]:[DEMO_BANNER_AD];
       videoAdsList=realVideos;
       if(currentBannerIdx>=bannerAdsList.length)currentBannerIdx=0;
@@ -755,8 +785,8 @@
       renderCurrentBannerSlide(); renderCurrentVideoSlide();
     }
     function showBannerFallback(boxEl,ad){
-      const linkBtn=(ad.mediaUrl&&/^https?:\/\//i.test(ad.mediaUrl))
-        ?`<a class="media-fallback-btn" target="_blank" href="${escapeHtml(ad.mediaUrl)}">🔗 ভিজিট করুন</a>`
+      const linkBtn=isSafeHttpUrl(ad.mediaUrl)
+        ?`<a class="media-fallback-btn" target="_blank" rel="noopener" href="${escapeHtml(ad.mediaUrl)}">🔗 ভিজিট করুন</a>`
         :`<button type="button" class="media-fallback-btn" onclick="openModal('banner')">+ ফ্রি Banner Ad দিন</button>`;
       boxEl.innerHTML=`<div class="media-fallback-card"><h4>📢 ${escapeHtml(ad.name)} (${escapeHtml(ad.district)})</h4><p>${escapeHtml(ad.desc||ad.address||ad.category||"Barak Bazar Featured Banner")}</p>${linkBtn}</div>`;
     }
@@ -803,22 +833,28 @@
 
     async function loadRecords(){
       try{
-        const res=await fetch(DB_URL), data=await res.json();
+        const res=await fetch(DB_URL);
+        if(!res.ok)throw new Error("HTTP "+res.status);
+        const data=await res.json();
         allRecords=[];
         if(data&&typeof data==="object"){
           Object.keys(data).forEach(key=>{
             const it=data[key];
             if(it&&typeof it==="object"){
+              const lType=it.listingType||"join";
+              const isPend=isAdType(lType)&&(it.status==="pending"||it.approved===false);
               allRecords.push({
                 id:key, name:it.name||it.title||it.shopName||"Member",
                 category:normalizeCategory(it.category||it.type||"Member"),
-                listingType:it.listingType||"join", mediaUrl:it.mediaUrl||"", memberCode:it.memberCode||"",
+                listingType:lType, mediaUrl:it.mediaUrl||"", memberCode:it.memberCode||"",
                 district:it.district||"Hailakandi", address:it.address||it.location||"",
                 phone:String(it.phone||it.mobile||it.whatsapp||"").trim(),
                 desc:it.desc||it.description||it.details||"",
                 gps:it.gps||(it.lat&&it.lng?`${it.lat}, ${it.lng}`:""),
                 availabilityStatus:it.availabilityStatus||"available",
                 lastLocationUpdate:it.lastLocationUpdate||it.timestamp||0,
+                status:isPend?"pending":(it.status||"active"),
+                approved:!isPend,
                 timestamp:it.timestamp||0
               });
             }
@@ -850,6 +886,7 @@
     function renderListings(){
       const q=document.getElementById("searchInput").value.toLowerCase().trim(), dist=document.getElementById("districtFilter").value, container=document.getElementById("listingsContainer");
       let filtered=allRecords.filter(it=>{
+        if(isPendingAd(it))return false;
         const mCat=selectedCat==="ALL"?it.category!=="Customers":it.category===selectedCat;
         const mDist=dist==="ALL"||it.district.toLowerCase()===dist.toLowerCase();
         const txt=selectedCat==="Customers"?`${it.name} ${it.district}`.toLowerCase():`${it.name} ${it.category} ${it.district} ${it.address} ${it.desc}`.toLowerCase();
@@ -903,7 +940,8 @@
       if(parseGpsCoords(gps)){const [lat,lng]=gps.split(",").map(s=>s.trim());patch.gps=gps;patch.lat=lat;patch.lng=lng;}
       const btn=document.getElementById("msSaveBtn"); btn.disabled=true; btn.textContent="আপডেট হচ্ছে...";
       try{
-        await fetch(`${DB_BASE}/${rec.id}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(patch)});
+        const res=await fetch(`${DB_BASE}/${rec.id}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(patch)});
+        if(!res.ok)throw new Error("HTTP "+res.status);
         alert(`সফলভাবে আপডেট হয়েছে! (${rec.name} — ${status.toUpperCase()})`);
         closeMobileStatusModal(); loadRecords();
       }catch(e){alert("আপডেট করতে সমস্যা হয়েছে, ইন্টারনেট চেক করুন।");}
@@ -925,7 +963,7 @@
     }
     function getNearbyAvailableProviders(){
       const cat=document.getElementById("erCategory").value, dist=document.getElementById("erDistrict").value;
-      let list=allRecords.filter(r=>r.category===cat&&(r.availabilityStatus||"available")==="available"&&r.phone);
+      let list=allRecords.filter(r=>!isPendingAd(r)&&r.category===cat&&(r.availabilityStatus||"available")==="available"&&r.phone);
       const sameDist=list.filter(r=>r.district.toLowerCase()===dist.toLowerCase());
       if(sameDist.length>0)list=sameDist;
       if(erLat!==null&&erLng!==null){
@@ -948,7 +986,8 @@
       if(!name||phone.length!==10||!details)return alert("অনুগ্রহ করে আপনার নাম, ১০ সংখ্যার নম্বর ও লোকেশন/বিবরণ দিন।");
       const btn=document.getElementById("erSendBtn"); btn.disabled=true; btn.textContent="রিকোয়েস্ট পাঠানো হচ্ছে...";
       try{
-        await fetch(EMG_REQ_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({category:cat,district:dist,name,phone,details,gps,timestamp:Date.now()})});
+        const res=await fetch(EMG_REQ_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({category:cat,district:dist,name,phone,details,gps,timestamp:Date.now()})});
+        if(!res.ok)throw new Error("HTTP "+res.status);
         const mapLink=parseGpsCoords(gps)?`\n🗺️ Map: https://www.google.com/maps?q=${gps.replace(/\s+/g,"")}`:"";
         const msg=encodeURIComponent(`🚨 *Barak Bazar জরুরি রিকোয়েস্ট (${cat})*\n👤 নাম: ${name}\n📞 ফোন: ${phone}\n📍 জেলা: ${dist}\n📝 বিবরণ: ${details}${mapLink}\n\nঅনুগ্রহ করে দ্রুত যোগাযোগ করুন।`);
         const linksHtml=getNearbyAvailableProviders().map(p=>{const w=p.phone.replace(/\D/g,""),fw=w.length===10?"91"+w:w;return `<a class="thana-call-btn" style="display:block;text-align:center;margin-top:6px;" target="_blank" href="https://wa.me/${fw}?text=${msg}">💬 ${escapeHtml(p.name)}-কে WhatsApp রিকোয়েস্ট পাঠান</a>`;}).join("");
@@ -980,7 +1019,10 @@
       document.getElementById("tabLining").classList.toggle("active",currentModalMode==="lining");
       document.getElementById("tabBanner").classList.toggle("active",currentModalMode==="banner");
       document.getElementById("tabVideo").classList.toggle("active",currentModalMode==="video");
-      const bf=document.getElementById("bannerUploadField"), vf=document.getElementById("adMediaField");
+      const bf=document.getElementById("bannerUploadField"), vf=document.getElementById("adMediaField"), an=document.getElementById("adApprovalNote"), sb=document.getElementById("directJoinBtn");
+      const isAd=currentModalMode!=="join";
+      an.style.display=isAd?"block":"none";
+      sb.textContent=isAd?"⏳ যাচাইয়ের জন্য জমা দিন":"⚡ সাথে সাথে Auto Join করুন";
       if(currentModalMode==="lining"){bf.style.display="none";vf.style.display="none";document.getElementById("modalTitle").textContent="⚡ Lining Advertise Post";document.getElementById("lblName").textContent="দোকান / প্রতিষ্ঠানের নাম *";document.getElementById("lblDesc").textContent="চলমান লাইনিং অ্যাডের লেখা (অফার/বার্তা) *";}
       else if(currentModalMode==="banner"){bf.style.display="block";vf.style.display="none";document.getElementById("modalTitle").textContent="🖼️ Banner Advertise Post";document.getElementById("lblName").textContent="ব্যানার বিজ্ঞাপনের শিরোনাম / দোকানের নাম *";document.getElementById("lblDesc").textContent="ব্যানারের সংক্ষিপ্ত বিবরণ *";}
       else if(currentModalMode==="video"){bf.style.display="none";vf.style.display="block";document.getElementById("modalTitle").textContent="🎬 Video Advertise Post";document.getElementById("lblName").textContent="ভিডিও বিজ্ঞাপনের শিরোনাম / দোকানের নাম *";document.getElementById("lblDesc").textContent="ভিডিওর সংক্ষিপ্ত বিবরণ *";}
@@ -999,6 +1041,7 @@
       const mediaUrl=currentModalMode==="banner"?uploadedBannerDataUrl:(currentModalMode==="video"?document.getElementById("fMediaUrl").value.trim():"");
       const gps=category==="Customers"?"":document.getElementById("fGps").value.trim();
       const isFixed=FIXED_CATEGORIES.includes(category), isMob=MOBILE_CATEGORIES.includes(category), atShop=document.getElementById("fAtShopConfirm").checked;
+      const isAdSub=["lining","banner","video"].includes(currentModalMode);
 
       if(!name||!address||phone.length!==10)return alert("অনুগ্রহ করে নাম, ঠিকানা এবং সঠিক ১০ সংখ্যার মোবাইল নম্বর দিন।");
       if(currentModalMode==="lining"&&!desc)return alert("অনুগ্রহ করে চলমান লাইনিং অ্যাডের লেখা দিন।");
@@ -1011,23 +1054,36 @@
       if(allRecords.some(r=>r.phone.endsWith(phone.slice(-10))&&r.category===category&&r.listingType===currentModalMode))return alert("এই মোবাইল নম্বর দিয়ে এই বিভাগে আগেই একটি পোস্ট যুক্ত আছে।");
 
       const memberCode=String(Math.floor(1000+Math.random()*9000)), [lat,lng]=gps.includes(",")?gps.split(",").map(s=>s.trim()):["",""], now=Date.now();
-      const payload={name,category,listingType:currentModalMode,mediaUrl,memberCode,district,address,phone,desc,gps,lat,lng,isFixedGpsVerified:isFixed&&atShop,availabilityStatus:isMob?document.getElementById("fAvailStatus").value:"available",lastLocationUpdate:now,verified:true,status:"active",timestamp:now};
-      const btn=document.getElementById("directJoinBtn"); btn.disabled=true; btn.textContent="Auto Joining...";
+      const payload={name,category,listingType:currentModalMode,mediaUrl,memberCode,district,address,phone,desc,gps,lat,lng,isFixedGpsVerified:isFixed&&atShop,availabilityStatus:isMob?document.getElementById("fAvailStatus").value:"available",lastLocationUpdate:now,verified:!isAdSub,approved:!isAdSub,status:isAdSub?"pending":"active",timestamp:now};
+      const btn=document.getElementById("directJoinBtn"); btn.disabled=true; btn.textContent=isAdSub?"জমা হচ্ছে...":"Auto Joining...";
       try{
-        await fetch(DB_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+        const res=await fetch(DB_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+        if(!res.ok)throw new Error("HTTP "+res.status);
         const tLbl=currentModalMode==="lining"?"Lining Advertise":(currentModalMode==="banner"?"Banner Advertise":(currentModalMode==="video"?"Video Advertise":(category==="Customers"?"Customer Join":"Directory Auto-Join")));
         const mediaSum=mediaUrl?(mediaUrl.startsWith("data:")?"🖼️ Banner Image Uploaded":`🎬 Media: ${mediaUrl}`):"";
-        const msg=encodeURIComponent(`*Barak Bazar • New ${tLbl}*\n\n🔢 4-Digit Code: *${memberCode}*\n👤 নাম: ${name}\n📂 ক্যাটাগরি: ${category}\n📍 ঠিকানা: ${address}, ${district}\n📞 নম্বর: +91 ${phone}${desc?`\n📝 বিবরণ: ${desc}`:""}${gps?`\n🗺️ GPS: ${gps}`:""}${mediaSum?`\n${mediaSum}`:""}\n\n✅ স্ট্যাটাস: সরাসরি অ্যাপে Live হয়েছে।`);
+        const stTxt=isAdSub?"⏳ স্ট্যাটাস: Admin Approval-এর জন্য Pending রয়েছে। যাচাই করে Approve করুন।":"✅ স্ট্যাটাস: সরাসরি অ্যাপে Live হয়েছে।";
+        const msg=encodeURIComponent(`*Barak Bazar • New ${tLbl}*\n\n🔢 4-Digit Code: *${memberCode}*\n👤 নাম: ${name}\n📂 ক্যাটাগরি: ${category}\n📍 ঠিকানা: ${address}, ${district}\n📞 নম্বর: +91 ${phone}${desc?`\n📝 বিবরণ: ${desc}`:""}${gps?`\n🗺️ GPS: ${gps}`:""}${mediaSum?`\n${mediaSum}`:""}\n\n${stTxt}`);
         lastAdminAlertUrl=`https://wa.me/${ADMIN_WA_NUMBER}?text=${msg}`;
         ["fName","fAddress","fPhone","fDesc","fMediaUrl","fGps"].forEach(id=>document.getElementById(id).value="");
         document.getElementById("fAtShopConfirm").checked=false; resetBannerUpload();
         document.getElementById("stepForm").style.display="none"; document.getElementById("modeSwitch").style.display="none"; document.getElementById("stepSuccess").style.display="block";
-        document.getElementById("modalTitle").textContent="✅ Auto Join সম্পন্ন হয়েছে";
+        const sBox=document.getElementById("successBoxWrap"); sBox.classList.toggle("is-pending",isAdSub);
+        document.getElementById("successIcon").textContent=isAdSub?"⏳":"✅";
         document.getElementById("generatedCodeText").textContent=memberCode;
-        document.getElementById("successSubText").innerHTML=`<b>${escapeHtml(name)}</b> এখন সরাসরি Barak Bazar-এ যুক্ত। আপনার ৪ সংখ্যার কোড:`;
+        if(isAdSub){
+          document.getElementById("modalTitle").textContent="⏳ Admin Approval-এর জন্য জমা হয়েছে";
+          document.getElementById("successHeading").textContent="আপনার বিজ্ঞাপন যাচাইয়ের জন্য জমা হয়েছে";
+          document.getElementById("successSubText").innerHTML=`<b>${escapeHtml(name)}</b>-এর বিজ্ঞাপনটি এখন <b>Pending</b> রয়েছে। অ্যাডমিন যাচাই করে Approve করার পরই সবার জন্য লাইভ হবে। আপনার ৪ সংখ্যার কোড:`;
+          document.getElementById("successWaNote").innerHTML=`দ্রুত অনুমোদনের জন্য অ্যাডমিন WhatsApp নম্বরে (<b>9101312193</b>) কোডটি পাঠাতে নিচের বাটনে ক্লিক করুন:`;
+        }else{
+          document.getElementById("modalTitle").textContent="✅ Auto Join সম্পন্ন হয়েছে";
+          document.getElementById("successHeading").textContent="অভিনন্দন! আপনার পোস্ট লাইভ হয়ে গেছে";
+          document.getElementById("successSubText").innerHTML=`<b>${escapeHtml(name)}</b> এখন সরাসরি Barak Bazar-এ যুক্ত। আপনার ৪ সংখ্যার কোড:`;
+          document.getElementById("successWaNote").innerHTML=`অ্যাডমিন WhatsApp নম্বরে (<b>9101312193</b>) কোডটি পাঠাতে নিচের বাটনে ক্লিক করুন:`;
+        }
         loadRecords(); window.open(lastAdminAlertUrl,"_blank");
       }catch(e){alert("সাবমিট করতে সমস্যা হয়েছে, ইন্টারনেট চেক করে আবার চেষ্টা করুন।");}
-      finally{btn.disabled=false;btn.textContent="⚡ সাথে সাথে Auto Join করুন";}
+      finally{btn.disabled=false;btn.textContent=isAdSub?"⏳ যাচাইয়ের জন্য জমা দিন":"⚡ সাথে সাথে Auto Join করুন";}
     }
     function sendAdminWhatsAppAlert(){if(lastAdminAlertUrl)window.open(lastAdminAlertUrl,"_blank");}
 
@@ -1044,45 +1100,90 @@
     function logoutAdminPanel(){adminUnlocked=false;sessionStorage.removeItem("bb_admin_unlocked");document.getElementById("adminDashboardContent").style.display="none";document.getElementById("adminPinWrap").style.display="flex";document.getElementById("adminPinField").value="";}
     function formatJoinTime(ts){if(!ts)return "পূর্বের এন্ট্রি";const d=new Date(Number(ts));return isNaN(d.getTime())?"পূর্বের এন্ট্রি":d.toLocaleString("en-IN");}
 
+    function buildAdminMediaPreview(r){
+      if(!r.mediaUrl)return "";
+      const u=r.mediaUrl.trim();
+      if(r.listingType==="video"||isVideoUrl(u)){
+        return isSafeHttpUrl(u)?`<a class="pending-vid-link" target="_blank" rel="noopener" href="${escapeHtml(u)}">▶️ ভিডিও লিংক খুলে যাচাই করুন</a>`:`<div style="font-size:11px;color:#b91c1c;margin:5px 0;">ভিডিও লিংক: ${escapeHtml(u)}</div>`;
+      }
+      if(isSafeRasterDataUrl(u)||isSafeHttpUrl(u)){
+        const link=isSafeHttpUrl(u)?`<div style="font-size:11px;margin-bottom:5px;"><a target="_blank" rel="noopener" href="${escapeHtml(u)}">🔗 ছবির লিংক খুলুন</a></div>`:"";
+        return `<img class="pending-preview-img" src="${escapeHtml(u)}" alt="Banner Preview" onerror="this.style.display='none'" />${link}`;
+      }
+      return "";
+    }
+
+    function renderAdminPending(){
+      const pendingList=allRecords.filter(r=>isPendingAd(r));
+      document.getElementById("adStPending").textContent=pendingList.length;
+      const sec=document.getElementById("adminPendingSection"), grid=document.getElementById("adminPendingGrid");
+      if(pendingList.length===0){sec.style.display="none";grid.innerHTML="";return;}
+      sec.style.display="block";
+      document.getElementById("adminPendingHeading").textContent=`⏳ অনুমোদনের অপেক্ষায় থাকা বিজ্ঞাপন (${pendingList.length} টি)`;
+      grid.innerHTML=pendingList.map(r=>{
+        const ph=r.phone.replace(/\D/g,""), wa=ph.length===10?"91"+ph:ph;
+        let tTag=`<span class="lining-tag">⚡ Lining Ad</span>`;
+        if(r.listingType==="video")tTag=`<span class="vid-tag">🎬 Video Ad</span>`;
+        else if(r.listingType==="banner"||r.listingType==="ad")tTag=`<span class="ad-tag">🖼️ Banner Ad</span>`;
+        return `<div class="arec-card is-pending"><div class="card-top"><span class="card-badge">${escapeHtml(r.category)} • ${escapeHtml(r.district)}</span>${tTag}<span class="pending-tag">⏳ Pending</span></div><div class="card-title">${escapeHtml(r.name)}</div><div class="card-desc">📞 <b>${escapeHtml(r.phone||"নম্বর নেই")}</b>${r.memberCode?` • কোড: <b>${escapeHtml(r.memberCode)}</b>`:""} | 📍 ${escapeHtml(r.address)}${r.desc?`<br/>📝 ${escapeHtml(r.desc)}`:""}</div>${buildAdminMediaPreview(r)}<div style="font-size:11px;color:#64748b;">🕒 ${formatJoinTime(r.timestamp)}</div><div class="arec-actions"><button type="button" style="background:#16a34a;" onclick="approveAdminRecord('${escapeHtml(r.id)}')">✅ Approve</button>${ph?`<a style="background:#1d6fa5;" href="tel:${ph}">📞 Call</a>`:""}${wa?`<a style="background:#0f766e;" target="_blank" href="https://wa.me/${wa}">💬 WA</a>`:""}<button type="button" style="background:#dc2626;" onclick="deleteAdminRecord('${escapeHtml(r.id)}')">🗑️ Delete</button></div></div>`;
+      }).join("");
+    }
+
     function renderAdminDashboard(){
       document.getElementById("adStTotal").textContent=allRecords.length;
-      document.getElementById("adStJoin").textContent=allRecords.filter(r=>r.category!=="Customers"&&!["banner","ad","video","lining"].includes(r.listingType)).length;
+      document.getElementById("adStJoin").textContent=allRecords.filter(r=>r.category!=="Customers"&&!isAdType(r.listingType)).length;
       document.getElementById("adStCust").textContent=allRecords.filter(r=>r.category==="Customers").length;
       document.getElementById("adStLining").textContent=allRecords.filter(r=>r.listingType==="lining").length;
       document.getElementById("adStBanner").textContent=allRecords.filter(r=>r.listingType==="banner"||r.listingType==="ad").length;
       document.getElementById("adStVideo").textContent=allRecords.filter(r=>r.listingType==="video").length;
       document.getElementById("adminDistrictPills").innerHTML=`<strong style="font-size:12px;">জেলা হিসাব:</strong> `+["Hailakandi","Sribhumi","Cachar"].map(d=>`<span class="apill">📍 ${d}: ${allRecords.filter(r=>r.district.toLowerCase()===d.toLowerCase()).length}</span>`).join("");
       document.getElementById("adminCategoryPills").innerHTML=`<strong style="font-size:12px;">ক্যাটাগরি:</strong> `+ALL_CATS.map(c=>`<span class="apill">${c}: ${allRecords.filter(r=>r.category===c).length}</span>`).join("");
-      renderAdminRecords();
+      renderAdminPending(); renderAdminRecords();
     }
     function renderAdminRecords(){
       const q=document.getElementById("adminSearchInput").value.toLowerCase().trim(), dist=document.getElementById("adminDistFilter").value, type=document.getElementById("adminTypeFilter").value, grid=document.getElementById("adminRecordsGrid");
       const list=allRecords.filter(r=>{
         const mD=dist==="ALL"||r.district.toLowerCase()===dist.toLowerCase();
-        const mT=type==="ALL"||(type==="customers"&&r.category==="Customers")||(type==="join"&&r.category!=="Customers"&&!["banner","ad","video","lining"].includes(r.listingType))||(type==="lining"&&r.listingType==="lining")||(type==="banner"&&(r.listingType==="banner"||r.listingType==="ad"))||(type==="video"&&r.listingType==="video");
+        const mT=type==="ALL"||(type==="pending"&&isPendingAd(r))||(type==="customers"&&r.category==="Customers")||(type==="join"&&r.category!=="Customers"&&!isAdType(r.listingType))||(type==="lining"&&r.listingType==="lining")||(type==="banner"&&(r.listingType==="banner"||r.listingType==="ad"))||(type==="video"&&r.listingType==="video");
         return mD&&mT&&(!q||`${r.name} ${r.phone} ${r.memberCode} ${r.category} ${r.district} ${r.address} ${r.desc}`.toLowerCase().includes(q));
       });
       document.getElementById("adminListCount").textContent=`দেখাচ্ছে: ${list.length} / ${allRecords.length} জন`;
       if(list.length===0){grid.innerHTML=`<div class="status-msg">কোনো তথ্য পাওয়া যায়নি।</div>`;return;}
       grid.innerHTML=list.map((r,idx)=>{
         const ph=r.phone.replace(/\D/g,""), wa=ph.length===10?"91"+ph:ph, gpsQ=r.gps?r.gps.replace(/\s+/g,""):encodeURIComponent(`${r.address}, ${r.district}`);
+        const pend=isPendingAd(r);
         let tTag=`<span class="verified-tag">🟢 Live Join</span>`;
         if(r.category==="Customers")tTag=`<span class="dist-badge">👥 Customer</span>`; else if(r.listingType==="video")tTag=`<span class="vid-tag">🎬 Video Ad</span>`; else if(r.listingType==="banner"||r.listingType==="ad")tTag=`<span class="ad-tag">🖼️ Banner Ad</span>`; else if(r.listingType==="lining")tTag=`<span class="lining-tag">⚡ Lining Ad</span>`;
+        const pTag=pend?`<span class="pending-tag">⏳ Pending</span>`:"";
         const mobSt=MOBILE_CATEGORIES.includes(r.category)?` • ${r.availabilityStatus||"available"}`:"";
-        return `<div class="arec-card"><div class="card-top"><span class="card-badge">#${list.length-idx} • ${escapeHtml(r.category)} • ${escapeHtml(r.district)}</span>${tTag}</div><div class="card-title">${escapeHtml(r.name)}</div><div class="card-desc">📞 <b>${escapeHtml(r.phone||"নম্বর নেই")}</b>${r.memberCode?` • কোড: <b>${escapeHtml(r.memberCode)}</b>`:""} | 📍 ${escapeHtml(r.address)}${r.desc?`<br/>📝 ${escapeHtml(r.desc)}`:""}</div><div style="font-size:11px;color:#64748b;">🕒 ${formatJoinTime(r.timestamp)}${mobSt} ${r.gps?`• GPS: ${escapeHtml(r.gps)}`:""}</div><div class="arec-actions">${ph?`<a style="background:#1d6fa5;" href="tel:${ph}">📞 Call</a>`:""}${wa?`<a style="background:#16a34a;" target="_blank" href="https://wa.me/${wa}">💬 WhatsApp</a>`:""}<a style="background:#f59e0b;" target="_blank" href="https://www.google.com/maps?q=${gpsQ}">📍 Map</a><button type="button" style="background:#dc2626;" onclick="deleteAdminRecord('${escapeHtml(r.id)}')">🗑️ Delete</button></div></div>`;
+        return `<div class="arec-card${pend?" is-pending":""}"><div class="card-top"><span class="card-badge">#${list.length-idx} • ${escapeHtml(r.category)} • ${escapeHtml(r.district)}</span>${tTag}${pTag}</div><div class="card-title">${escapeHtml(r.name)}</div><div class="card-desc">📞 <b>${escapeHtml(r.phone||"নম্বর নেই")}</b>${r.memberCode?` • কোড: <b>${escapeHtml(r.memberCode)}</b>`:""} | 📍 ${escapeHtml(r.address)}${r.desc?`<br/>📝 ${escapeHtml(r.desc)}`:""}</div>${pend?buildAdminMediaPreview(r):""}<div style="font-size:11px;color:#64748b;">🕒 ${formatJoinTime(r.timestamp)}${mobSt} ${r.gps?`• GPS: ${escapeHtml(r.gps)}`:""}</div><div class="arec-actions">${pend?`<button type="button" style="background:#16a34a;" onclick="approveAdminRecord('${escapeHtml(r.id)}')">✅ Approve</button>`:""}${ph?`<a style="background:#1d6fa5;" href="tel:${ph}">📞 Call</a>`:""}${wa?`<a style="background:#16a34a;" target="_blank" href="https://wa.me/${wa}">💬 WhatsApp</a>`:""}<a style="background:#f59e0b;" target="_blank" href="https://www.google.com/maps?q=${gpsQ}">📍 Map</a><button type="button" style="background:#dc2626;" onclick="deleteAdminRecord('${escapeHtml(r.id)}')">🗑️ Delete</button></div></div>`;
       }).join("");
+    }
+    async function approveAdminRecord(id){
+      const t=allRecords.find(r=>r.id===id);
+      if(!confirm(`আপনি কি যাচাই করে "${t?t.name:"এই বিজ্ঞাপন"}"-টি সবার জন্য Live করতে চান?`))return;
+      try{
+        const res=await fetch(`${DB_BASE}/${id}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:"active",approved:true,verified:true,approvedAt:Date.now()})});
+        if(!res.ok)throw new Error("HTTP "+res.status);
+        loadRecords();
+      }catch(e){alert("Approve করতে সমস্যা হয়েছে, ইন্টারনেট চেক করুন।");}
     }
     async function deleteAdminRecord(id){
       const t=allRecords.find(r=>r.id===id);
       if(!confirm(`আপনি কি নিশ্চিতভাবে "${t?t.name:"এই এন্ট্রি"}"-এর তালিকাটি মুছে ফেলতে চান?`))return;
-      try{await fetch(`${DB_BASE}/${id}.json`,{method:"DELETE"});loadRecords();}catch(e){alert("ডিলিট করতে সমস্যা হয়েছে।");}
+      try{
+        const res=await fetch(`${DB_BASE}/${id}.json`,{method:"DELETE"});
+        if(!res.ok)throw new Error("HTTP "+res.status);
+        loadRecords();
+      }catch(e){alert("ডিলিট করতে সমস্যা হয়েছে।");}
     }
     function exportAdminCSV(){
       if(allRecords.length===0)return alert("ডাউনলোড করার মতো কোনো ডেটা নেই।");
       const rows=[["Code","Name","Phone","Category","Type","Status","District","Address","GPS","MediaURL","Description"]];
       allRecords.forEach(r=>{
         const m=(r.mediaUrl||"").startsWith("data:")?"[Uploaded Banner Image]":(r.mediaUrl||"");
-        rows.push([`"${r.memberCode||""}"`,`"${(r.name||"").replace(/"/g,'""')}"`,`"${r.phone||""}"`,`"${r.category||""}"`,`"${r.listingType||"join"}"`,`"${r.availabilityStatus||""}"`,`"${r.district||""}"`,`"${(r.address||"").replace(/"/g,'""')}"`,`"${r.gps||""}"`,`"${m.replace(/"/g,'""')}"`,`"${(r.desc||"").replace(/"/g,'""')}"`]);
+        const st=isPendingAd(r)?"pending":(r.availabilityStatus||"");
+        rows.push([`"${r.memberCode||""}"`,`"${(r.name||"").replace(/"/g,'""')}"`,`"${r.phone||""}"`,`"${r.category||""}"`,`"${r.listingType||"join"}"`,`"${st}"`,`"${r.district||""}"`,`"${(r.address||"").replace(/"/g,'""')}"`,`"${r.gps||""}"`,`"${m.replace(/"/g,'""')}"`,`"${(r.desc||"").replace(/"/g,'""')}"`]);
       });
       const link=document.createElement("a");
       link.setAttribute("href",encodeURI("data:text/csv;charset=utf-8,\uFEFF"+rows.map(e=>e.join(",")).join("\n")));
