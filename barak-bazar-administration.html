@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>BARAK BAZAR ADMINISTRATION</title>
+  <style>
+    :root {
+      --primary: #0b6e56;
+      --primary-dark: #074d3c;
+      --primary-light: #e6f4f0;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --lining: #ea580c;
+      --danger: #dc2626;
+      --dark: #0f172a;
+      --dark-soft: #1e293b;
+      --bg: #f1f5f4;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      overscroll-behavior-x: none;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Loading screen */
+    .boot-screen {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #052e24 0%, #0b6e56 58%, #0f172a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      gap: 12px;
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #fde68a;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Login screen */
+    .login-screen {
+      display: none;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #052e24 0%, #0b6e56 55%, #0f172a 100%);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .login-screen.open { display: flex; }
+
+    .login-card {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      padding: 26px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      border-top: 5px solid var(--accent);
+    }
+    .login-brand {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .login-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--dark));
+      color: #fde68a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 18px rgba(7, 77, 60, 0.28);
+    }
+    .login-brand h1 {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--dark);
+      letter-spacing: 0.4px;
+    }
+    .login-brand p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+    .secure-badge {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #cce7df;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      font-size: 14px;
+      background: #f8fafc;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .pw-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pw-wrap input { padding-right: 44px; }
+    .pw-toggle {
+      position: absolute;
+      right: 8px;
+      background: none;
+      border: none;
+      font-size: 17px;
+      cursor: pointer;
+      padding: 4px 6px;
+      color: var(--muted);
+    }
+
+    .login-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 11px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+      box-shadow: 0 4px 12px rgba(7, 77, 60, 0.25);
+    }
+    .login-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .login-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 13px;
+      flex-wrap: wrap;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 2px 0;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    .login-alert {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .login-alert.error {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+    .login-alert.success {
+      display: block;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #166534;
+    }
+
+    /* Dashboard */
+    .dashboard { display: none; padding-bottom: 40px; }
+    .dashboard.open { display: block; }
+
+    .admin-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--accent);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+    }
+    .header-brand h1 {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #fde68a;
+      letter-spacing: 0.3px;
+    }
+    .header-brand p {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 1px;
+      overflow-wrap: anywhere;
+    }
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .hbtn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .hbtn:hover { background: rgba(255, 255, 255, 0.2); }
+    .hbtn.logout { background: rgba(220, 38, 38, 0.25); border-color: rgba(248, 113, 113, 0.5); color: #fecaca; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .security-strip {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .security-strip small {
+      color: #047857;
+      font-weight: 600;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+    @media (min-width: 600px) { .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 960px) { .stats-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .stat-card:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06); }
+    .stat-card strong { font-size: 21px; font-weight: 900; display: block; color: var(--primary-dark); }
+    .stat-card span { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+    .stat-card.main { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border: none; }
+    .stat-card.main strong { color: #fde68a; }
+    .stat-card.main span { color: rgba(255, 255, 255, 0.92); }
+    .stat-card.pend { background: #fff7ed; border-color: #fb923c; }
+    .stat-card.pend strong { color: #c2410c; }
+    .stat-card.pend span { color: #9a3412; }
+    .stat-card.emg { background: #fef2f2; border-color: #fca5a5; }
+    .stat-card.emg strong { color: #dc2626; }
+    .stat-card.emg span { color: #991b1b; }
+
+    /* Tabs */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 13px;
+      margin-bottom: 13px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
+      padding: 9px 6px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--dark);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+
+    .pills-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .pills-title { font-size: 11.5px; font-weight: 800; color: #334155; margin-right: 2px; }
+    .pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #cce7df;
+      padding: 4px 10px;
+      border-radius: 18px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      margin-bottom: 13px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    @media (min-width: 780px) {
+      .toolbar-filters {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.2fr;
+        gap: 8px;
+      }
+      .toolbar-btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+    }
+    @media (max-width: 779px) {
+      .toolbar-filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .toolbar-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    }
+    .toolbar input, .toolbar select {
+      padding: 9px 11px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 13px;
+      background: #f8fafc;
+      min-width: 0;
+      width: 100%;
+    }
+    .tbtn {
+      border: none;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: 15px; font-weight: 900; color: var(--dark); }
+    .sec-head span { font-size: 12px; font-weight: 800; color: var(--primary); }
+
+    .pending-box {
+      background: #fff7ed;
+      border: 1.5px solid #fb923c;
+      border-radius: 15px;
+      padding: 13px;
+      margin-bottom: 14px;
+    }
+    .pending-box h3 {
+      font-size: 14.5px;
+      color: #9a3412;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 11px;
+    }
+    @media (min-width: 720px) {
+      .rec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .rec-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .rec-card.is-pending { border: 1.5px solid #fb923c; background: #fffbf5; }
+    .rec-card.is-emergency { border: 1.5px solid #fca5a5; background: #fef2f2; }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+    .b-cat { background: var(--primary-light); color: var(--primary-dark); border-radius: 8px; }
+    .b-live { background: #dcfce7; color: #166534; }
+    .b-cust { background: #e0f2fe; color: #0369a1; }
+    .b-lining { background: #ffedd5; color: #9a3412; }
+    .b-banner { background: #fef3c7; color: #92400e; }
+    .b-video { background: #ffe4e6; color: #9f1239; }
+    .b-pend { background: #ffedd5; color: #9a3412; border: 1px solid #fb923c; }
+    .b-busy { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .b-offline { background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; }
+    .b-emg { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    .rec-title { font-size: 15.5px; font-weight: 900; color: var(--dark); margin-bottom: 4px; }
+    .rec-info { font-size: 12.5px; color: #334155; line-height: 1.5; margin-bottom: 6px; }
+    .rec-meta { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+    .preview-img {
+      width: 100%;
+      max-height: 170px;
+      object-fit: contain;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 7px 0;
+      display: block;
+    }
+    .vid-box {
+      width: 100%;
+      height: 185px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+      margin: 7px 0;
+    }
+    .vid-box iframe, .vid-box video {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    .vid-link {
+      display: inline-block;
+      background: #be123c;
+      color: #fff;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      margin: 5px 6px 5px 0;
+    }
+    .vid-toggle {
+      display: inline-block;
+      background: #fff1f2;
+      color: #9f1239;
+      border: 1px solid #fda4af;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin: 5px 0;
+    }
+
+    .rec-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .rec-actions a,
+    .rec-actions button {
+      flex: 1;
+      min-width: 68px;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      padding: 7px 6px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .empty-msg {
+      background: var(--card);
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 14px;
+      text-align: center;
+      padding: 26px 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      grid-column: 1 / -1;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 18px;
+      padding: 18px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal h3 {
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--dark);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-close {
+      background: #f1f5f9;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      color: #334155;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    @media (max-width: 480px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
+    .gps-row { display: flex; gap: 7px; }
+    .gps-row input { flex: 1; min-width: 0; }
+    .gps-btn {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .drop-zone {
+      border: 2px dashed #f59e0b;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 13px 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .drop-zone.drag-over { background: #fef3c7; border-color: #d97706; }
+    .drop-zone strong { display: block; font-size: 12.5px; color: #92400e; }
+    .drop-zone small { display: block; font-size: 11px; color: #b45309; margin-top: 2px; }
+    .modal-preview-img {
+      width: 100%;
+      max-height: 140px;
+      object-fit: contain;
+      background: #f8fafc;
+      border-radius: 8px;
+      margin-top: 8px;
+      border: 1px solid #fcd34d;
+      display: none;
+    }
+    .upload-status { font-size: 11.5px; font-weight: 700; color: #047857; margin-top: 5px; }
+
+    .modal-footer {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn-save {
+      flex: 1;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-save:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-cancel {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fde68a;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 500;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.err { background: #991b1b; color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- Initial Auth Check Screen -->
+  <div id="bootScreen" class="boot-screen">
+    <div class="spinner"></div>
+    <div style="font-size:15px;font-weight:800;">BARAK BAZAR ADMINISTRATION</div>
+    <div style="font-size:12px;opacity:.85;">নিরাপদ সেশন যাচাই করা হচ্ছে...</div>
+  </div>
+
+  <!-- Firebase Email/Password Login Screen -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-logo">🛡️</div>
+        <h1>BARAK BAZAR ADMINISTRATION</h1>
+        <p>Hailakandi • Sribhumi • Cachar</p>
+        <span class="secure-badge">🔐 Firebase Email/Password Security</span>
+      </div>
+
+      <form id="loginForm" autocomplete="on">
+        <div class="form-group">
+          <label for="loginEmail">অ্যাডমিন ইমেইল (Admin Email)</label>
+          <input type="email" id="loginEmail" placeholder="ankurenterprise.alg@gmail.com" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">পাসওয়ার্ড (Password)</label>
+          <div class="pw-wrap">
+            <input type="password" id="loginPassword" placeholder="আপনার Firebase Admin পাসওয়ার্ড" autocomplete="current-password" required />
+            <button type="button" class="pw-toggle" id="pwToggleBtn" aria-label="Show password">👁️</button>
+          </div>
+        </div>
+        <button type="submit" class="login-btn" id="loginSubmitBtn">🔐 নিরাপদে লগইন করুন</button>
+      </form>
+
+      <div id="loginAlert" class="login-alert"></div>
+
+      <div class="login-links">
+        <button type="button" class="link-btn" id="forgotPwBtn">পাসওয়ার্ড ভুলে গেছেন?</button>
+        <a class="link-btn" href="https://barakbazar.github.io/barak-bazar/">← মূল Barak Bazar অ্যাপ</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Admin Dashboard -->
+  <div id="dashboard" class="dashboard">
+    <header class="admin-header">
+      <div class="header-brand">
+        <h1>🛡️ BARAK BAZAR ADMINISTRATION</h1>
+        <p id="adminUserLabel">Firebase Auth যাচাইকৃত সেশন</p>
+      </div>
+      <div class="header-actions">
+        <a class="hbtn" href="https://barakbazar.github.io/barak-bazar/" target="_blank" rel="noopener noreferrer">🌐 মূল অ্যাপ</a>
+        <button type="button" class="hbtn" id="hdrRefreshBtn">🔄 Refresh</button>
+        <button type="button" class="hbtn logout" id="logoutBtn">🚪 Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="security-strip">
+        <span>✅ Firebase Email/Password সেশনে যুক্ত — মূল অ্যাপ (<code>index.html</code>) অপরিবর্তিত রয়েছে।</span>
+        <small id="lastSyncText">সর্বশেষ সিঙ্ক: অপেক্ষমাণ</small>
+      </div>
+
+      <!-- Summary Stat Cards -->
+      <section class="stats-grid">
+        <div class="stat-card main" data-quick-tab="records" data-quick-type="ALL">
+          <strong id="stTotal">0</strong><span>🟢 মোট রেকর্ড</span>
+        </div>
+        <div class="stat-card pend" data-quick-tab="pending" data-quick-type="pending">
+          <strong id="stPending">0</strong><span>⏳ Pending Ads</span>
+        </div>
+        <div class="stat-card" data-quick-tab="records" data-quick-type="join">
+          <strong id="stJoin">0</strong><span>🤝 Service Join</span>
+        </div>
+        <div class="stat-card" data-quick-tab="records" data-quick-type="customers">
+          <strong id="stCust">0</strong><span>👥 Customers</span>
+        </div>
+        <div class="stat-card" data-quick-tab="records" data-quick-type="lining">
+          <strong id="stLining">0</strong><span>⚡ Lining Ad</span>
+        </div>
+        <div class="stat-card" data-quick-tab="records" data-quick-type="banner">
+          <strong id="stBanner">0</strong><span>🖼️ Banner Ad</span>
+        </div>
+        <div class="stat-card" data-quick-tab="records" data-quick-type="video">
+          <strong id="stVideo">0</strong><span>🎬 Video Ad</span>
+        </div>
+        <div class="stat-card emg" data-quick-tab="emergency" data-quick-type="ALL">
+          <strong id="stEmg">0</strong><span>🚨 Emergency</span>
+        </div>
+      </section>
+
+      <!-- Main Section Tabs -->
+      <div class="tabs-bar">
+        <button type="button" class="tab-btn active" id="tabBtnRecords" data-tab="records">📋 সকল তালিকা</button>
+        <button type="button" class="tab-btn" id="tabBtnPending" data-tab="pending">⏳ Pending (<span id="tabPendingCnt">0</span>)</button>
+        <button type="button" class="tab-btn" id="tabBtnEmergency" data-tab="emergency">🚨 জরুরি (<span id="tabEmgCnt">0</span>)</button>
+      </div>
+
+      <!-- TAB 1: All Records & Listings -->
+      <section id="viewRecords">
+        <div class="pills-panel" id="districtPills"></div>
+        <div class="pills-panel" id="categoryPills"></div>
+
+        <div class="toolbar">
+          <div class="toolbar-filters">
+            <input type="text" id="searchInput" placeholder="নাম, মোবাইল নম্বর, কোড, ঠিকানা বা বিবরণ খুঁজুন..." />
+            <select id="distFilter">
+              <option value="ALL">সব জেলা</option>
+              <option value="Hailakandi">Hailakandi</option>
+              <option value="Sribhumi">Sribhumi</option>
+              <option value="Cachar">Cachar</option>
+            </select>
+            <select id="typeFilter">
+              <option value="ALL">সব ধরন</option>
+              <option value="pending">⏳ শুধু Pending Ads</option>
+              <option value="join">🤝 শুধু Service Join</option>
+              <option value="customers">👥 শুধু Customers</option>
+              <option value="lining">⚡ শুধু Lining Ad</option>
+              <option value="banner">🖼️ শুধু Banner Ad</option>
+              <option value="video">🎬 শুধু Video Ad</option>
+            </select>
+            <select id="catFilter">
+              <option value="ALL">সব ক্যাটাগরি</option>
+              <option value="Online Mart &amp; Shop">Online Mart &amp; Shop</option>
+              <option value="Work &amp; Mechanic">Work &amp; Mechanic</option>
+              <option value="Auto / Car Booking">Auto / Car Booking</option>
+              <option value="Buy and Sell">Buy and Sell</option>
+              <option value="Jobs and Tutor">Jobs and Tutor</option>
+              <option value="Doctor, Pharmacy &amp; Hospitals">Doctor, Pharmacy &amp; Hospitals</option>
+              <option value="Schools &amp; Coaching">Schools &amp; Coaching</option>
+              <option value="Customers">Customers</option>
+            </select>
+          </div>
+          <div class="toolbar-btns">
+            <button type="button" class="tbtn" style="background:#0b6e56;" id="btnNewPost">➕ Direct Post</button>
+            <button type="button" class="tbtn" style="background:#1d6fa5;" id="btnExportRecords">📥 Records CSV</button>
+            <button type="button" class="tbtn" style="background:#64748b;" id="btnResetFilters">↺ ফিল্টার রিসেট</button>
+            <button type="button" class="tbtn" style="background:#0f172a;" id="btnRefreshData">🔄 ডেটা রিফ্রেশ</button>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <h2>সকল জয়েন, কাস্টমার ও বিজ্ঞাপন</h2>
+          <span id="recordsCountLabel">0 জন</span>
+        </div>
+        <div class="rec-grid" id="recordsGrid">
+          <div class="empty-msg">ডেটা লোড হচ্ছে...</div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Pending Ads Queue -->
+      <section id="viewPending" style="display:none;">
+        <div class="pending-box">
+          <h3 id="pendingHeading">⏳ অনুমোদনের অপেক্ষায় থাকা বিজ্ঞাপন (0 টি)</h3>
+          <div class="rec-grid" id="pendingGrid">
+            <div class="empty-msg">কোনো Pending বিজ্ঞাপন নেই।</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Emergency Requests -->
+      <section id="viewEmergency" style="display:none;">
+        <div class="sec-head">
+          <h2>🚨 জরুরি গাড়ি ও মেকানিক রিকোয়েস্ট</h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span id="emgCountLabel">0 টি</span>
+            <button type="button" class="tbtn" style="background:#b91c1c;" id="btnExportEmergency">📥 Emergency CSV</button>
+          </div>
+        </div>
+        <div class="rec-grid" id="emergencyGrid">
+          <div class="empty-msg">কোনো জরুরি রিকোয়েস্ট নেই।</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create / Edit Record Modal -->
+  <div id="editModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>
+        <span id="editModalTitle">➕ নতুন পোস্ট (Direct Post)</span>
+        <button type="button" class="modal-close" id="editModalCloseBtn" aria-label="Close">×</button>
+      </h3>
+      <form id="recordForm">
+        <input type="hidden" id="recId" value="" />
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="fType">পোস্টের ধরন *</label>
+            <select id="fType">
+              <option value="join">🤝 Directory Join</option>
+              <option value="lining">⚡ Lining Ad</option>
+              <option value="banner">🖼️ Banner Ad</option>
+              <option value="video">🎬 Video Ad</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fCategory">ক্যাটাগরি *</label>
+            <select id="fCategory">
+              <option value="Online Mart &amp; Shop">Online Mart &amp; Shop</option>
+              <option value="Work &amp; Mechanic">Work &amp; Mechanic</option>
+              <option value="Auto / Car Booking">Auto / Car Booking</option>
+              <option value="Buy and Sell">Buy and Sell</option>
+              <option value="Jobs and Tutor">Jobs and Tutor</option>
+              <option value="Doctor, Pharmacy &amp; Hospitals">Doctor, Pharmacy &amp; Hospitals</option>
+              <option value="Schools &amp; Coaching">Schools &amp; Coaching</option>
+              <option value="Customers">Customers</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="fName">নাম / দোকান / শিরোনাম *</label>
+          <input type="text" id="fName" placeholder="যেমন: Barak Enterprise" required />
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="fDistrict">জেলা *</label>
+            <select id="fDistrict">
+              <option value="Hailakandi">Hailakandi</option>
+              <option value="Sribhumi">Sribhumi</option>
+              <option value="Cachar">Cachar</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fPhone">মোবাইল নম্বর *</label>
+            <input type="tel" id="fPhone" placeholder="10 সংখ্যার নম্বর" maxlength="13" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="fAddress">ঠিকানা / এলাকা *</label>
+          <input type="text" id="fAddress" placeholder="যেমন: Sayedbond, Hailakandi" required />
+        </div>
+
+        <div class="form-group">
+          <label for="fDesc">বিবরণ / লাইনিং অ্যাডের লেখা</label>
+          <textarea id="fDesc" rows="2" placeholder="পণ্য, সেবা বা বিজ্ঞাপনের বিবরণ..."></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="fMemberCode">মেম্বার কোড (৪ সংখ্যা)</label>
+            <input type="text" id="fMemberCode" maxlength="8" placeholder="ফাঁকা রাখলে অটো তৈরি হবে" />
+          </div>
+          <div class="form-group" id="fAdStatusWrap" style="display:none;">
+            <label for="fAdStatus">বিজ্ঞাপনের স্ট্যাটাস</label>
+            <select id="fAdStatus">
+              <option value="active">🟢 Active (Live)</option>
+              <option value="pending">⏳ Pending (অনুমোদন বাকি)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" id="fAvailWrap" style="display:none;">
+          <label for="fAvailStatus">ড্রাইভার / মেকানিক স্ট্যাটাস</label>
+          <select id="fAvailStatus">
+            <option value="available">🟢 Available</option>
+            <option value="busy">🟡 Busy</option>
+            <option value="offline">⚫ Offline / Rest</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="fBannerWrap" style="display:none;">
+          <label>Banner ছবি (নতুন আপলোড করুন বা আগেরটি রাখুন)</label>
+          <div class="drop-zone" id="modalDropZone">
+            <strong>📤 ক্লিক করে ছবি বেছে নিন বা টেনে ছেড়ে দিন</strong>
+            <small>JPG / PNG / WebP • অটো-কম্প্রেস (max 900px)</small>
+            <input type="file" id="fBannerFile" accept="image/*" style="display:none;" />
+            <img id="modalBannerPreview" class="modal-preview-img" alt="Banner Preview" />
+            <div id="modalUploadStatus" class="upload-status"></div>
+          </div>
+          <div style="margin-top:6px;">
+            <input type="text" id="fBannerUrl" placeholder="অথবা সরাসরি ছবির HTTPS লিংক (ঐচ্ছিক)" />
+          </div>
+        </div>
+
+        <div class="form-group" id="fVideoWrap" style="display:none;">
+          <label for="fVideoUrl">Video Link (YouTube বা MP4 / WebM)</label>
+          <input type="url" id="fVideoUrl" placeholder="https://youtube.com/... বা https://.../video.mp4" />
+        </div>
+
+        <div class="form-group" id="fGpsWrap">
+          <label for="fGps">GPS লোকেশন (ঐচ্ছিক)</label>
+          <div class="gps-row">
+            <input type="text" id="fGps" placeholder="24.730652, 92.603372" />
+            <button type="button" class="gps-btn" id="btnCaptureGps">📍 GPS নিন</button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" id="editCancelBtn">বাতিল</button>
+          <button type="submit" class="btn-save" id="editSaveBtn">💾 সেভ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Firebase Compat SDK (works cleanly across desktop & mobile browsers including Chrome 109+) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+  <script>
+    "use strict";
+
+    // =========================================================================
+    // 1. Firebase Configuration (from your registered "BARAK BAZAR ADMIN" app)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyB6ANsguDVgDFpefus-pBBB_K_jEKLmYK4",
+      authDomain: "barak-bazar-8c062.firebaseapp.com",
+      databaseURL: "https://barak-bazar-8c062-default-rtdb.firebaseio.com",
+      projectId: "barak-bazar-8c062",
+      storageBucket: "barak-bazar-8c062.firebasestorage.app",
+      messagingSenderId: "1047876935629",
+      appId: "1:1047876935629:web:abb6d868d5121b37086e84",
+      measurementId: "G-09VEZHDV9Q"
+    };
+
+    const ADMIN_UID = "2rtr6eZcz7NuNcDUKwfh8xnSU4t2";
+    const DB_ROOT = "https://barak-bazar-8c062-default-rtdb.firebaseio.com";
+    const DB_RECORDS_BASE = `${DB_ROOT}/records`;
+    const DB_EMG_BASE = `${DB_ROOT}/emergency_requests`;
+
+    const ALL_DISTRICTS = ["Hailakandi", "Sribhumi", "Cachar"];
+    const FIXED_CATEGORIES = ["Online Mart & Shop", "Doctor, Pharmacy & Hospitals", "Schools & Coaching"];
+    const MOBILE_CATEGORIES = ["Auto / Car Booking", "Work & Mechanic"];
+    const ALL_CATS = [
+      "Online Mart & Shop",
+      "Work & Mechanic",
+      "Auto / Car Booking",
+      "Buy and Sell",
+      "Jobs and Tutor",
+      "Doctor, Pharmacy & Hospitals",
+      "Schools & Coaching",
+      "Customers"
+    ];
+
+    let auth = null;
+    let currentUser = null;
+    let allRecords = [];
+    let allEmergencies = [];
+    let activeTab = "records";
+    let modalUploadedBanner = "";
+    let editingExistingMediaUrl = "";
+    let toastTimer = null;
+
+    // =========================================================================
+    // 2. Utility Helpers
+    // =========================================================================
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.toggle("err", isError);
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function setLoginAlert(msg, type = "error") {
+      const el = document.getElementById("loginAlert");
+      if (!msg) {
+        el.className = "login-alert";
+        el.textContent = "";
+        return;
+      }
+      el.className = `login-alert ${type}`;
+      el.textContent = msg;
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
+    }
+
+    function isAdType(t) {
+      return ["lining", "banner", "ad", "video"].includes(String(t || "").toLowerCase());
+    }
+
+    function isPendingAd(r) {
+      return Boolean(r) && isAdType(r.listingType) && (r.status === "pending" || r.approved === false);
+    }
+
+    function isSafeHttpUrl(u) {
+      return typeof u === "string" && /^https?:\/\//i.test(u.trim());
+    }
+
+    function isSafeRasterDataUrl(u) {
+      return typeof u === "string" && /^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(u.trim());
+    }
+
+    function getYouTubeEmbedUrl(url) {
+      if (!url) return "";
+      const m = String(url).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}?rel=0` : "";
+    }
+
+    function isVideoUrl(url) {
+      return Boolean(getYouTubeEmbedUrl(url)) || /\.(mp4|webm|ogg)(\?.*)?$/i.test(url || "");
+    }
+
+    function normalizeCategory(raw) {
+      if (!raw) return "Member";
+      const s = String(raw).toLowerCase().trim();
+      if (s.includes("customer")) return "Customers";
+      if (s.includes("mart") || s.includes("shop") || s.includes("grocery")) return "Online Mart & Shop";
+      if (s.includes("work") || s.includes("mechanic") || s.includes("service") || s.includes("mistri") || s.includes("repair")) return "Work & Mechanic";
+      if (s.includes("car") || s.includes("auto") || s.includes("booking") || s.includes("reserve") || s.includes("rent") || s.includes("taxi")) return "Auto / Car Booking";
+      if (s.includes("buy") || s.includes("sell") || s.includes("old")) return "Buy and Sell";
+      if (s.includes("job") || s.includes("tutor") || s.includes("tuition") || s.includes("teach")) return "Jobs and Tutor";
+      if (s.includes("doctor") || s.includes("pharmacy") || s.includes("hospital") || s.includes("nursing") || s.includes("medical") || s.includes("clinic") || s.includes("ambulance")) return "Doctor, Pharmacy & Hospitals";
+      if (s.includes("school") || s.includes("coaching") || s.includes("madrasa")) return "Schools & Coaching";
+      return String(raw);
+    }
+
+    function parseGpsCoords(gpsStr) {
+      if (!gpsStr || typeof gpsStr !== "string" || !gpsStr.includes(",")) return null;
+      const p = gpsStr.split(",").map(s => parseFloat(s.trim()));
+      return (p.length === 2 && !Number.isNaN(p[0]) && !Number.isNaN(p[1])) ? { lat: p[0], lng: p[1] } : null;
+    }
+
+    function formatJoinTime(ts) {
+      if (!ts) return "পূর্বের এন্ট্রি";
+      const d = new Date(Number(ts));
+      return Number.isNaN(d.getTime()) ? "পূর্বের এন্ট্রি" : d.toLocaleString("en-IN");
+    }
+
+    function formatTimeAgo(ts) {
+      if (!ts) return "";
+      const m = Math.floor((Date.now() - Number(ts)) / 60000);
+      if (m < 1) return "এইমাত্র";
+      if (m < 60) return `${m} মিনিট আগে`;
+      const h = Math.floor(m / 60);
+      return h < 24 ? `${h} ঘণ্টা আগে` : `${Math.floor(h / 24)} দিন আগে`;
+    }
+
+    function csvCell(val) {
+      let s = String(val == null ? "" : val);
+      if (/^[=@\t\r]/.test(s) || (/^[+-]/.test(s) && !/^[+-]\d+(\.\d+)?$/.test(s))) {
+        s = "'" + s;
+      }
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    function downloadCsv(filename, rows) {
+      const content = "\uFEFF" + rows.map(r => r.map(csvCell).join(",")).join("\n");
+      const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function mapAuthError(err) {
+      const code = (err && err.code) || "";
+      switch (code) {
+        case "auth/invalid-credential":
+        case "auth/wrong-password":
+        case "auth/user-not-found":
+          return "ইমেইল বা পাসওয়ার্ড সঠিক নয়। আবার যাচাই করে চেষ্টা করুন।";
+        case "auth/invalid-email":
+          return "সঠিক ইমেইল ঠিকানা লিখুন।";
+        case "auth/too-many-requests":
+          return "বারবার ভুল চেষ্টার কারণে লগইন সাময়িক বন্ধ আছে। কিছুক্ষণ পর আবার চেষ্টা করুন।";
+        case "auth/user-disabled":
+          return "এই Admin অ্যাকাউন্টটি Firebase থেকে নিষ্ক্রিয় করা হয়েছে।";
+        case "auth/unauthorized-domain":
+          return "এই ডোমেইনটি Firebase Authorized domains-এ যুক্ত নেই। GitHub Pages ঠিকানা (barakbazar.github.io) থেকে খুলুন।";
+        case "auth/network-request-failed":
+          return "ইন্টারনেট সংযোগে সমস্যা হচ্ছে। নেটওয়ার্ক যাচাই করে আবার চেষ্টা করুন।";
+        case "auth/api-key-not-valid":
+        case "auth/invalid-api-key":
+          return "Firebase apiKey সঠিক নয়। আপনার সেভ করা নোটপ্যাড ফাইলের apiKey মিলিয়ে দেখুন।";
+        default:
+          return `লগইন করতে সমস্যা হয়েছে (${code || "unknown"})। আবার চেষ্টা করুন।`;
+      }
+    }
+
+    // Authenticated fetch helper using Firebase ID token
+    async function authedFetch(baseUrl, options = {}) {
+      if (!currentUser) throw new Error("NOT_AUTHENTICATED");
+      const token = await currentUser.getIdToken();
+      const sep = baseUrl.includes("?") ? "&" : "?";
+      const url = `${baseUrl}${sep}auth=${encodeURIComponent(token)}`;
+      const res = await fetch(url, options);
+      if (res.status === 401 || res.status === 403) {
+        throw new Error(`PERMISSION_DENIED_${res.status}`);
+      }
+      if (!res.ok) {
+        throw new Error(`HTTP_${res.status}`);
+      }
+      return res;
+    }
+
+    // =========================================================================
+    // 3. View & Auth State Management
+    // =========================================================================
+    function showBoot() {
+      document.getElementById("bootScreen").style.display = "flex";
+      document.getElementById("loginScreen").classList.remove("open");
+      document.getElementById("dashboard").classList.remove("open");
+    }
+
+    function showLogin(alertMsg = "", alertType = "error") {
+      document.getElementById("bootScreen").style.display = "none";
+      document.getElementById("dashboard").classList.remove("open");
+      document.getElementById("loginScreen").classList.add("open");
+      setLoginAlert(alertMsg, alertType);
+    }
+
+    function showDashboard() {
+      document.getElementById("bootScreen").style.display = "none";
+      document.getElementById("loginScreen").classList.remove("open");
+      document.getElementById("dashboard").classList.add("open");
+      document.getElementById("adminUserLabel").textContent = currentUser ? `লগইন: ${currentUser.email}` : "Admin সেশন";
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.getElementById("viewRecords").style.display = tabName === "records" ? "block" : "none";
+      document.getElementById("viewPending").style.display = tabName === "pending" ? "block" : "none";
+      document.getElementById("viewEmergency").style.display = tabName === "emergency" ? "block" : "none";
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+    }
+
+    // =========================================================================
+    // 4. Data Loading & Rendering
+    // =========================================================================
+    async function loadAllData(showSuccessToast = false) {
+      try {
+        const [recRes, emgRes] = await Promise.all([
+          authedFetch(`${DB_RECORDS_BASE}.json`),
+          authedFetch(`${DB_EMG_BASE}.json`)
+        ]);
+        const recData = await recRes.json();
+        const emgData = await emgRes.json();
+
+        allRecords = [];
+        if (recData && typeof recData === "object") {
+          Object.keys(recData).forEach(key => {
+            const it = recData[key];
+            if (it && typeof it === "object") {
+              const lType = it.listingType || "join";
+              const isPend = isAdType(lType) && (it.status === "pending" || it.approved === false);
+              allRecords.push({
+                id: key,
+                name: it.name || it.title || it.shopName || "Member",
+                category: normalizeCategory(it.category || it.type || "Member"),
+                listingType: lType,
+                mediaUrl: it.mediaUrl || "",
+                memberCode: it.memberCode || "",
+                district: it.district || "Hailakandi",
+                address: it.address || it.location || "",
+                phone: String(it.phone || it.mobile || it.whatsapp || "").trim(),
+                desc: it.desc || it.description || it.details || "",
+                gps: it.gps || (it.lat && it.lng ? `${it.lat}, ${it.lng}` : ""),
+                lat: it.lat || "",
+                lng: it.lng || "",
+                isFixedGpsVerified: Boolean(it.isFixedGpsVerified),
+                availabilityStatus: it.availabilityStatus || "available",
+                lastLocationUpdate: it.lastLocationUpdate || it.timestamp || 0,
+                status: isPend ? "pending" : (it.status || "active"),
+                approved: !isPend,
+                verified: Boolean(it.verified !== false && !isPend),
+                timestamp: Number(it.timestamp || 0),
+                approvedAt: Number(it.approvedAt || 0)
+              });
+            }
+          });
+        }
+        // Sort newest first (falling back to reverse insertion order if timestamps match/missing)
+        allRecords.reverse();
+        allRecords.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+        allEmergencies = [];
+        if (emgData && typeof emgData === "object") {
+          Object.keys(emgData).forEach(key => {
+            const it = emgData[key];
+            if (it && typeof it === "object") {
+              allEmergencies.push({
+                id: key,
+                category: it.category || "Emergency",
+                district: it.district || "",
+                name: it.name || "Unknown",
+                phone: String(it.phone || "").trim(),
+                details: it.details || "",
+                gps: it.gps || "",
+                timestamp: Number(it.timestamp || 0)
+              });
+            }
+          });
+        }
+        allEmergencies.reverse();
+        allEmergencies.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+        document.getElementById("lastSyncText").textContent = `সর্বশেষ সিঙ্ক: ${new Date().toLocaleTimeString("en-IN")}`;
+        renderDashboard();
+        if (showSuccessToast) showToast("সকল ডেটা আপডেট হয়েছে!");
+      } catch (err) {
+        const msg = String(err.message || "");
+        if (msg.startsWith("PERMISSION_DENIED")) {
+          showToast("Firebase Database Rules-এ আপনার Admin UID-এর অনুমতি নেই।", true);
+        } else {
+          showToast("ডেটা লোড করতে সমস্যা হয়েছে, ইন্টারনেট চেক করুন।", true);
+        }
+        document.getElementById("recordsGrid").innerHTML = `<div class="empty-msg">ডেটা লোড করা যায়নি। Refresh বাটনে আবার চেষ্টা করুন।</div>`;
+      }
+    }
+
+    function renderStatsAndPills() {
+      const pendingList = allRecords.filter(r => isPendingAd(r));
+      document.getElementById("stTotal").textContent = allRecords.length;
+      document.getElementById("stPending").textContent = pendingList.length;
+      document.getElementById("tabPendingCnt").textContent = pendingList.length;
+      document.getElementById("stJoin").textContent = allRecords.filter(r => r.category !== "Customers" && !isAdType(r.listingType)).length;
+      document.getElementById("stCust").textContent = allRecords.filter(r => r.category === "Customers").length;
+      document.getElementById("stLining").textContent = allRecords.filter(r => r.listingType === "lining").length;
+      document.getElementById("stBanner").textContent = allRecords.filter(r => r.listingType === "banner" || r.listingType === "ad").length;
+      document.getElementById("stVideo").textContent = allRecords.filter(r => r.listingType === "video").length;
+      document.getElementById("stEmg").textContent = allEmergencies.length;
+      document.getElementById("tabEmgCnt").textContent = allEmergencies.length;
+
+      const activeDist = document.getElementById("distFilter").value;
+      const distHtml = `<span class="pills-title">জেলা হিসাব:</span>` +
+        ALL_DISTRICTS.map(d => {
+          const cnt = allRecords.filter(r => r.district.toLowerCase() === d.toLowerCase()).length;
+          const active = activeDist === d ? " active" : "";
+          return `<button type="button" class="pill${active}" data-pill-dist="${escapeHtml(d)}">📍 ${escapeHtml(d)}: ${cnt}</button>`;
+        }).join("");
+      document.getElementById("districtPills").innerHTML = distHtml;
+
+      const activeCat = document.getElementById("catFilter").value;
+      const catHtml = `<span class="pills-title">ক্যাটাগরি:</span>` +
+        ALL_CATS.map(c => {
+          const cnt = allRecords.filter(r => r.category === c).length;
+          const active = activeCat === c ? " active" : "";
+          return `<button type="button" class="pill${active}" data-pill-cat="${escapeHtml(c)}">${escapeHtml(c)}: ${cnt}</button>`;
+        }).join("");
+      document.getElementById("categoryPills").innerHTML = catHtml;
+    }
+
+    function buildMediaPreviewHtml(r, allowInlineVideo = false) {
+      if (!r.mediaUrl) return "";
+      const u = r.mediaUrl.trim();
+      if (r.listingType === "video" || isVideoUrl(u)) {
+        if (!isSafeHttpUrl(u)) {
+          return `<div class="rec-meta" style="color:#b91c1c;margin:5px 0;">ভিডিও লিংক: ${escapeHtml(u)}</div>`;
+        }
+        const toggleBtn = allowInlineVideo
+          ? `<button type="button" class="vid-toggle" data-action="preview-video" data-url="${escapeHtml(u)}">📺 প্যানেলে চালান</button>`
+          : "";
+        return `<div><a class="vid-link" target="_blank" rel="noopener noreferrer" href="${escapeHtml(u)}">▶️ ভিডিও খুলুন</a>${toggleBtn}<div class="vid-slot"></div></div>`;
+      }
+      if (isSafeRasterDataUrl(u) || isSafeHttpUrl(u)) {
+        const link = isSafeHttpUrl(u)
+          ? `<div style="font-size:11px;margin-bottom:4px;"><a target="_blank" rel="noopener noreferrer" href="${escapeHtml(u)}">🔗 ছবির পূর্ণ লিংক খুলুন</a></div>`
+          : "";
+        return `<img class="preview-img" src="${escapeHtml(u)}" alt="Banner Preview" loading="lazy" />${link}`;
+      }
+      return "";
+    }
+
+    function buildTypeBadge(r) {
+      if (r.category === "Customers") return `<span class="badge b-cust">👥 Customer</span>`;
+      if (r.listingType === "video") return `<span class="badge b-video">🎬 Video Ad</span>`;
+      if (r.listingType === "banner" || r.listingType === "ad") return `<span class="badge b-banner">🖼️ Banner Ad</span>`;
+      if (r.listingType === "lining") return `<span class="badge b-lining">⚡ Lining Ad</span>`;
+      return `<span class="badge b-live">🟢 Live Join</span>`;
+    }
+
+    function buildMobStatusBadge(r) {
+      if (!MOBILE_CATEGORIES.includes(r.category)) return "";
+      const s = (r.availabilityStatus || "available").toLowerCase();
+      if (s === "busy") return `<span class="badge b-busy">🟡 Busy</span>`;
+      if (s === "offline") return `<span class="badge b-offline">⚫ Offline</span>`;
+      return `<span class="badge b-live">🟢 Available</span>`;
+    }
+
+    function buildRecordCardHtml(r, idxLabel = "", showMediaAlways = false) {
+      const ph = r.phone.replace(/\D/g, "");
+      const wa = ph.length === 10 ? "91" + ph : ph;
+      const gpsQ = r.gps ? r.gps.replace(/\s+/g, "") : encodeURIComponent(`${r.address}, ${r.district}`);
+      const pend = isPendingAd(r);
+      const isAd = isAdType(r.listingType);
+      const mobUpdate = MOBILE_CATEGORIES.includes(r.category) && r.lastLocationUpdate
+        ? ` • আপডেট: ${formatTimeAgo(r.lastLocationUpdate)}`
+        : "";
+      const mediaHtml = (showMediaAlways || pend || r.listingType === "banner" || r.listingType === "video" || r.listingType === "ad")
+        ? buildMediaPreviewHtml(r, true)
+        : "";
+
+      return `
+        <article class="rec-card${pend ? " is-pending" : ""}">
+          <div class="card-top">
+            <span class="badge b-cat">${idxLabel ? `#${idxLabel} • ` : ""}${escapeHtml(r.category)} • ${escapeHtml(r.district)}</span>
+            ${buildTypeBadge(r)}
+            ${buildMobStatusBadge(r)}
+            ${pend ? `<span class="badge b-pend">⏳ Pending</span>` : ""}
+          </div>
+          <div class="rec-title">${escapeHtml(r.name)}</div>
+          <div class="rec-info">
+            📞 <b>${escapeHtml(r.phone || "নম্বর নেই")}</b>${r.memberCode ? ` • কোড: <b>${escapeHtml(r.memberCode)}</b>` : ""}
+            <br/>📍 ${escapeHtml(r.address || "ঠিকানা নেই")}
+            ${r.desc ? `<br/>📝 ${escapeHtml(r.desc)}` : ""}
+          </div>
+          ${mediaHtml}
+          <div class="rec-meta">
+            🕒 ${formatJoinTime(r.timestamp)}${mobUpdate}
+            ${r.gps ? `<br/>🧭 GPS: ${escapeHtml(r.gps)}` : ""}
+          </div>
+          <div class="rec-actions">
+            ${pend ? `<button type="button" style="background:#16a34a;" data-action="approve" data-id="${escapeHtml(r.id)}">✅ Approve</button>` : ""}
+            ${(!pend && isAd) ? `<button type="button" style="background:#d97706;" data-action="pause" data-id="${escapeHtml(r.id)}">⏸️ Pause</button>` : ""}
+            <button type="button" style="background:#0f172a;" data-action="edit" data-id="${escapeHtml(r.id)}">✏️ Edit</button>
+            ${ph ? `<a style="background:#1d6fa5;" href="tel:${ph}">📞 Call</a>` : ""}
+            ${wa ? `<a style="background:#0f766e;" target="_blank" rel="noopener noreferrer" href="https://wa.me/${wa}">💬 WA</a>` : ""}
+            <a style="background:#b45309;" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps?q=${gpsQ}">📍 Map</a>
+            <button type="button" style="background:#dc2626;" data-action="delete-record" data-id="${escapeHtml(r.id)}">🗑️ Delete</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPending() {
+      const list = allRecords.filter(r => isPendingAd(r));
+      document.getElementById("pendingHeading").textContent = `⏳ অনুমোদনের অপেক্ষায় থাকা বিজ্ঞাপন (${list.length} টি)`;
+      const grid = document.getElementById("pendingGrid");
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-msg">✅ দারুণ! এই মুহূর্তে কোনো Pending বিজ্ঞাপন অপেক্ষায় নেই।</div>`;
+        return;
+      }
+      grid.innerHTML = list.map((r, i) => buildRecordCardHtml(r, list.length - i, true)).join("");
+    }
+
+    function renderRecords() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const dist = document.getElementById("distFilter").value;
+      const type = document.getElementById("typeFilter").value;
+      const cat = document.getElementById("catFilter").value;
+
+      const list = allRecords.filter(r => {
+        const mD = dist === "ALL" || r.district.toLowerCase() === dist.toLowerCase();
+        const mC = cat === "ALL" || r.category === cat;
+        const mT = type === "ALL"
+          || (type === "pending" && isPendingAd(r))
+          || (type === "customers" && r.category === "Customers")
+          || (type === "join" && r.category !== "Customers" && !isAdType(r.listingType))
+          || (type === "lining" && r.listingType === "lining")
+          || (type === "banner" && (r.listingType === "banner" || r.listingType === "ad"))
+          || (type === "video" && r.listingType === "video");
+        const hay = `${r.name} ${r.phone} ${r.memberCode} ${r.category} ${r.district} ${r.address} ${r.desc}`.toLowerCase();
+        return mD && mC && mT && (!q || hay.includes(q));
+      });
+
+      document.getElementById("recordsCountLabel").textContent = `দেখাচ্ছে: ${list.length} / ${allRecords.length} জন`;
+      const grid = document.getElementById("recordsGrid");
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-msg">এই ফিল্টারে কোনো রেকর্ড পাওয়া যায়নি।</div>`;
+        return;
+      }
+      grid.innerHTML = list.map((r, idx) => buildRecordCardHtml(r, list.length - idx, false)).join("");
+    }
+
+    function renderEmergencies() {
+      document.getElementById("emgCountLabel").textContent = `${allEmergencies.length} টি`;
+      const grid = document.getElementById("emergencyGrid");
+      if (allEmergencies.length === 0) {
+        grid.innerHTML = `<div class="empty-msg">এখনো কোনো জরুরি রিকোয়েস্ট আসেনি।</div>`;
+        return;
+      }
+      grid.innerHTML = allEmergencies.map((it, idx) => {
+        const ph = it.phone.replace(/\D/g, "");
+        const wa = ph.length === 10 ? "91" + ph : ph;
+        const mapLink = parseGpsCoords(it.gps)
+          ? `https://www.google.com/maps?q=${encodeURIComponent(it.gps.replace(/\s+/g, ""))}`
+          : "";
+        return `
+          <article class="rec-card is-emergency">
+            <div class="card-top">
+              <span class="badge b-emg">🚨 #${allEmergencies.length - idx} • ${escapeHtml(it.category)}</span>
+              ${it.district ? `<span class="badge b-cat">${escapeHtml(it.district)}</span>` : ""}
+            </div>
+            <div class="rec-title">${escapeHtml(it.name)}</div>
+            <div class="rec-info">
+              📞 <b>${escapeHtml(it.phone || "নম্বর নেই")}</b>
+              <br/>📝 ${escapeHtml(it.details || "বিবরণ নেই")}
+            </div>
+            <div class="rec-meta">
+              🕒 ${formatJoinTime(it.timestamp)}${it.timestamp ? ` (${formatTimeAgo(it.timestamp)})` : ""}
+              ${it.gps ? `<br/>🧭 GPS: ${escapeHtml(it.gps)}` : ""}
+            </div>
+            <div class="rec-actions">
+              ${ph ? `<a style="background:#1d6fa5;" href="tel:${ph}">📞 Call</a>` : ""}
+              ${wa ? `<a style="background:#0f766e;" target="_blank" rel="noopener noreferrer" href="https://wa.me/${wa}">💬 WA</a>` : ""}
+              ${mapLink ? `<a style="background:#b45309;" target="_blank" rel="noopener noreferrer" href="${mapLink}">📍 Map</a>` : ""}
+              <button type="button" style="background:#dc2626;" data-action="delete-emg" data-id="${escapeHtml(it.id)}">🗑️ Delete</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderDashboard() {
+      renderStatsAndPills();
+      renderPending();
+      renderRecords();
+      renderEmergencies();
+    }
+
+    // =========================================================================
+    // 5. Record Actions (Approve, Pause, Delete, Video Preview)
+    // =========================================================================
+    async function setAdApproval(id, approve) {
+      const rec = allRecords.find(r => r.id === id);
+      if (!rec) return;
+      const msg = approve
+        ? `"${rec.name}" বিজ্ঞাপনটি সবার জন্য Live (Approve) করতে চান?`
+        : `"${rec.name}" বিজ্ঞাপনটি সাময়িকভাবে বন্ধ (Pause/Pending) করতে চান?`;
+      if (!confirm(msg)) return;
+      const patch = approve
+        ? { status: "active", approved: true, verified: true, approvedAt: Date.now() }
+        : { status: "pending", approved: false, verified: false };
+      try {
+        await authedFetch(`${DB_RECORDS_BASE}/${encodeURIComponent(id)}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(patch)
+        });
+        showToast(approve ? "✅ বিজ্ঞাপন Live করা হয়েছে!" : "⏸️ বিজ্ঞাপন Pending-এ রাখা হয়েছে।");
+        await loadAllData(false);
+      } catch (e) {
+        showToast("স্ট্যাটাস আপডেট করা যায়নি।", true);
+      }
+    }
+
+    async function deleteRecord(id) {
+      const rec = allRecords.find(r => r.id === id);
+      if (!confirm(`আপনি কি নিশ্চিতভাবে "${rec ? rec.name : "এই এন্ট্রি"}" স্থায়ীভাবে মুছে ফেলতে চান?`)) return;
+      try {
+        await authedFetch(`${DB_RECORDS_BASE}/${encodeURIComponent(id)}.json`, { method: "DELETE" });
+        showToast("🗑️ রেকর্ডটি মুছে ফেলা হয়েছে।");
+        await loadAllData(false);
+      } catch (e) {
+        showToast("মুছে ফেলতে সমস্যা হয়েছে।", true);
+      }
+    }
+
+    async function deleteEmergency(id) {
+      const rec = allEmergencies.find(r => r.id === id);
+      if (!confirm(`"${rec ? rec.name : "এই জরুরি রিকোয়েস্ট"}"-টি মুছে ফেলতে চান?`)) return;
+      try {
+        await authedFetch(`${DB_EMG_BASE}/${encodeURIComponent(id)}.json`, { method: "DELETE" });
+        showToast("🗑️ জরুরি রিকোয়েস্টটি মুছে ফেলা হয়েছে।");
+        await loadAllData(false);
+      } catch (e) {
+        showToast("জরুরি রিকোয়েস্ট মুছতে সমস্যা হয়েছে।", true);
+      }
+    }
+
+    function toggleInlineVideo(btn) {
+      const card = btn.closest("div");
+      const slot = card ? card.querySelector(".vid-slot") : null;
+      if (!slot) return;
+      if (slot.innerHTML.trim() !== "") {
+        slot.innerHTML = "";
+        btn.textContent = "📺 প্যানেলে চালান";
+        return;
+      }
+      const url = btn.dataset.url || "";
+      if (!isSafeHttpUrl(url)) return;
+      const yt = getYouTubeEmbedUrl(url);
+      if (yt) {
+        slot.innerHTML = `<div class="vid-box"><iframe src="${escapeHtml(yt)}" allowfullscreen loading="lazy"></iframe></div>`;
+      } else {
+        slot.innerHTML = `<div class="vid-box"><video src="${escapeHtml(url)}" controls playsinline muted></video></div>`;
+      }
+      btn.textContent = "✕ প্রিভিউ বন্ধ করুন";
+    }
+
+    // =========================================================================
+    // 6. Direct Post / Edit Modal Logic
+    // =========================================================================
+    function syncModalFields() {
+      const type = document.getElementById("fType").value;
+      const cat = document.getElementById("fCategory").value;
+      const isAd = isAdType(type);
+      document.getElementById("fBannerWrap").style.display = (type === "banner" || type === "ad") ? "block" : "none";
+      document.getElementById("fVideoWrap").style.display = type === "video" ? "block" : "none";
+      document.getElementById("fAdStatusWrap").style.display = isAd ? "block" : "none";
+      document.getElementById("fAvailWrap").style.display = MOBILE_CATEGORIES.includes(cat) ? "block" : "none";
+      document.getElementById("fGpsWrap").style.display = cat === "Customers" ? "none" : "block";
+    }
+
+    function resetBannerPicker() {
+      modalUploadedBanner = "";
+      document.getElementById("fBannerFile").value = "";
+      document.getElementById("modalUploadStatus").textContent = "";
+      const p = document.getElementById("modalBannerPreview");
+      p.src = "";
+      p.style.display = "none";
+    }
+
+    function openCreateModal() {
+      editingExistingMediaUrl = "";
+      resetBannerPicker();
+      document.getElementById("recId").value = "";
+      document.getElementById("editModalTitle").textContent = "➕ নতুন পোস্ট (Direct Post)";
+      document.getElementById("editSaveBtn").textContent = "⚡ সরাসরি লাইভ পোস্ট করুন";
+      document.getElementById("fType").value = "join";
+      document.getElementById("fCategory").value = "Online Mart & Shop";
+      document.getElementById("fName").value = "";
+      document.getElementById("fDistrict").value = "Hailakandi";
+      document.getElementById("fPhone").value = "";
+      document.getElementById("fAddress").value = "";
+      document.getElementById("fDesc").value = "";
+      document.getElementById("fMemberCode").value = "";
+      document.getElementById("fAdStatus").value = "active";
+      document.getElementById("fAvailStatus").value = "available";
+      document.getElementById("fBannerUrl").value = "";
+      document.getElementById("fVideoUrl").value = "";
+      document.getElementById("fGps").value = "";
+      syncModalFields();
+      document.getElementById("editModal").classList.add("open");
+    }
+
+    function openEditModal(id) {
+      const rec = allRecords.find(r => r.id === id);
+      if (!rec) return;
+      resetBannerPicker();
+      editingExistingMediaUrl = rec.mediaUrl || "";
+      document.getElementById("recId").value = rec.id;
+      document.getElementById("editModalTitle").textContent = "✏️ রেকর্ড এডিট করুন";
+      document.getElementById("editSaveBtn").textContent = "💾 পরিবর্তন সেভ করুন";
+      document.getElementById("fType").value = rec.listingType === "ad" ? "banner" : (["join", "lining", "banner", "video"].includes(rec.listingType) ? rec.listingType : "join");
+      document.getElementById("fCategory").value = ALL_CATS.includes(rec.category) ? rec.category : "Online Mart & Shop";
+      document.getElementById("fName").value = rec.name;
+      document.getElementById("fDistrict").value = ALL_DISTRICTS.includes(rec.district) ? rec.district : "Hailakandi";
+      document.getElementById("fPhone").value = rec.phone;
+      document.getElementById("fAddress").value = rec.address;
+      document.getElementById("fDesc").value = rec.desc;
+      document.getElementById("fMemberCode").value = rec.memberCode;
+      document.getElementById("fAdStatus").value = isPendingAd(rec) ? "pending" : "active";
+      document.getElementById("fAvailStatus").value = rec.availabilityStatus || "available";
+      document.getElementById("fGps").value = rec.gps;
+
+      if (rec.listingType === "video") {
+        document.getElementById("fVideoUrl").value = rec.mediaUrl || "";
+        document.getElementById("fBannerUrl").value = "";
+      } else if (rec.listingType === "banner" || rec.listingType === "ad") {
+        document.getElementById("fVideoUrl").value = "";
+        if (isSafeHttpUrl(rec.mediaUrl)) {
+          document.getElementById("fBannerUrl").value = rec.mediaUrl;
+        } else {
+          document.getElementById("fBannerUrl").value = "";
+        }
+        if (isSafeRasterDataUrl(rec.mediaUrl) || isSafeHttpUrl(rec.mediaUrl)) {
+          const p = document.getElementById("modalBannerPreview");
+          p.src = rec.mediaUrl;
+          p.style.display = "block";
+          document.getElementById("modalUploadStatus").textContent = "আগের ব্যানার ছবি সংরক্ষিত আছে। বদলাতে নতুন ছবি দিন।";
+        }
+      } else {
+        document.getElementById("fVideoUrl").value = "";
+        document.getElementById("fBannerUrl").value = "";
+      }
+      syncModalFields();
+      document.getElementById("editModal").classList.add("open");
+    }
+
+    function closeEditModal() {
+      document.getElementById("editModal").classList.remove("open");
+    }
+
+    function handleModalBannerFile(file) {
+      if (!file) return;
+      if (!file.type || !file.type.startsWith("image/")) {
+        showToast("সঠিক ছবি (JPG / PNG / WebP) বেছে নিন।", true);
+        return;
+      }
+      const status = document.getElementById("modalUploadStatus");
+      const prev = document.getElementById("modalBannerPreview");
+      status.textContent = "ছবি কম্প্রেস করা হচ্ছে...";
+      const reader = new FileReader();
+      reader.onload = evt => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 900;
+          let w = img.width, h = img.height;
+          if (w > maxW) {
+            h = Math.round((h * maxW) / w);
+            w = maxW;
+          }
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          modalUploadedBanner = c.toDataURL("image/jpeg", 0.72);
+          const kb = Math.round((modalUploadedBanner.length * 3) / 4 / 1024);
+          prev.src = modalUploadedBanner;
+          prev.style.display = "block";
+          status.textContent = `✔ নতুন ব্যানার প্রস্তুত (${kb} KB)`;
+        };
+        img.onerror = () => {
+          status.textContent = "ছবি পড়া যায়নি। অন্য ছবি দিন।";
+          modalUploadedBanner = "";
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleRecordFormSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById("recId").value.trim();
+      const listingType = document.getElementById("fType").value;
+      const category = document.getElementById("fCategory").value;
+      const name = document.getElementById("fName").value.trim();
+      const district = document.getElementById("fDistrict").value;
+      const phone = document.getElementById("fPhone").value.replace(/\D/g, "").slice(-10);
+      const address = document.getElementById("fAddress").value.trim();
+      const desc = document.getElementById("fDesc").value.trim();
+      const rawCode = document.getElementById("fMemberCode").value.trim();
+      const gps = category === "Customers" ? "" : document.getElementById("fGps").value.trim();
+      const isAd = isAdType(listingType);
+      const adStatus = isAd ? document.getElementById("fAdStatus").value : "active";
+      const availStatus = MOBILE_CATEGORIES.includes(category) ? document.getElementById("fAvailStatus").value : "available";
+
+      if (!name || !address || phone.length < 10) {
+        showToast("নাম, ঠিকানা ও সঠিক ১০ সংখ্যার মোবাইল নম্বর দিন।", true);
+        return;
+      }
+
+      let mediaUrl = "";
+      if (listingType === "banner") {
+        const typedUrl = document.getElementById("fBannerUrl").value.trim();
+        mediaUrl = modalUploadedBanner || (isSafeHttpUrl(typedUrl) ? typedUrl : (id ? editingExistingMediaUrl : ""));
+        if (!mediaUrl) {
+          showToast("Banner ছবি আপলোড করুন অথবা ছবির লিংক দিন।", true);
+          return;
+        }
+      } else if (listingType === "video") {
+        mediaUrl = document.getElementById("fVideoUrl").value.trim();
+        if (!mediaUrl || !isSafeHttpUrl(mediaUrl)) {
+          showToast("সঠিক YouTube বা MP4 ভিডিওর https:// লিংক দিন।", true);
+          return;
+        }
+      }
+
+      const coords = parseGpsCoords(gps);
+      const lat = coords ? String(coords.lat) : "";
+      const lng = coords ? String(coords.lng) : "";
+      const now = Date.now();
+      const isLive = adStatus !== "pending";
+
+      const saveBtn = document.getElementById("editSaveBtn");
+      saveBtn.disabled = true;
+      saveBtn.textContent = "সেভ হচ্ছে...";
+
+      try {
+        if (id) {
+          const patch = {
+            name,
+            category,
+            listingType,
+            mediaUrl,
+            memberCode: rawCode,
+            district,
+            address,
+            phone,
+            desc,
+            gps,
+            lat,
+            lng,
+            availabilityStatus: availStatus,
+            lastLocationUpdate: now,
+            status: isLive ? "active" : "pending",
+            approved: isLive,
+            verified: isLive
+          };
+          if (isLive) patch.approvedAt = now;
+          await authedFetch(`${DB_RECORDS_BASE}/${encodeURIComponent(id)}.json`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(patch)
+          });
+          showToast("✅ রেকর্ডটি সফলভাবে আপডেট হয়েছে!");
+        } else {
+          const memberCode = rawCode || String(Math.floor(1000 + Math.random() * 9000));
+          const payload = {
+            name,
+            category,
+            listingType,
+            mediaUrl,
+            memberCode,
+            district,
+            address,
+            phone,
+            desc,
+            gps,
+            lat,
+            lng,
+            isFixedGpsVerified: FIXED_CATEGORIES.includes(category) && Boolean(coords),
+            availabilityStatus: availStatus,
+            lastLocationUpdate: now,
+            verified: isLive,
+            approved: isLive,
+            status: isLive ? "active" : "pending",
+            timestamp: now
+          };
+          if (isLive) payload.approvedAt = now;
+          await authedFetch(`${DB_RECORDS_BASE}.json`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          showToast("✅ নতুন পোস্ট সফলভাবে যোগ হয়েছে!");
+        }
+        closeEditModal();
+        await loadAllData(false);
+      } catch (err) {
+        showToast("সেভ করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।", true);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = id ? "💾 পরিবর্তন সেভ করুন" : "⚡ সরাসরি লাইভ পোস্ট করুন";
+      }
+    }
+
+    // =========================================================================
+    // 7. CSV Exports
+    // =========================================================================
+    function exportRecordsCSV() {
+      if (allRecords.length === 0) return showToast("ডাউনলোড করার মতো কোনো ডেটা নেই।", true);
+      const rows = [["Code", "Name", "Phone", "Category", "Type", "Status", "District", "Address", "GPS", "MediaURL", "Description", "Timestamp"]];
+      allRecords.forEach(r => {
+        const m = (r.mediaUrl || "").startsWith("data:") ? "[Uploaded Banner Image]" : (r.mediaUrl || "");
+        const st = isPendingAd(r) ? "pending" : (MOBILE_CATEGORIES.includes(r.category) ? r.availabilityStatus : "active");
+        rows.push([r.memberCode, r.name, r.phone, r.category, r.listingType, st, r.district, r.address, r.gps, m, r.desc, formatJoinTime(r.timestamp)]);
+      });
+      downloadCsv("Barak_Bazar_Full_Report.csv", rows);
+      showToast("📥 Records CSV ডাউনলোড হয়েছে!");
+    }
+
+    function exportEmergencyCSV() {
+      if (allEmergencies.length === 0) return showToast("কোনো জরুরি রিকোয়েস্ট নেই।", true);
+      const rows = [["Category", "District", "Name", "Phone", "Details", "GPS", "Timestamp"]];
+      allEmergencies.forEach(e => {
+        rows.push([e.category, e.district, e.name, e.phone, e.details, e.gps, formatJoinTime(e.timestamp)]);
+      });
+      downloadCsv("Barak_Bazar_Emergency_Requests.csv", rows);
+      showToast("📥 Emergency CSV ডাউনলোড হয়েছে!");
+    }
+
+    // =========================================================================
+    // 8. Event Wiring & Firebase Boot
+    // =========================================================================
+    function bindEvents() {
+      // Show/Hide Password
+      document.getElementById("pwToggleBtn").addEventListener("click", () => {
+        const inp = document.getElementById("loginPassword");
+        const isPw = inp.type === "password";
+        inp.type = isPw ? "text" : "password";
+        document.getElementById("pwToggleBtn").textContent = isPw ? "🙈" : "👁️";
+      });
+
+      // Login Form
+      document.getElementById("loginForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!auth) return;
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const btn = document.getElementById("loginSubmitBtn");
+        setLoginAlert("");
+        btn.disabled = true;
+        btn.textContent = "যাচাই হচ্ছে...";
+        try {
+          await auth.signInWithEmailAndPassword(email, password);
+          document.getElementById("loginPassword").value = "";
+        } catch (err) {
+          setLoginAlert(mapAuthError(err), "error");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "🔐 নিরাপদে লগইন করুন";
+        }
+      });
+
+      // Forgot password
+      document.getElementById("forgotPwBtn").addEventListener("click", async () => {
+        if (!auth) return;
+        const email = document.getElementById("loginEmail").value.trim();
+        if (!email) {
+          setLoginAlert("রিসেট লিংক পেতে আগে উপরের ঘরে আপনার Admin ইমেইলটি লিখুন।", "error");
+          document.getElementById("loginEmail").focus();
+          return;
+        }
+        try {
+          await auth.sendPasswordResetEmail(email);
+          setLoginAlert(`পাসওয়ার্ড রিসেট লিংক ${email} ঠিকানায় পাঠানো হয়েছে। ইনবক্স/Spam ফোল্ডার দেখুন।`, "success");
+        } catch (err) {
+          setLoginAlert(mapAuthError(err), "error");
+        }
+      });
+
+      // Logout
+      document.getElementById("logoutBtn").addEventListener("click", async () => {
+        if (!auth) return;
+        await auth.signOut();
+        allRecords = [];
+        allEmergencies = [];
+        showLogin("আপনি নিরাপদে লগআউট করেছেন।", "success");
+      });
+
+      // Refresh Buttons
+      document.getElementById("hdrRefreshBtn").addEventListener("click", () => loadAllData(true));
+      document.getElementById("btnRefreshData").addEventListener("click", () => loadAllData(true));
+
+      // Main Tabs
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Quick Stat Card Clicks
+      document.querySelectorAll(".stat-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const tab = card.dataset.quickTab;
+          const qType = card.dataset.quickType;
+          switchTab(tab);
+          if (tab === "records") {
+            document.getElementById("typeFilter").value = qType;
+            document.getElementById("catFilter").value = "ALL";
+            document.getElementById("distFilter").value = "ALL";
+            renderStatsAndPills();
+            renderRecords();
+          }
+        });
+      });
+
+      // Filters
+      document.getElementById("searchInput").addEventListener("input", renderRecords);
+      document.getElementById("distFilter").addEventListener("change", () => { renderStatsAndPills(); renderRecords(); });
+      document.getElementById("typeFilter").addEventListener("change", renderRecords);
+      document.getElementById("catFilter").addEventListener("change", () => { renderStatsAndPills(); renderRecords(); });
+      document.getElementById("btnResetFilters").addEventListener("click", () => {
+        document.getElementById("searchInput").value = "";
+        document.getElementById("distFilter").value = "ALL";
+        document.getElementById("typeFilter").value = "ALL";
+        document.getElementById("catFilter").value = "ALL";
+        renderStatsAndPills();
+        renderRecords();
+      });
+
+      // Clickable District & Category Pills (Event Delegation)
+      document.getElementById("districtPills").addEventListener("click", e => {
+        const b = e.target.closest("[data-pill-dist]");
+        if (!b) return;
+        const d = b.dataset.pillDist;
+        const sel = document.getElementById("distFilter");
+        sel.value = sel.value === d ? "ALL" : d;
+        renderStatsAndPills();
+        renderRecords();
+      });
+      document.getElementById("categoryPills").addEventListener("click", e => {
+        const b = e.target.closest("[data-pill-cat]");
+        if (!b) return;
+        const c = b.dataset.pillCat;
+        const sel = document.getElementById("catFilter");
+        sel.value = sel.value === c ? "ALL" : c;
+        renderStatsAndPills();
+        renderRecords();
+      });
+
+      // Card Actions Event Delegation
+      document.querySelector("main.container").addEventListener("click", e => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        if (action === "approve") setAdApproval(id, true);
+        else if (action === "pause") setAdApproval(id, false);
+        else if (action === "edit") openEditModal(id);
+        else if (action === "delete-record") deleteRecord(id);
+        else if (action === "delete-emg") deleteEmergency(id);
+        else if (action === "preview-video") toggleInlineVideo(btn);
+      });
+
+      // Exports & New Post
+      document.getElementById("btnNewPost").addEventListener("click", openCreateModal);
+      document.getElementById("btnExportRecords").addEventListener("click", exportRecordsCSV);
+      document.getElementById("btnExportEmergency").addEventListener("click", exportEmergencyCSV);
+
+      // Modal Controls
+      document.getElementById("editModalCloseBtn").addEventListener("click", closeEditModal);
+      document.getElementById("editCancelBtn").addEventListener("click", closeEditModal);
+      document.getElementById("fType").addEventListener("change", syncModalFields);
+      document.getElementById("fCategory").addEventListener("change", syncModalFields);
+      document.getElementById("recordForm").addEventListener("submit", handleRecordFormSubmit);
+      document.getElementById("editModal").addEventListener("click", e => {
+        if (e.target.id === "editModal") closeEditModal();
+      });
+
+      // Banner Drag & Drop / File Select
+      const dz = document.getElementById("modalDropZone");
+      dz.addEventListener("click", () => document.getElementById("fBannerFile").click());
+      ["dragenter", "dragover"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("drag-over"); }));
+      ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("drag-over"); }));
+      dz.addEventListener("drop", e => {
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) handleModalBannerFile(f);
+      });
+      document.getElementById("fBannerFile").addEventListener("change", e => handleModalBannerFile(e.target.files[0]));
+
+      // GPS Capture inside modal
+      document.getElementById("btnCaptureGps").addEventListener("click", () => {
+        if (!navigator.geolocation) return showToast("ব্রাউজারে GPS সাপোর্ট করছে না।", true);
+        const inp = document.getElementById("fGps");
+        inp.value = "লোকেশন নেওয়া হচ্ছে...";
+        navigator.geolocation.getCurrentPosition(
+          p => { inp.value = `${p.coords.latitude.toFixed(6)}, ${p.coords.longitude.toFixed(6)}`; },
+          () => { inp.value = ""; showToast("GPS পারমিশন অন করে আবার চেষ্টা করুন।", true); },
+          { enableHighAccuracy: true, timeout: 10000 }
+        );
+      });
+    }
+
+    function bootApp() {
+      bindEvents();
+      if (typeof firebase === "undefined" || typeof firebase.auth !== "function") {
+        showLogin("Firebase SDK লোড হয়নি। ইন্টারনেট সংযোগ চেক করুন অথবা অ্যাড-ব্লকার বন্ধ করে পেজ রিফ্রেশ করুন।", "error");
+        return;
+      }
+      firebase.initializeApp(firebaseConfig);
+      auth = firebase.auth();
+
+      auth.onAuthStateChanged(async user => {
+        if (!user) {
+          currentUser = null;
+          showLogin();
+          return;
+        }
+        if (user.uid !== ADMIN_UID) {
+          await auth.signOut();
+          currentUser = null;
+          showLogin("এই অ্যাকাউন্টটির Barak Bazar Administration অনুমতি নেই।", "error");
+          return;
+        }
+        currentUser = user;
+        showDashboard();
+        await loadAllData(false);
+      });
+    }
+
+    bootApp();
+  </script>
+</body>
+</html>
