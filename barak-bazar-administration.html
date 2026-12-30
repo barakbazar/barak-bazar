@@ -680,6 +680,7 @@
  display: none;
  }
  .upload-status { font-size: 11.5px; font-weight: 700; color: #047857; margin-top: 5px; }
+ .remove-photo-btn { margin-top: 6px; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 5px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: none; }
 
  .modal-footer {
  display: flex;
@@ -802,7 +803,7 @@
  <strong id="stTotal">0</strong><span>🟢 মোট রেকর্ড</span>
  </div>
  <div class="stat-card pend" data-quick-tab="pending" data-quick-type="pending">
- <strong id="stPending">0</strong><span>⏳ Pending Ads</span>
+ <strong id="stPending">0</strong><span>⏳ Pending</span>
  </div>
  <div class="stat-card" data-quick-tab="records" data-quick-type="join">
  <strong id="stJoin">0</strong><span>🤝 Service Join</span>
@@ -847,7 +848,7 @@
  </select>
  <select id="typeFilter">
  <option value="ALL">সব ধরন</option>
- <option value="pending">⏳ শুধু Pending Ads</option>
+ <option value="pending">⏳ শুধু Pending (অ্যাড ও ছবি জয়েন)</option>
  <option value="join">🤝 শুধু Service Join</option>
  <option value="customers">👥 শুধু Customers</option>
  <option value="lining">⚡ শুধু Lining Ad</option>
@@ -979,7 +980,7 @@
  <input type="text" id="fMemberCode" maxlength="8" placeholder="ফাঁকা রাখলে অটো তৈরি হবে" />
  </div>
  <div class="form-group" id="fAdStatusWrap" style="display:none;">
- <label for="fAdStatus">বিজ্ঞাপনের স্ট্যাটাস</label>
+ <label for="fAdStatus">পোস্ট / অনুমোদন স্ট্যাটাস</label>
  <select id="fAdStatus">
  <option value="active">🟢 Active (Live)</option>
  <option value="pending">⏳ Pending (অনুমোদন বাকি)</option>
@@ -994,6 +995,18 @@
  <option value="busy">🟡 Busy</option>
  <option value="offline">⚫ Offline / Rest</option>
  </select>
+ </div>
+
+ <div class="form-group" id="fProfilePhotoWrap" style="display:none;">
+ <label>দোকান / গাড়ি / প্রোফাইল ছবি (ঐচ্ছিক)</label>
+ <div class="drop-zone" id="modalProfileDropZone" style="border-color:#0b6e56;background:#f0fdf4;">
+ <strong style="color:#065f46;">📷 ক্লিক করে ছবি বেছে নিন বা টেনে ছেড়ে দিন</strong>
+ <small style="color:#047857;">JPG / PNG / WebP • অটো-কম্প্রেস (max 480px)</small>
+ <input type="file" id="fProfilePhotoFile" accept="image/*" style="display:none;" />
+ <img id="modalProfilePreview" class="modal-preview-img" style="border-color:#a7f3d0;" alt="Profile Photo Preview" />
+ <div id="modalProfileUploadStatus" class="upload-status"></div>
+ </div>
+ <button type="button" class="remove-photo-btn" id="btnRemoveAdminProfilePhoto">🗑️ ছবি মুছে দিন</button>
  </div>
 
  <div class="form-group" id="fBannerWrap" style="display:none;">
@@ -1081,6 +1094,9 @@
  let activeTab = "records";
  let modalUploadedBanner = "";
  let editingExistingMediaUrl = "";
+ let modalUploadedProfilePhoto = "";
+ let editingExistingProfilePhoto = "";
+ let removeExistingProfilePhoto = false;
  let toastTimer = null;
 
  // =========================================================================
@@ -1121,7 +1137,7 @@
  }
 
  function isPendingAd(r) {
- return Boolean(r) && isAdType(r.listingType) && (r.status === "pending" || r.approved === false);
+ return Boolean(r) && (r.status === "pending" || r.approved === false);
  }
 
  function isSafeHttpUrl(u) {
@@ -1292,7 +1308,7 @@
  const it = recData[key];
  if (it && typeof it === "object") {
  const lType = it.listingType || "join";
- const isPend = isAdType(lType) && (it.status === "pending" || it.approved === false);
+ const isPend = (it.status === "pending" || it.approved === false);
  const priv = (custData && typeof custData === "object" && custData[key] && typeof custData[key] === "object") ? custData[key] : null;
  allRecords.push({
  id: key,
@@ -1300,6 +1316,7 @@
  category: normalizeCategory(it.category || it.type || "Member"),
  listingType: lType,
  mediaUrl: it.mediaUrl || "",
+ profilePhoto: it.profilePhoto || "",
  memberCode: (priv && priv.memberCode) || it.memberCode || "",
  district: it.district || (priv && priv.district) || "Hailakandi",
  address: (priv && priv.address) || it.address || it.location || "",
@@ -1440,12 +1457,17 @@
  const mediaHtml = (showMediaAlways || pend || r.listingType === "banner" || r.listingType === "video" || r.listingType === "ad")
  ? buildMediaPreviewHtml(r, true)
  : "";
+ const hasProfilePhoto = Boolean(r.profilePhoto && (isSafeRasterDataUrl(r.profilePhoto) || isSafeHttpUrl(r.profilePhoto)));
+ const profilePhotoHtml = hasProfilePhoto
+ ? `<div><div style="font-size:11px;font-weight:800;color:#065f46;margin-top:4px;">📷 দোকান / গাড়ি / প্রোফাইল ছবি:</div><img class="preview-img" src="${escapeHtml(r.profilePhoto)}" alt="Profile Photo" loading="lazy" /></div>`
+ : "";
 
  return `
  <article class="rec-card${pend ? " is-pending" : ""}">
  <div class="card-top">
  <span class="badge b-cat">${idxLabel ? `#${idxLabel} • ` : ""}${escapeHtml(r.category)} • ${escapeHtml(r.district)}</span>
  ${buildTypeBadge(r)}
+ ${hasProfilePhoto ? `<span class="badge b-cust">📷 ছবি যুক্ত</span>` : ""}
  ${buildMobStatusBadge(r)}
  ${pend ? `<span class="badge b-pend">⏳ Pending</span>` : ""}
  </div>
@@ -1455,6 +1477,7 @@
  <br/>📍 ${escapeHtml(r.address || "ঠিকানা নেই")}
  ${r.desc ? `<br/>📝 ${escapeHtml(r.desc)}` : ""}
  </div>
+ ${profilePhotoHtml}
  ${mediaHtml}
  <div class="rec-meta">
  🕒 ${formatJoinTime(r.timestamp)}${mobUpdate}
@@ -1462,7 +1485,7 @@
  </div>
  <div class="rec-actions">
  ${pend ? `<button type="button" style="background:#16a34a;" data-action="approve" data-id="${escapeHtml(r.id)}">✅ Approve</button>` : ""}
- ${(!pend && isAd) ? `<button type="button" style="background:#d97706;" data-action="pause" data-id="${escapeHtml(r.id)}">⏸️ Pause</button>` : ""}
+ ${(!pend && (isAd || hasProfilePhoto)) ? `<button type="button" style="background:#d97706;" data-action="pause" data-id="${escapeHtml(r.id)}">⏸️ Pause</button>` : ""}
  <button type="button" style="background:#0f172a;" data-action="edit" data-id="${escapeHtml(r.id)}">✏️ Edit</button>
  ${ph ? `<a style="background:#1d6fa5;" href="tel:${ph}">📞 Call</a>` : ""}
  ${wa ? `<a style="background:#0f766e;" target="_blank" rel="noopener noreferrer" href="https://wa.me/${wa}">💬 WA</a>` : ""}
@@ -1475,7 +1498,7 @@
 
  function renderPending() {
  const list = allRecords.filter(r => isPendingAd(r));
- document.getElementById("pendingHeading").textContent = `⏳ অনুমোদনের অপেক্ষায় থাকা বিজ্ঞাপন (${list.length} টি)`;
+ document.getElementById("pendingHeading").textContent = `⏳ অনুমোদনের অপেক্ষায় থাকা পোস্ট ও বিজ্ঞাপন (${list.length} টি)`;
  const grid = document.getElementById("pendingGrid");
  if (list.length === 0) {
  grid.innerHTML = `<div class="empty-msg">✅ দারুণ! এই মুহূর্তে কোনো Pending বিজ্ঞাপন অপেক্ষায় নেই।</div>`;
@@ -1565,9 +1588,10 @@
  async function setAdApproval(id, approve) {
  const rec = allRecords.find(r => r.id === id);
  if (!rec) return;
+ const itemLbl = isAdType(rec.listingType) ? "বিজ্ঞাপনটি" : "পোস্টটি";
  const msg = approve
- ? `"${rec.name}" বিজ্ঞাপনটি সবার জন্য Live (Approve) করতে চান?`
- : `"${rec.name}" বিজ্ঞাপনটি সাময়িকভাবে বন্ধ (Pause/Pending) করতে চান?`;
+ ? `"${rec.name}" ${itemLbl} সবার জন্য Live (Approve) করতে চান?`
+ : `"${rec.name}" ${itemLbl} সাময়িকভাবে বন্ধ (Pause/Pending) করতে চান?`;
  if (!confirm(msg)) return;
  const patch = approve
  ? { status: "active", approved: true, verified: true, approvedAt: Date.now() }
@@ -1639,9 +1663,12 @@
  const type = document.getElementById("fType").value;
  const cat = document.getElementById("fCategory").value;
  const isAd = isAdType(type);
+ const hasProf = Boolean(modalUploadedProfilePhoto || (!removeExistingProfilePhoto && editingExistingProfilePhoto));
+ const showProfileField = (cat !== "Customers") && (type === "join" || hasProf);
+ document.getElementById("fProfilePhotoWrap").style.display = showProfileField ? "block" : "none";
  document.getElementById("fBannerWrap").style.display = (type === "banner" || type === "ad") ? "block" : "none";
  document.getElementById("fVideoWrap").style.display = type === "video" ? "block" : "none";
- document.getElementById("fAdStatusWrap").style.display = isAd ? "block" : "none";
+ document.getElementById("fAdStatusWrap").style.display = (isAd || hasProf || document.getElementById("fAdStatus").value === "pending") ? "block" : "none";
  document.getElementById("fAvailWrap").style.display = MOBILE_CATEGORIES.includes(cat) ? "block" : "none";
  document.getElementById("fGpsWrap").style.display = cat === "Customers" ? "none" : "block";
  }
@@ -1655,9 +1682,68 @@
  p.style.display = "none";
  }
 
+ function resetProfilePhotoPicker() {
+ modalUploadedProfilePhoto = "";
+ removeExistingProfilePhoto = false;
+ document.getElementById("fProfilePhotoFile").value = "";
+ document.getElementById("modalProfileUploadStatus").textContent = "";
+ const p = document.getElementById("modalProfilePreview");
+ p.src = "";
+ p.style.display = "none";
+ document.getElementById("btnRemoveAdminProfilePhoto").style.display = "none";
+ }
+
+ function handleModalProfileFile(file) {
+ if (!file) return;
+ if (!file.type || !file.type.startsWith("image/")) {
+ showToast("সঠিক ছবি (JPG / PNG / WebP) বেছে নিন।", true);
+ return;
+ }
+ const status = document.getElementById("modalProfileUploadStatus");
+ const prev = document.getElementById("modalProfilePreview");
+ const rmBtn = document.getElementById("btnRemoveAdminProfilePhoto");
+ status.textContent = "ছবি কম্প্রেস করা হচ্ছে...";
+ const reader = new FileReader();
+ reader.onload = evt => {
+ const img = new Image();
+ img.onload = () => {
+ const compress = (maxDim, q) => {
+ let w = img.width, h = img.height;
+ if (w > maxDim || h > maxDim) {
+ if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+ else { w = Math.round((w * maxDim) / h); h = maxDim; }
+ }
+ const c = document.createElement("canvas");
+ c.width = w; c.height = h;
+ c.getContext("2d").drawImage(img, 0, 0, w, h);
+ return c.toDataURL("image/jpeg", q);
+ };
+ let out = compress(480, 0.70);
+ if (out.length > 95000) out = compress(420, 0.58);
+ if (out.length > 112000) out = compress(340, 0.52);
+ modalUploadedProfilePhoto = out;
+ removeExistingProfilePhoto = false;
+ const kb = Math.round((modalUploadedProfilePhoto.length * 3) / 4 / 1024);
+ prev.src = modalUploadedProfilePhoto;
+ prev.style.display = "block";
+ rmBtn.style.display = "inline-block";
+ status.textContent = `✔ নতুন ছবি প্রস্তুত (${kb} KB)`;
+ syncModalFields();
+ };
+ img.onerror = () => {
+ status.textContent = "ছবি পড়া যায়নি। অন্য ছবি দিন।";
+ modalUploadedProfilePhoto = "";
+ };
+ img.src = evt.target.result;
+ };
+ reader.readAsDataURL(file);
+ }
+
  function openCreateModal() {
  editingExistingMediaUrl = "";
+ editingExistingProfilePhoto = "";
  resetBannerPicker();
+ resetProfilePhotoPicker();
  document.getElementById("recId").value = "";
  document.getElementById("editModalTitle").textContent = "➕ নতুন পোস্ট (Direct Post)";
  document.getElementById("editSaveBtn").textContent = "⚡ সরাসরি লাইভ পোস্ট করুন";
@@ -1682,7 +1768,16 @@
  const rec = allRecords.find(r => r.id === id);
  if (!rec) return;
  resetBannerPicker();
+ resetProfilePhotoPicker();
  editingExistingMediaUrl = rec.mediaUrl || "";
+ editingExistingProfilePhoto = rec.profilePhoto || "";
+ if (editingExistingProfilePhoto && (isSafeRasterDataUrl(editingExistingProfilePhoto) || isSafeHttpUrl(editingExistingProfilePhoto))) {
+ const pp = document.getElementById("modalProfilePreview");
+ pp.src = editingExistingProfilePhoto;
+ pp.style.display = "block";
+ document.getElementById("modalProfileUploadStatus").textContent = "আগের ছবি সংরক্ষিত আছে। বদলাতে নতুন ছবি দিন বা মুছুন।";
+ document.getElementById("btnRemoveAdminProfilePhoto").style.display = "inline-block";
+ }
  document.getElementById("recId").value = rec.id;
  document.getElementById("editModalTitle").textContent = "✏️ রেকর্ড এডিট করুন";
  document.getElementById("editSaveBtn").textContent = "💾 পরিবর্তন সেভ করুন";
@@ -1777,7 +1872,11 @@
  const rawCode = document.getElementById("fMemberCode").value.trim();
  const gps = category === "Customers" ? "" : document.getElementById("fGps").value.trim();
  const isAd = isAdType(listingType);
- const adStatus = isAd ? document.getElementById("fAdStatus").value : "active";
+ const profilePhoto = (category === "Customers")
+ ? ""
+ : (modalUploadedProfilePhoto || (removeExistingProfilePhoto ? "" : (id ? editingExistingProfilePhoto : "")));
+ const statusVisible = document.getElementById("fAdStatusWrap").style.display !== "none";
+ const adStatus = (isAd || statusVisible) ? document.getElementById("fAdStatus").value : "active";
  const availStatus = MOBILE_CATEGORIES.includes(category) ? document.getElementById("fAvailStatus").value : "available";
 
  if (!name || !address || phone.length < 10) {
@@ -1821,6 +1920,7 @@
  category,
  listingType: "join",
  mediaUrl: "",
+ profilePhoto: null,
  memberCode: rawCode,
  district,
  phone: null,
@@ -1860,6 +1960,7 @@
  category,
  listingType,
  mediaUrl,
+ profilePhoto,
  memberCode: rawCode,
  district,
  address,
@@ -1919,6 +2020,7 @@
  category,
  listingType,
  mediaUrl,
+ profilePhoto,
  memberCode,
  district,
  address,
@@ -1959,11 +2061,12 @@
  // =========================================================================
  function exportRecordsCSV() {
  if (allRecords.length === 0) return showToast("ডাউনলোড করার মতো কোনো ডেটা নেই।", true);
- const rows = [["Code", "Name", "Phone", "Category", "Type", "Status", "District", "Address", "GPS", "MediaURL", "Description", "Timestamp"]];
+ const rows = [["Code", "Name", "Phone", "Category", "Type", "Status", "District", "Address", "GPS", "MediaURL", "ProfilePhoto", "Description", "Timestamp"]];
  allRecords.forEach(r => {
  const m = (r.mediaUrl || "").startsWith("data:") ? "[Uploaded Banner Image]" : (r.mediaUrl || "");
+ const p = (r.profilePhoto || "").startsWith("data:") ? "[Uploaded Photo]" : (r.profilePhoto || "");
  const st = isPendingAd(r) ? "pending" : (MOBILE_CATEGORIES.includes(r.category) ? r.availabilityStatus : "active");
- rows.push([r.memberCode, r.name, r.phone, r.category, r.listingType, st, r.district, r.address, r.gps, m, r.desc, formatJoinTime(r.timestamp)]);
+ rows.push([r.memberCode, r.name, r.phone, r.category, r.listingType, st, r.district, r.address, r.gps, m, p, r.desc, formatJoinTime(r.timestamp)]);
  });
  downloadCsv("Barak_Bazar_Full_Report.csv", rows);
  showToast("📥 Records CSV ডাউনলোড হয়েছে!");
@@ -2136,6 +2239,28 @@
  if (f) handleModalBannerFile(f);
  });
  document.getElementById("fBannerFile").addEventListener("change", e => handleModalBannerFile(e.target.files[0]));
+
+ // Profile Photo Drag & Drop / File Select / Remove
+ const pdz = document.getElementById("modalProfileDropZone");
+ pdz.addEventListener("click", () => document.getElementById("fProfilePhotoFile").click());
+ ["dragenter", "dragover"].forEach(ev => pdz.addEventListener(ev, e => { e.preventDefault(); pdz.classList.add("drag-over"); }));
+ ["dragleave", "drop"].forEach(ev => pdz.addEventListener(ev, e => { e.preventDefault(); pdz.classList.remove("drag-over"); }));
+ pdz.addEventListener("drop", e => {
+ const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+ if (f) handleModalProfileFile(f);
+ });
+ document.getElementById("fProfilePhotoFile").addEventListener("change", e => handleModalProfileFile(e.target.files[0]));
+ document.getElementById("btnRemoveAdminProfilePhoto").addEventListener("click", () => {
+ modalUploadedProfilePhoto = "";
+ removeExistingProfilePhoto = true;
+ document.getElementById("fProfilePhotoFile").value = "";
+ const pp = document.getElementById("modalProfilePreview");
+ pp.src = "";
+ pp.style.display = "none";
+ document.getElementById("btnRemoveAdminProfilePhoto").style.display = "none";
+ document.getElementById("modalProfileUploadStatus").textContent = "ছবি মুছে ফেলা হয়েছে (সেভ করলে আপডেট হবে)।";
+ syncModalFields();
+ });
 
  // GPS Capture inside modal
  document.getElementById("btnCaptureGps").addEventListener("click", () => {

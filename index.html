@@ -1,1036 +1,1158 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Barak Bazar — Hailakandi • Sribhumi • Cachar</title>
-  <meta name="description" content="Barak Bazar — Hailakandi, Sribhumi (Karimganj) ও Cachar (Silchar)-এর লোকাল ডিজিটাল ডিরেক্টরি। দোকান, ডাক্তার, ফার্মেসি, হাসপাতাল, স্কুল, গাড়ি বুকিং, মেকানিক ও জরুরি সেবা এক জায়গায়।" />
-  <meta name="keywords" content="Barak Bazar, Barak Valley, Hailakandi, Sribhumi, Karimganj, Cachar, Silchar, shop, doctor, pharmacy, hospital, school, car booking, mechanic, emergency" />
-  <meta property="og:title" content="Barak Bazar — Hailakandi • Sribhumi • Cachar" />
-  <meta property="og:description" content="বরাক উপত্যকার সব দোকান, ডাক্তার, ফার্মেসি, হাসপাতাল, স্কুল, গাড়ি বুকিং, মেকানিক ও জরুরি সেবা এখন হাতের মুঠোয়।" />
-  <meta property="og:image" content="https://barakbazar.github.io/barak-bazar/png%20512.png" />
-  <meta property="og:url" content="https://barakbazar.github.io/barak-bazar/" />
-  <meta property="og:type" content="website" />
-  <link rel="icon" type="image/png" href="png%20192.png" />
-  <meta name="theme-color" content="#0b6e56" />
-  <link rel="manifest" href="manifest.json" />
-  <style>
-    :root{--primary:#0b6e56;--primary-dark:#074d3c;--primary-light:#e6f4f0;--accent:#f59e0b;--accent-dark:#d97706;--lining:#ea580c;--danger:#dc2626;--bg:#f1f5f4;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;}
-    *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;}
-    html,body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;}
-    body{background:var(--bg);color:var(--text);padding-bottom:84px;}
-    .header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:100;box-shadow:0 3px 10px rgba(7,77,60,.22);width:100%;max-width:100%;}
-    .brand-wrap{display:flex;align-items:center;gap:8px;}
-    .brand-logo{width:38px;height:38px;background:#ffffff;border:1.5px solid rgba(255,255,255,.45);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:2px;flex-shrink:0;}
-    .brand-logo img{width:100%;height:100%;object-fit:contain;display:block;border-radius:7px;}
-    .brand h1{font-size:17px;font-weight:800;} .brand p{font-size:10px;opacity:.9;}
-    .header-btns{display:flex;gap:5px;flex-wrap:wrap;}
-    .join-btn,.lining-btn,.adv-btn,.vid-btn{border:none;padding:6px 10px;border-radius:18px;font-weight:800;font-size:11px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.15);}
-    .join-btn{background:#fff;color:var(--primary-dark);} .lining-btn{background:var(--lining);color:#fff;} .adv-btn{background:var(--accent);color:#1e1b08;} .vid-btn{background:#e11d48;color:#fff;}
-    .lining-ad-wrapper{background:#fffbeb;border-bottom:1.5px solid #fcd34d;display:flex;align-items:stretch;overflow:hidden;width:100%;max-width:100%;}
-    .lining-badge{background:#d97706;color:#fff;padding:6px 9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;line-height:1.2;text-align:center;flex-shrink:0;z-index:2;}
-    .lining-lines-col{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;}
-    .lining-row{height:31px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;font-size:12.5px;font-weight:700;}
-    .lining-row.row-1{background:#fffbeb;color:#78350f;border-bottom:1px dashed #fcd34d;} .lining-row.row-2{background:#fef3c7;color:#9a3412;}
-    .lining-track{display:inline-block;padding-left:100%;cursor:pointer;}
-    .lining-track.track-1{animation:liningScroll 26s linear infinite;} .lining-track.track-2{animation:liningScroll 31s linear infinite;}
-    .lining-track:hover{animation-play-state:paused;}
-    @keyframes liningScroll{0%{transform:translateX(0);}100%{transform:translateX(-100%);}}
-    .lining-post-mini{background:var(--lining);color:#fff;border:none;padding:6px 10px;font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0;z-index:2;}
-    .bb-full-banner{width:100%;max-width:100%;overflow:hidden;background:linear-gradient(125deg,#052e24 0%,#0b6e56 48%,#0f766e 78%,#b45309 100%);color:#fff;padding:18px 16px;border-bottom:3px solid #f59e0b;box-shadow:0 6px 20px rgba(7,77,60,.22);}
-    .bb-banner-inner{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
-    @media(min-width:720px){.bb-banner-inner{flex-direction:row;align-items:center;justify-content:space-between;}}
-    .bb-banner-left{max-width:650px;min-width:0;}
-    .bb-launch-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
-    .bb-tag-gold{background:#f59e0b;color:#1e1b08;font-size:11px;font-weight:900;padding:4px 10px;border-radius:20px;}
-    .bb-tag-glass{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;}
-    .bb-full-banner h2{font-size:19px;font-weight:900;line-height:1.3;margin-bottom:6px;} .bb-full-banner h2 span{color:#fde68a;}
-    .bb-offer-highlight{background:rgba(0,0,0,.26);border-left:4px solid #fbbf24;padding:8px 12px;border-radius:8px;font-size:12.5px;line-height:1.45;color:#fef3c7;font-weight:700;}
-    .bb-banner-right{display:flex;flex-direction:column;gap:7px;flex-shrink:0;}
-    .bb-banner-right button{border:none;padding:9px 14px;border-radius:11px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;}
-    .bb-banner-pair{display:flex;gap:7px;} .bb-banner-pair button{flex:1;padding:9px 10px;}
-    .bb-cta-free-join{background:#fff;color:#064e3b;} .bb-cta-free-lining{background:#ea580c;color:#fff;} .bb-cta-free-ad{background:#f59e0b;color:#1e1b08;} .bb-cta-free-vid{background:#e11d48;color:#fff;} .bb-cta-install{background:#10b981;color:#fff;border:1px solid rgba(255,255,255,.35)!important;} .bb-cta-share{background:#16a34a;color:#fff;border:1px solid rgba(255,255,255,.35)!important;}
-    .container{max-width:980px;width:100%;margin:0 auto;padding:13px;overflow-x:hidden;}
-    .media-ad-card{background:var(--card);border:1.5px solid #cbd5e1;border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:0 3px 10px rgba(0,0,0,.05);}
-    .media-ad-card.video-card{border-color:#fda4af;}
-    .media-ad-head{background:#f8fafc;padding:7px 12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--muted);}
-    .media-ad-head>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-    .media-ad-card.video-card .media-ad-head{background:#fff1f2;color:#9f1239;border-bottom-color:#fecdd3;}
-    .media-ad-head-right{display:flex;align-items:center;gap:6px;flex-shrink:0;}
-    .media-count-pill{background:#e2e8f0;color:#1e293b;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:800;}
-    .media-ad-head button{background:var(--primary-light);color:var(--primary-dark);border:1px solid #cce7df;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;}
-    .media-ad-card.video-card .media-ad-head button{background:#ffe4e6;color:#9f1239;border-color:#fecdd3;}
-    .media-ad-body{width:100%;height:190px;overflow:hidden;background:linear-gradient(135deg,#064e3b 0%,#0f766e 55%,#b45309 100%);color:#fff;display:flex;align-items:center;justify-content:center;}
-    @media(min-width:640px){.media-ad-body{height:240px;}}
-    .media-ad-card.video-card .media-ad-body{height:225px;}
-    .media-ad-body img{width:100%;height:100%;object-fit:contain;display:block;}
-    .media-ad-body video,.media-ad-body iframe{width:100%;height:100%;border:none;display:block;background:#000;}
-    .media-fallback-card{width:100%;height:100%;padding:16px;text-align:center;background:linear-gradient(135deg,#064e3b 0%,#0f766e 58%,#b45309 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
-    .media-fallback-card.vid-promo{background:linear-gradient(135deg,#881337 0%,#be123c 55%,#ea580c 100%);}
-    .media-fallback-card h4{font-size:16px;font-weight:900;margin-bottom:5px;color:#fde68a;}
-    .media-fallback-card p{font-size:12px;opacity:.95;margin-bottom:10px;line-height:1.4;max-width:460px;}
-    .media-fallback-btn{background:#fff;color:#0f172a;border:none;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;}
-    .media-ad-controls{background:#f8fafc;border-top:1px solid var(--border);padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
-    .media-ad-meta{min-width:0;flex:1;}
-    .media-ad-meta strong{display:block;font-size:13px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-    .media-ad-meta small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-    .media-nav-btns{display:flex;align-items:center;gap:6px;flex-shrink:0;}
-    .slide-btn{background:#fff;border:1px solid #cbd5e1;color:#0f172a;padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:800;cursor:pointer;}
-    .slide-call-link{text-decoration:none;background:#16a34a;color:#fff;padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:800;}
-    .emergency-card{background:#fef2f2;border:1.5px solid #fecaca;border-radius:16px;padding:12px;margin-bottom:14px;}
-    .emg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;}
-    .emg-head strong{font-size:13.5px;color:#991b1b;font-weight:800;} .emg-head span{font-size:11px;color:#b91c1c;font-weight:700;}
-    .emg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px;}
-    .emg-btn{background:#fff;border:1px solid #fca5a5;border-radius:11px;padding:8px 4px;text-align:center;text-decoration:none;color:#991b1b;display:block;min-width:0;}
-    .emg-btn:active{background:#fee2e2;} .emg-ico{font-size:16px;display:block;margin-bottom:2px;} .emg-num{font-size:13px;font-weight:900;color:var(--danger);display:block;} .emg-lbl{font-size:10px;font-weight:700;color:#7f1d1d;display:block;}
-    .emg-dropdown{width:100%;padding:10px 12px;border:1.5px solid #fca5a5;border-radius:11px;background:#fff;color:#7f1d1d;font-size:12.5px;font-weight:800;cursor:pointer;outline:none;}
-    .hero-card{background:linear-gradient(135deg,#0b6e56 0%,#095240 65%,#063b2e 100%);color:#fff;border-radius:18px;padding:16px;margin-bottom:14px;}
-    .hero-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
-    .hero-pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;}
-    .hero-card h2{font-size:17px;font-weight:800;line-height:1.35;margin-bottom:4px;} .hero-card p{font-size:12px;opacity:.9;line-height:1.45;margin-bottom:12px;}
-    .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(0,0,0,.18);border-radius:12px;padding:9px;text-align:center;}
-    .stat-num{font-size:15px;font-weight:800;color:#fde68a;display:block;} .stat-lbl{font-size:10.5px;opacity:.9;}
-    .search-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:16px;}
-    .search-row{display:flex;gap:8px;margin-bottom:10px;}
-    .search-row input{flex:1;min-width:0;padding:10px 12px;border:1.5px solid var(--border);border-radius:11px;font-size:13.5px;background:#f8fafc;outline:none;}
-    .search-row select{padding:10px;border:1.5px solid var(--border);border-radius:11px;font-size:13px;background:#f8fafc;font-weight:700;flex-shrink:0;}
-    .quick-tags{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;} .quick-tags::-webkit-scrollbar{display:none;}
-    .tag-chip{background:var(--primary-light);color:var(--primary-dark);border:1px solid #cce7df;border-radius:20px;padding:5px 11px;font-size:11.5px;font-weight:700;white-space:nowrap;cursor:pointer;}
-    .near-me-bar{margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
-    .near-btn{background:#0284c7;color:#fff;border:none;padding:8px 11px;border-radius:10px;font-size:11.5px;font-weight:800;cursor:pointer;}
-    .near-btn.active{background:#047857;}
-    .mob-status-btn{background:#7c3aed;color:#fff;border:none;padding:8px 11px;border-radius:10px;font-size:11.5px;font-weight:800;cursor:pointer;}
-    .emg-req-btn{background:#dc2626;color:#fff;border:none;padding:8px 11px;border-radius:10px;font-size:11.5px;font-weight:800;cursor:pointer;}
-    .near-reset-btn{background:#e2e8f0;color:#334155;border:none;padding:7px 10px;border-radius:9px;font-size:11.5px;font-weight:700;cursor:pointer;display:none;}
-    .near-status{width:100%;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px;}
-    .sec-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;}
-    .sec-head h3{font-size:15px;font-weight:800;} .sec-head span{font-size:12px;font-weight:700;color:var(--primary);}
-    .cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px;}
-    @media(min-width:640px){.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
-    .cat-card{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:11px;display:flex;align-items:center;gap:10px;cursor:pointer;min-width:0;}
-    .cat-card.active{background:var(--primary);color:#fff;border-color:var(--primary);}
-    .cat-ico-box{width:38px;height:38px;border-radius:10px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
-    .cat-card.active .cat-ico-box{background:rgba(255,255,255,.2);}
-    .cat-info{min-width:0;flex:1;} .cat-title{font-size:12.5px;font-weight:800;overflow-wrap:anywhere;}
-    .cat-sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-    .cat-card.active .cat-sub{color:rgba(255,255,255,.88);}
-    .dist-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px;}
-    .dist-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;}
-    .dist-card strong{display:block;font-size:13px;color:var(--primary-dark);} .dist-card small{font-size:11px;color:var(--muted);}
-    .ad-cta{background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);border:1px solid #fcd34d;border-radius:14px;padding:13px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
-    .ad-cta strong{display:block;font-size:13.5px;color:#92400e;} .ad-cta p{font-size:12px;color:#b45309;}
-    .cta-pair{display:flex;gap:6px;flex-wrap:wrap;}
-    .cta-pair button{border:none;padding:8px 11px;border-radius:10px;font-weight:800;font-size:11.5px;cursor:pointer;color:#fff;}
-    .cta-pair .btn-j{background:var(--primary);} .cta-pair .btn-l{background:var(--lining);} .cta-pair .btn-a{background:var(--accent-dark);} .cta-pair .btn-v{background:#e11d48;}
-    .cards-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:20px;}
-    @media(min-width:680px){.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
-    .listing-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04);min-width:0;overflow-wrap:anywhere;}
-    .listing-card.is-ad{border:1.5px solid #fcd34d;background:#fffdf5;} .listing-card.is-video{border:1.5px solid #fda4af;background:#fff1f2;} .listing-card.is-lining{border:1.5px solid #fdba74;background:#fff7ed;} .listing-card.is-customer{border:1.5px solid #c7d2fe;background:#f8fafc;}
-    .card-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;}
-    .card-badge{background:var(--primary-light);color:var(--primary-dark);font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:8px;}
-    .verified-tag{font-size:11px;font-weight:700;color:#15803d;background:#dcfce7;padding:3px 8px;border-radius:20px;}
-    .ad-tag{font-size:11px;font-weight:800;color:#92400e;background:#fef3c7;padding:3px 8px;border-radius:20px;}
-    .vid-tag{font-size:11px;font-weight:800;color:#9f1239;background:#ffe4e6;padding:3px 8px;border-radius:20px;}
-    .lining-tag{font-size:11px;font-weight:800;color:#9a3412;background:#ffedd5;padding:3px 8px;border-radius:20px;}
-    .pending-tag{font-size:11px;font-weight:800;color:#9a3412;background:#ffedd5;border:1px solid #fb923c;padding:3px 8px;border-radius:20px;}
-    .dist-badge{font-size:11px;font-weight:800;color:#0369a1;background:#e0f2fe;border:1px solid #bae6fd;padding:3px 8px;border-radius:20px;}
-    .st-avail{font-size:11px;font-weight:800;color:#166534;background:#dcfce7;border:1px solid #86efac;padding:3px 8px;border-radius:20px;}
-    .st-busy{font-size:11px;font-weight:800;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;padding:3px 8px;border-radius:20px;}
-    .st-offline{font-size:11px;font-weight:800;color:#475569;background:#e2e8f0;border:1px solid #cbd5e1;padding:3px 8px;border-radius:20px;}
-    .card-title{font-size:16.5px;font-weight:800;margin-bottom:4px;} .card-desc{font-size:13px;color:#475569;margin-bottom:6px;line-height:1.4;} .card-loc{font-size:12.5px;color:var(--muted);margin-bottom:11px;word-break:break-word;}
-    .card-actions{display:flex;gap:8px;}
-    .btn-action{flex:1;text-align:center;text-decoration:none;padding:9px 8px;border-radius:10px;font-size:12.5px;font-weight:800;color:#fff;}
-    .btn-call{background:#1d6fa5;} .btn-wa{background:#16a34a;} .btn-map{background:#f59e0b;}
-    .info-footer{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px;}
-    .info-footer h4{font-size:14px;font-weight:800;color:var(--primary-dark);margin-bottom:10px;}
-    .steps-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px;text-align:center;}
-    .step-box{background:#f8fafc;border-radius:10px;padding:9px 6px;border:1px solid var(--border);}
-    .step-box span{font-size:18px;display:block;margin-bottom:3px;} .step-box p{font-size:11px;font-weight:700;color:#334155;}
-    .share-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-    .share-bar p{font-size:12px;color:var(--muted);} .share-btn{background:#16a34a;color:#fff;border:none;padding:8px 13px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
-    .founder-card{margin-top:14px;background:linear-gradient(135deg,#f0fdf4 0%,#e6f4f0 100%);border:1px solid #bbf7d0;border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
-    .founder-info small{display:block;font-size:11px;font-weight:800;color:var(--primary);} .founder-info strong{display:block;font-size:15.5px;font-weight:800;margin:2px 0;} .founder-info span{font-size:13px;font-weight:700;color:#334155;}
-    .founder-actions{display:flex;gap:7px;} .founder-actions a{text-decoration:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;color:#fff;}
-    .app-copyright{margin-top:14px;padding-top:12px;border-top:1px dashed #cbd5e1;text-align:center;font-size:12px;color:var(--muted);font-weight:600;}
-    .bottom-nav{position:fixed;bottom:0;left:0;right:0;width:100%;max-width:100%;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:7px 4px;z-index:100;}
-    .nav-item{background:none;border:none;color:var(--muted);font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;}
-    .nav-item.active{color:var(--primary);} .nav-item .ico{font-size:17px;}
-    .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.62);z-index:200;align-items:center;justify-content:center;padding:14px;}
-    .modal-backdrop.open{display:flex;}
-    .modal{background:#fff;width:100%;max-width:460px;border-radius:18px;padding:18px;max-height:90vh;overflow-y:auto;}
-    .modal h3{font-size:16.5px;color:var(--primary-dark);margin-bottom:8px;}
-    .free-offer-pill{background:#fef3c7;border:1px solid #fcd34d;color:#92400e;font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:9px;margin-bottom:10px;text-align:center;}
-    .mode-switch{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#f1f5f9;padding:4px;border-radius:11px;margin-bottom:12px;}
-    .mode-switch.three-col{grid-template-columns:repeat(3,1fr);}
-    .mode-tab{border:none;background:transparent;padding:7px 3px;border-radius:8px;font-size:11px;font-weight:800;color:var(--muted);cursor:pointer;}
-    .mode-tab.active{background:#fff;color:var(--primary-dark);box-shadow:0 1px 4px rgba(0,0,0,.1);}
-    .thana-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
-    .thana-item{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;}
-    .thana-item strong{display:block;font-size:13px;} .thana-item small{display:block;font-size:11.5px;color:var(--muted);}
-    .thana-call-btn{background:#16a34a;color:#fff;text-decoration:none;padding:7px 12px;border-radius:9px;font-size:12px;font-weight:800;white-space:nowrap;}
-    .thana-note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:11.5px;padding:8px 10px;border-radius:10px;margin-bottom:10px;line-height:1.4;}
-    .form-group{margin-bottom:10px;}
-    .form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:#334155;}
-    .form-group input,.form-group select,.form-group textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:10px;font-size:14px;}
-    .gps-row{display:flex;gap:8px;} .gps-row input{min-width:0;flex:1;}
-    .gps-btn{background:#0ea5e9;color:#fff;border:none;padding:9px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
-    .banner-drop-zone{border:2px dashed #f59e0b;background:#fffbeb;border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s;}
-    .banner-drop-zone.drag-over{background:#fef3c7;border-color:#d97706;}
-    .banner-drop-zone strong{display:block;font-size:13px;color:#92400e;margin-bottom:3px;}
-    .banner-drop-zone small{display:block;font-size:11px;color:#b45309;}
-    .banner-preview-img{width:100%;max-height:150px;object-fit:contain;background:#f8fafc;border-radius:9px;margin-top:8px;display:none;border:1px solid #fcd34d;}
-    .banner-upload-status{font-size:11.5px;font-weight:700;color:#047857;margin-top:6px;}
-    .fixed-gps-warning{background:#fffbeb;border:1.5px solid #f59e0b;border-radius:10px;padding:10px 11px;margin-bottom:8px;}
-    .fixed-gps-warning p{font-size:12px;color:#92400e;font-weight:800;line-height:1.4;margin-bottom:7px;}
-    .fixed-gps-check{display:flex!important;align-items:center;gap:8px;margin-bottom:0!important;font-size:12.5px!important;color:#78350f!important;cursor:pointer;}
-    .fixed-gps-check input{width:17px!important;height:17px;flex-shrink:0;cursor:pointer;}
-    .privacy-note-box{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;font-size:12px;font-weight:700;padding:8px 10px;border-radius:10px;margin-bottom:10px;line-height:1.4;display:none;}
-    .approval-note-box{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;font-size:12px;font-weight:700;padding:8px 10px;border-radius:10px;margin-bottom:10px;line-height:1.4;display:none;}
-    .success-box{background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;padding:18px 14px;text-align:center;margin-bottom:12px;}
-    .success-box.is-pending{background:#fff7ed;border-color:#fb923c;}
-    .success-box .s-ico{font-size:36px;display:block;margin-bottom:6px;} .success-box h4{font-size:16px;color:#166534;font-weight:900;margin-bottom:6px;} .success-box.is-pending h4{color:#9a3412;} .success-box p{font-size:13px;color:#15803d;line-height:1.45;margin-bottom:10px;} .success-box.is-pending p{color:#9a3412;}
-    .code-display{display:inline-block;background:#fff;border:2px dashed #16a34a;color:#064e3b;font-size:26px;font-weight:900;letter-spacing:6px;padding:6px 18px;border-radius:12px;margin-bottom:10px;}
-    .modal-footer{display:flex;gap:8px;margin-top:14px;}
-    .btn-submit{flex:1;background:#16a34a;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:800;cursor:pointer;font-size:13.5px;}
-    .btn-cancel{background:#e2e8f0;color:#334155;border:none;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer;}
-    .status-msg{background:#fff;border:1px dashed #cbd5e1;border-radius:14px;text-align:center;padding:24px 16px;color:var(--muted);font-size:13.5px;grid-column:1/-1;}
-  </style>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Barak Bazar — Hailakandi • Sribhumi • Cachar</title>
+ <meta name="description" content="Barak Bazar — Hailakandi, Sribhumi (Karimganj) ও Cachar (Silchar)-এর লোকাল ডিজিটাল ডিরেক্টরি। দোকান, ডাক্তার, ফার্মেসি, হাসপাতাল, স্কুল, গাড়ি বুকিং, মেকানিক ও জরুরি সেবা এক জায়গায়।" />
+ <meta name="keywords" content="Barak Bazar, Barak Valley, Hailakandi, Sribhumi, Karimganj, Cachar, Silchar, shop, doctor, pharmacy, hospital, school, car booking, mechanic, emergency" />
+ <meta property="og:title" content="Barak Bazar — Hailakandi • Sribhumi • Cachar" />
+ <meta property="og:description" content="বরাক উপত্যকার সব দোকান, ডাক্তার, ফার্মেসি, হাসপাতাল, স্কুল, গাড়ি বুকিং, মেকানিক ও জরুরি সেবা এখন হাতের মুঠোয়।" />
+ <meta property="og:image" content="https://barakbazar.github.io/barak-bazar/png%20512.png" />
+ <meta property="og:url" content="https://barakbazar.github.io/barak-bazar/" />
+ <meta property="og:type" content="website" />
+ <link rel="icon" type="image/png" href="png%20192.png" />
+ <meta name="theme-color" content="#0b6e56" />
+ <link rel="manifest" href="manifest.json" />
+ <style>
+ :root{--primary:#0b6e56;--primary-dark:#074d3c;--primary-light:#e6f4f0;--accent:#f59e0b;--accent-dark:#d97706;--lining:#ea580c;--danger:#dc2626;--bg:#f1f5f4;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;}
+ *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;}
+ html,body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;}
+ body{background:var(--bg);color:var(--text);padding-bottom:84px;}
+ .header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:100;box-shadow:0 3px 10px rgba(7,77,60,.22);width:100%;max-width:100%;}
+ .brand-wrap{display:flex;align-items:center;gap:8px;}
+ .brand-logo{width:38px;height:38px;background:#ffffff;border:1.5px solid rgba(255,255,255,.45);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:2px;flex-shrink:0;}
+ .brand-logo img{width:100%;height:100%;object-fit:contain;display:block;border-radius:7px;}
+ .brand h1{font-size:17px;font-weight:800;} .brand p{font-size:10px;opacity:.9;}
+ .header-btns{display:flex;gap:5px;flex-wrap:wrap;}
+ .join-btn,.lining-btn,.adv-btn,.vid-btn{border:none;padding:6px 10px;border-radius:18px;font-weight:800;font-size:11px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+ .join-btn{background:#fff;color:var(--primary-dark);} .lining-btn{background:var(--lining);color:#fff;} .adv-btn{background:var(--accent);color:#1e1b08;} .vid-btn{background:#e11d48;color:#fff;}
+ .lining-ad-wrapper{background:#fffbeb;border-bottom:1.5px solid #fcd34d;display:flex;align-items:stretch;overflow:hidden;width:100%;max-width:100%;}
+ .lining-badge{background:#d97706;color:#fff;padding:6px 9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;line-height:1.2;text-align:center;flex-shrink:0;z-index:2;}
+ .lining-lines-col{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;}
+ .lining-row{height:31px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;font-size:12.5px;font-weight:700;}
+ .lining-row.row-1{background:#fffbeb;color:#78350f;border-bottom:1px dashed #fcd34d;} .lining-row.row-2{background:#fef3c7;color:#9a3412;}
+ .lining-track{display:inline-block;padding-left:100%;cursor:pointer;}
+ .lining-track.track-1{animation:liningScroll 26s linear infinite;} .lining-track.track-2{animation:liningScroll 31s linear infinite;}
+ .lining-track:hover{animation-play-state:paused;}
+ @keyframes liningScroll{0%{transform:translateX(0);}100%{transform:translateX(-100%);}}
+ .lining-post-mini{background:var(--lining);color:#fff;border:none;padding:6px 10px;font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0;z-index:2;}
+ .bb-full-banner{width:100%;max-width:100%;overflow:hidden;background:linear-gradient(125deg,#052e24 0%,#0b6e56 48%,#0f766e 78%,#b45309 100%);color:#fff;padding:18px 16px;border-bottom:3px solid #f59e0b;box-shadow:0 6px 20px rgba(7,77,60,.22);}
+ .bb-banner-inner{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
+ @media(min-width:720px){.bb-banner-inner{flex-direction:row;align-items:center;justify-content:space-between;}}
+ .bb-banner-left{max-width:650px;min-width:0;}
+ .bb-launch-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+ .bb-tag-gold{background:#f59e0b;color:#1e1b08;font-size:11px;font-weight:900;padding:4px 10px;border-radius:20px;}
+ .bb-tag-glass{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;}
+ .bb-full-banner h2{font-size:19px;font-weight:900;line-height:1.3;margin-bottom:6px;} .bb-full-banner h2 span{color:#fde68a;}
+ .bb-offer-highlight{background:rgba(0,0,0,.26);border-left:4px solid #fbbf24;padding:8px 12px;border-radius:8px;font-size:12.5px;line-height:1.45;color:#fef3c7;font-weight:700;}
+ .bb-banner-right{display:flex;flex-direction:column;gap:7px;flex-shrink:0;}
+ .bb-banner-right button{border:none;padding:9px 14px;border-radius:11px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;}
+ .bb-banner-pair{display:flex;gap:7px;} .bb-banner-pair button{flex:1;padding:9px 10px;}
+ .bb-cta-free-join{background:#fff;color:#064e3b;} .bb-cta-free-lining{background:#ea580c;color:#fff;} .bb-cta-free-ad{background:#f59e0b;color:#1e1b08;} .bb-cta-free-vid{background:#e11d48;color:#fff;} .bb-cta-install{background:#10b981;color:#fff;border:1px solid rgba(255,255,255,.35)!important;} .bb-cta-share{background:#16a34a;color:#fff;border:1px solid rgba(255,255,255,.35)!important;}
+ .container{max-width:980px;width:100%;margin:0 auto;padding:13px;overflow-x:hidden;}
+ .media-ad-card{background:var(--card);border:1.5px solid #cbd5e1;border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:0 3px 10px rgba(0,0,0,.05);}
+ .media-ad-card.video-card{border-color:#fda4af;}
+ .media-ad-head{background:#f8fafc;padding:7px 12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--muted);}
+ .media-ad-head>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+ .media-ad-card.video-card .media-ad-head{background:#fff1f2;color:#9f1239;border-bottom-color:#fecdd3;}
+ .media-ad-head-right{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+ .media-count-pill{background:#e2e8f0;color:#1e293b;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:800;}
+ .media-ad-head button{background:var(--primary-light);color:var(--primary-dark);border:1px solid #cce7df;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;}
+ .media-ad-card.video-card .media-ad-head button{background:#ffe4e6;color:#9f1239;border-color:#fecdd3;}
+ .media-ad-body{width:100%;height:190px;overflow:hidden;background:linear-gradient(135deg,#064e3b 0%,#0f766e 55%,#b45309 100%);color:#fff;display:flex;align-items:center;justify-content:center;}
+ @media(min-width:640px){.media-ad-body{height:240px;}}
+ .media-ad-card.video-card .media-ad-body{height:225px;}
+ .media-ad-body img{width:100%;height:100%;object-fit:contain;display:block;}
+ .media-ad-body video,.media-ad-body iframe{width:100%;height:100%;border:none;display:block;background:#000;}
+ .media-fallback-card{width:100%;height:100%;padding:16px;text-align:center;background:linear-gradient(135deg,#064e3b 0%,#0f766e 58%,#b45309 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
+ .media-fallback-card.vid-promo{background:linear-gradient(135deg,#881337 0%,#be123c 55%,#ea580c 100%);}
+ .media-fallback-card h4{font-size:16px;font-weight:900;margin-bottom:5px;color:#fde68a;}
+ .media-fallback-card p{font-size:12px;opacity:.95;margin-bottom:10px;line-height:1.4;max-width:460px;}
+ .media-fallback-btn{background:#fff;color:#0f172a;border:none;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;}
+ .media-ad-controls{background:#f8fafc;border-top:1px solid var(--border);padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+ .media-ad-meta{min-width:0;flex:1;}
+ .media-ad-meta strong{display:block;font-size:13px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+ .media-ad-meta small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+ .media-nav-btns{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+ .slide-btn{background:#fff;border:1px solid #cbd5e1;color:#0f172a;padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:800;cursor:pointer;}
+ .slide-call-link{text-decoration:none;background:#16a34a;color:#fff;padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:800;}
+ .emergency-card{background:#fef2f2;border:1.5px solid #fecaca;border-radius:16px;padding:12px;margin-bottom:14px;}
+ .emg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;}
+ .emg-head strong{font-size:13.5px;color:#991b1b;font-weight:800;} .emg-head span{font-size:11px;color:#b91c1c;font-weight:700;}
+ .emg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px;}
+ .emg-btn{background:#fff;border:1px solid #fca5a5;border-radius:11px;padding:8px 4px;text-align:center;text-decoration:none;color:#991b1b;display:block;min-width:0;}
+ .emg-btn:active{background:#fee2e2;} .emg-ico{font-size:16px;display:block;margin-bottom:2px;} .emg-num{font-size:13px;font-weight:900;color:var(--danger);display:block;} .emg-lbl{font-size:10px;font-weight:700;color:#7f1d1d;display:block;}
+ .emg-dropdown{width:100%;padding:10px 12px;border:1.5px solid #fca5a5;border-radius:11px;background:#fff;color:#7f1d1d;font-size:12.5px;font-weight:800;cursor:pointer;outline:none;}
+ .hero-card{background:linear-gradient(135deg,#0b6e56 0%,#095240 65%,#063b2e 100%);color:#fff;border-radius:18px;padding:16px;margin-bottom:14px;}
+ .hero-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+ .hero-pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;}
+ .hero-card h2{font-size:17px;font-weight:800;line-height:1.35;margin-bottom:4px;} .hero-card p{font-size:12px;opacity:.9;line-height:1.45;margin-bottom:12px;}
+ .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(0,0,0,.18);border-radius:12px;padding:9px;text-align:center;}
+ .stat-num{font-size:15px;font-weight:800;color:#fde68a;display:block;} .stat-lbl{font-size:10.5px;opacity:.9;}
+ .search-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:16px;}
+ .search-row{display:flex;gap:8px;margin-bottom:10px;}
+ .search-row input{flex:1;min-width:0;padding:10px 12px;border:1.5px solid var(--border);border-radius:11px;font-size:13.5px;background:#f8fafc;outline:none;}
+ .search-row select{padding:10px;border:1.5px solid var(--border);border-radius:11px;font-size:13px;background:#f8fafc;font-weight:700;flex-shrink:0;}
+ .quick-tags{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;} .quick-tags::-webkit-scrollbar{display:none;}
+ .tag-chip{background:var(--primary-light);color:var(--primary-dark);border:1px solid #cce7df;border-radius:20px;padding:5px 11px;font-size:11.5px;font-weight:700;white-space:nowrap;cursor:pointer;}
+ .near-me-bar{margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+ .near-btn{background:#0284c7;color:#fff;border:none;padding:8px 11px;border-radius:10px;font-size:11.5px;font-weight:800;cursor:pointer;}
+ .near-btn.active{background:#047857;}
+ .mob-status-btn{background:#7c3aed;color:#fff;border:none;padding:8px 11px;border-radius:10px;font-size:11.5px;font-weight:800;cursor:pointer;}
+ .emg-req-btn{background:#dc2626;color:#fff;border:none;padding:8px 11px;border-radius:10px;font-size:11.5px;font-weight:800;cursor:pointer;}
+ .near-reset-btn{background:#e2e8f0;color:#334155;border:none;padding:7px 10px;border-radius:9px;font-size:11.5px;font-weight:700;cursor:pointer;display:none;}
+ .near-status{width:100%;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px;}
+ .sec-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;}
+ .sec-head h3{font-size:15px;font-weight:800;} .sec-head span{font-size:12px;font-weight:700;color:var(--primary);}
+ .cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px;}
+ @media(min-width:640px){.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+ .cat-card{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:11px;display:flex;align-items:center;gap:10px;cursor:pointer;min-width:0;}
+ .cat-card.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+ .cat-ico-box{width:38px;height:38px;border-radius:10px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+ .cat-card.active .cat-ico-box{background:rgba(255,255,255,.2);}
+ .cat-info{min-width:0;flex:1;} .cat-title{font-size:12.5px;font-weight:800;overflow-wrap:anywhere;}
+ .cat-sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+ .cat-card.active .cat-sub{color:rgba(255,255,255,.88);}
+ .dist-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px;}
+ .dist-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;}
+ .dist-card strong{display:block;font-size:13px;color:var(--primary-dark);} .dist-card small{font-size:11px;color:var(--muted);}
+ .ad-cta{background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);border:1px solid #fcd34d;border-radius:14px;padding:13px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+ .ad-cta strong{display:block;font-size:13.5px;color:#92400e;} .ad-cta p{font-size:12px;color:#b45309;}
+ .cta-pair{display:flex;gap:6px;flex-wrap:wrap;}
+ .cta-pair button{border:none;padding:8px 11px;border-radius:10px;font-weight:800;font-size:11.5px;cursor:pointer;color:#fff;}
+ .cta-pair .btn-j{background:var(--primary);} .cta-pair .btn-l{background:var(--lining);} .cta-pair .btn-a{background:var(--accent-dark);} .cta-pair .btn-v{background:#e11d48;}
+ .cards-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:20px;}
+ @media(min-width:680px){.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+ .listing-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04);min-width:0;overflow-wrap:anywhere;}
+ .listing-card.is-ad{border:1.5px solid #fcd34d;background:#fffdf5;} .listing-card.is-video{border:1.5px solid #fda4af;background:#fff1f2;} .listing-card.is-lining{border:1.5px solid #fdba74;background:#fff7ed;} .listing-card.is-customer{border:1.5px solid #c7d2fe;background:#f8fafc;}
+ .card-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;}
+ .card-badge{background:var(--primary-light);color:var(--primary-dark);font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:8px;}
+ .verified-tag{font-size:11px;font-weight:700;color:#15803d;background:#dcfce7;padding:3px 8px;border-radius:20px;}
+ .ad-tag{font-size:11px;font-weight:800;color:#92400e;background:#fef3c7;padding:3px 8px;border-radius:20px;}
+ .vid-tag{font-size:11px;font-weight:800;color:#9f1239;background:#ffe4e6;padding:3px 8px;border-radius:20px;}
+ .lining-tag{font-size:11px;font-weight:800;color:#9a3412;background:#ffedd5;padding:3px 8px;border-radius:20px;}
+ .pending-tag{font-size:11px;font-weight:800;color:#9a3412;background:#ffedd5;border:1px solid #fb923c;padding:3px 8px;border-radius:20px;}
+ .dist-badge{font-size:11px;font-weight:800;color:#0369a1;background:#e0f2fe;border:1px solid #bae6fd;padding:3px 8px;border-radius:20px;}
+ .st-avail{font-size:11px;font-weight:800;color:#166534;background:#dcfce7;border:1px solid #86efac;padding:3px 8px;border-radius:20px;}
+ .st-busy{font-size:11px;font-weight:800;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;padding:3px 8px;border-radius:20px;}
+ .st-offline{font-size:11px;font-weight:800;color:#475569;background:#e2e8f0;border:1px solid #cbd5e1;padding:3px 8px;border-radius:20px;}
+ .card-photo{width:100%;height:175px;object-fit:cover;border-radius:11px;margin-bottom:9px;border:1px solid var(--border);background:#f8fafc;display:block;cursor:pointer;}
+ .profile-drop-zone{border:2px dashed #0b6e56;background:#f0fdf4;border-radius:12px;padding:12px 10px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s;}
+ .profile-drop-zone.drag-over{background:#dcfce7;border-color:#074d3c;}
+ .profile-drop-zone strong{display:block;font-size:12.5px;color:#065f46;margin-bottom:3px;}
+ .profile-drop-zone small{display:block;font-size:11px;color:#047857;}
+ .profile-preview-img{width:100%;max-height:145px;object-fit:contain;background:#f8fafc;border-radius:9px;margin-top:8px;display:none;border:1px solid #a7f3d0;}
+ .remove-photo-btn{margin-top:7px;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;padding:5px 11px;border-radius:8px;font-size:11.5px;font-weight:800;cursor:pointer;display:none;}
+ .lightbox-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.88);z-index:350;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:10px;}
+ .lightbox-backdrop.open{display:flex;}
+ .lightbox-backdrop img{max-width:95vw;max-height:78vh;object-fit:contain;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.45);background:#0f172a;}
+ .lightbox-caption{color:#f8fafc;font-size:13.5px;font-weight:800;text-align:center;max-width:90vw;}
+ .lightbox-close{background:#fff;color:#0f172a;border:none;padding:8px 18px;border-radius:20px;font-size:12.5px;font-weight:800;cursor:pointer;}
+ .card-title{font-size:16.5px;font-weight:800;margin-bottom:4px;} .card-desc{font-size:13px;color:#475569;margin-bottom:6px;line-height:1.4;} .card-loc{font-size:12.5px;color:var(--muted);margin-bottom:11px;word-break:break-word;}
+ .card-actions{display:flex;gap:8px;}
+ .btn-action{flex:1;text-align:center;text-decoration:none;padding:9px 8px;border-radius:10px;font-size:12.5px;font-weight:800;color:#fff;}
+ .btn-call{background:#1d6fa5;} .btn-wa{background:#16a34a;} .btn-map{background:#f59e0b;}
+ .info-footer{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px;}
+ .info-footer h4{font-size:14px;font-weight:800;color:var(--primary-dark);margin-bottom:10px;}
+ .steps-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px;text-align:center;}
+ .step-box{background:#f8fafc;border-radius:10px;padding:9px 6px;border:1px solid var(--border);}
+ .step-box span{font-size:18px;display:block;margin-bottom:3px;} .step-box p{font-size:11px;font-weight:700;color:#334155;}
+ .share-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+ .share-bar p{font-size:12px;color:var(--muted);} .share-btn{background:#16a34a;color:#fff;border:none;padding:8px 13px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
+ .founder-card{margin-top:14px;background:linear-gradient(135deg,#f0fdf4 0%,#e6f4f0 100%);border:1px solid #bbf7d0;border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+ .founder-info small{display:block;font-size:11px;font-weight:800;color:var(--primary);} .founder-info strong{display:block;font-size:15.5px;font-weight:800;margin:2px 0;} .founder-info span{font-size:13px;font-weight:700;color:#334155;}
+ .founder-actions{display:flex;gap:7px;} .founder-actions a{text-decoration:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;color:#fff;}
+ .app-copyright{margin-top:14px;padding-top:12px;border-top:1px dashed #cbd5e1;text-align:center;font-size:12px;color:var(--muted);font-weight:600;}
+ .bottom-nav{position:fixed;bottom:0;left:0;right:0;width:100%;max-width:100%;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:7px 4px;z-index:100;}
+ .nav-item{background:none;border:none;color:var(--muted);font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;}
+ .nav-item.active{color:var(--primary);} .nav-item .ico{font-size:17px;}
+ .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.62);z-index:200;align-items:center;justify-content:center;padding:14px;}
+ .modal-backdrop.open{display:flex;}
+ .modal{background:#fff;width:100%;max-width:460px;border-radius:18px;padding:18px;max-height:90vh;overflow-y:auto;}
+ .modal h3{font-size:16.5px;color:var(--primary-dark);margin-bottom:8px;}
+ .free-offer-pill{background:#fef3c7;border:1px solid #fcd34d;color:#92400e;font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:9px;margin-bottom:10px;text-align:center;}
+ .mode-switch{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#f1f5f9;padding:4px;border-radius:11px;margin-bottom:12px;}
+ .mode-switch.three-col{grid-template-columns:repeat(3,1fr);}
+ .mode-tab{border:none;background:transparent;padding:7px 3px;border-radius:8px;font-size:11px;font-weight:800;color:var(--muted);cursor:pointer;}
+ .mode-tab.active{background:#fff;color:var(--primary-dark);box-shadow:0 1px 4px rgba(0,0,0,.1);}
+ .thana-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+ .thana-item{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+ .thana-item strong{display:block;font-size:13px;} .thana-item small{display:block;font-size:11.5px;color:var(--muted);}
+ .thana-call-btn{background:#16a34a;color:#fff;text-decoration:none;padding:7px 12px;border-radius:9px;font-size:12px;font-weight:800;white-space:nowrap;}
+ .thana-note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:11.5px;padding:8px 10px;border-radius:10px;margin-bottom:10px;line-height:1.4;}
+ .form-group{margin-bottom:10px;}
+ .form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:#334155;}
+ .form-group input,.form-group select,.form-group textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:10px;font-size:14px;}
+ .gps-row{display:flex;gap:8px;} .gps-row input{min-width:0;flex:1;}
+ .gps-btn{background:#0ea5e9;color:#fff;border:none;padding:9px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
+ .banner-drop-zone{border:2px dashed #f59e0b;background:#fffbeb;border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s;}
+ .banner-drop-zone.drag-over{background:#fef3c7;border-color:#d97706;}
+ .banner-drop-zone strong{display:block;font-size:13px;color:#92400e;margin-bottom:3px;}
+ .banner-drop-zone small{display:block;font-size:11px;color:#b45309;}
+ .banner-preview-img{width:100%;max-height:150px;object-fit:contain;background:#f8fafc;border-radius:9px;margin-top:8px;display:none;border:1px solid #fcd34d;}
+ .banner-upload-status{font-size:11.5px;font-weight:700;color:#047857;margin-top:6px;}
+ .fixed-gps-warning{background:#fffbeb;border:1.5px solid #f59e0b;border-radius:10px;padding:10px 11px;margin-bottom:8px;}
+ .fixed-gps-warning p{font-size:12px;color:#92400e;font-weight:800;line-height:1.4;margin-bottom:7px;}
+ .fixed-gps-check{display:flex!important;align-items:center;gap:8px;margin-bottom:0!important;font-size:12.5px!important;color:#78350f!important;cursor:pointer;}
+ .fixed-gps-check input{width:17px!important;height:17px;flex-shrink:0;cursor:pointer;}
+ .privacy-note-box{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;font-size:12px;font-weight:700;padding:8px 10px;border-radius:10px;margin-bottom:10px;line-height:1.4;display:none;}
+ .approval-note-box{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;font-size:12px;font-weight:700;padding:8px 10px;border-radius:10px;margin-bottom:10px;line-height:1.4;display:none;}
+ .success-box{background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;padding:18px 14px;text-align:center;margin-bottom:12px;}
+ .success-box.is-pending{background:#fff7ed;border-color:#fb923c;}
+ .success-box .s-ico{font-size:36px;display:block;margin-bottom:6px;} .success-box h4{font-size:16px;color:#166534;font-weight:900;margin-bottom:6px;} .success-box.is-pending h4{color:#9a3412;} .success-box p{font-size:13px;color:#15803d;line-height:1.45;margin-bottom:10px;} .success-box.is-pending p{color:#9a3412;}
+ .code-display{display:inline-block;background:#fff;border:2px dashed #16a34a;color:#064e3b;font-size:26px;font-weight:900;letter-spacing:6px;padding:6px 18px;border-radius:12px;margin-bottom:10px;}
+ .modal-footer{display:flex;gap:8px;margin-top:14px;}
+ .btn-submit{flex:1;background:#16a34a;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:800;cursor:pointer;font-size:13.5px;}
+ .btn-cancel{background:#e2e8f0;color:#334155;border:none;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer;}
+ .status-msg{background:#fff;border:1px dashed #cbd5e1;border-radius:14px;text-align:center;padding:24px 16px;color:var(--muted);font-size:13.5px;grid-column:1/-1;}
+ </style>
 </head>
 <body>
 
-  <header class="header">
-    <div class="brand-wrap">
-      <div class="brand-logo"><img src="LOGO%20PNG.png" alt="Barak Bazar Logo" onerror="this.onerror=null;this.src='png%20192.png';" /></div>
-      <div class="brand"><h1>Barak Bazar</h1><p>Hailakandi • Sribhumi • Cachar</p></div>
-    </div>
-    <div class="header-btns">
-      <button class="join-btn" onclick="openModal('join')">+ Join</button>
-      <button class="lining-btn" onclick="openModal('lining')">⚡ Lining Ad</button>
-      <button class="adv-btn" onclick="openModal('banner')">🖼️ Banner Ad</button>
-      <button class="vid-btn" onclick="openModal('video')">🎬 Video Ad</button>
-    </div>
-  </header>
+ <header class="header">
+ <div class="brand-wrap">
+ <div class="brand-logo"><img src="LOGO%20PNG.png" alt="Barak Bazar Logo" onerror="this.onerror=null;this.src='png%20192.png';" /></div>
+ <div class="brand"><h1>Barak Bazar</h1><p>Hailakandi • Sribhumi • Cachar</p></div>
+ </div>
+ <div class="header-btns">
+ <button class="join-btn" onclick="openModal('join')">+ Join</button>
+ <button class="lining-btn" onclick="openModal('lining')">⚡ Lining Ad</button>
+ <button class="adv-btn" onclick="openModal('banner')">🖼️ Banner Ad</button>
+ <button class="vid-btn" onclick="openModal('video')">🎬 Video Ad</button>
+ </div>
+ </header>
 
-  <div class="lining-ad-wrapper">
-    <div class="lining-badge">📢<br/>LINING<br/>AD</div>
-    <div class="lining-lines-col">
-      <div class="lining-row row-1"><div class="lining-track track-1" id="liningAdLine1" onclick="openModal('lining')">🎉 শুভ উদ্বোধন ১লা জানুয়ারি! আগামী ১৫ই আগস্ট পর্যন্ত Barak Bazar-এ Joining, Lining Ad এবং Banner/Video Advertise Post-সহ সবকিছু ১০০% ফ্রি!</div></div>
-      <div class="lining-row row-2"><div class="lining-track track-2" id="liningAdLine2" onclick="openModal('lining')">⚡ আপনার দোকান, গাড়ি বুকিং, ডাক্তার, ফার্মেসি, হাসপাতাল, স্কুল বা কোচিং-এর চলমান লাইনিং অ্যাড ফ্রিতে চালাতে "+ Lining Ad দিন" বাটনে ক্লিক করুন!</div></div>
-    </div>
-    <button class="lining-post-mini" onclick="openModal('lining')">+ Lining<br/>Ad দিন</button>
-  </div>
+ <div class="lining-ad-wrapper">
+ <div class="lining-badge">📢<br/>LINING<br/>AD</div>
+ <div class="lining-lines-col">
+ <div class="lining-row row-1"><div class="lining-track track-1" id="liningAdLine1" onclick="openModal('lining')">🎉 শুভ উদ্বোধন ১লা জানুয়ারি! আগামী ১৫ই আগস্ট পর্যন্ত Barak Bazar-এ Joining, Lining Ad এবং Banner/Video Advertise Post-সহ সবকিছু ১০০% ফ্রি!</div></div>
+ <div class="lining-row row-2"><div class="lining-track track-2" id="liningAdLine2" onclick="openModal('lining')">⚡ আপনার দোকান, গাড়ি বুকিং, ডাক্তার, ফার্মেসি, হাসপাতাল, স্কুল বা কোচিং-এর চলমান লাইনিং অ্যাড ফ্রিতে চালাতে "+ Lining Ad দিন" বাটনে ক্লিক করুন!</div></div>
+ </div>
+ <button class="lining-post-mini" onclick="openModal('lining')">+ Lining<br/>Ad দিন</button>
+ </div>
 
-  <section class="bb-full-banner">
-    <div class="bb-banner-inner">
-      <div class="bb-banner-left">
-        <div class="bb-launch-tags">
-          <span class="bb-tag-gold">🚀 GRAND LAUNCH: 1 JANUARY</span>
-          <span class="bb-tag-glass">🎁 FREE TILL 15 AUGUST</span>
-          <span class="bb-tag-glass">📍 Hailakandi • Sribhumi • Cachar</span>
-        </div>
-        <h2>স্বাগতম <span>BARAK BAZAR</span>-এ — বরাক উপত্যকার নিজস্ব ডিজিটাল বাজার</h2>
-        <div class="bb-offer-highlight">✨ ১লা জানুয়ারি অ্যাপটির শুভ লঞ্চ উপলক্ষে আগামী ১৫ই আগস্ট পর্যন্ত ডিরেক্টরি Joining, ২-লাইনের Lining Ad, Banner Ad এবং Video Ad-সহ সব পরিষেবা সম্পূর্ণ ফ্রি!</div>
-      </div>
-      <div class="bb-banner-right">
-        <button class="bb-cta-free-join" onclick="openModal('join')">🤝 Free Auto Join (+ Join)</button>
-        <button class="bb-cta-free-lining" onclick="openModal('lining')">⚡ Free Lining Advertise</button>
-        <button class="bb-cta-free-ad" onclick="openModal('banner')">🖼️ Free Banner Ad</button>
-        <button class="bb-cta-free-vid" onclick="openModal('video')">🎬 Free Video Ad</button>
-        <div class="bb-banner-pair">
-          <button type="button" class="bb-cta-install" id="installAppBtn" onclick="triggerInstallApp()">📲 Install App</button>
-          <button type="button" class="bb-cta-share" onclick="shareApp()">📤 Share App</button>
-        </div>
-      </div>
-    </div>
-  </section>
+ <section class="bb-full-banner">
+ <div class="bb-banner-inner">
+ <div class="bb-banner-left">
+ <div class="bb-launch-tags">
+ <span class="bb-tag-gold">🚀 GRAND LAUNCH: 1 JANUARY</span>
+ <span class="bb-tag-glass">🎁 FREE TILL 15 AUGUST</span>
+ <span class="bb-tag-glass">📍 Hailakandi • Sribhumi • Cachar</span>
+ </div>
+ <h2>স্বাগতম <span>BARAK BAZAR</span>-এ — বরাক উপত্যকার নিজস্ব ডিজিটাল বাজার</h2>
+ <div class="bb-offer-highlight">✨ ১লা জানুয়ারি অ্যাপটির শুভ লঞ্চ উপলক্ষে আগামী ১৫ই আগস্ট পর্যন্ত ডিরেক্টরি Joining, ২-লাইনের Lining Ad, Banner Ad এবং Video Ad-সহ সব পরিষেবা সম্পূর্ণ ফ্রি!</div>
+ </div>
+ <div class="bb-banner-right">
+ <button class="bb-cta-free-join" onclick="openModal('join')">🤝 Free Auto Join (+ Join)</button>
+ <button class="bb-cta-free-lining" onclick="openModal('lining')">⚡ Free Lining Advertise</button>
+ <button class="bb-cta-free-ad" onclick="openModal('banner')">🖼️ Free Banner Ad</button>
+ <button class="bb-cta-free-vid" onclick="openModal('video')">🎬 Free Video Ad</button>
+ <div class="bb-banner-pair">
+ <button type="button" class="bb-cta-install" id="installAppBtn" onclick="triggerInstallApp()">📲 Install App</button>
+ <button type="button" class="bb-cta-share" onclick="shareApp()">📤 Share App</button>
+ </div>
+ </div>
+ </div>
+ </section>
 
-  <main class="container">
-    <section class="media-ad-card">
-      <div class="media-ad-head">
-        <span>🖼️ Featured Banner Ad (ব্যানার বিজ্ঞাপন)</span>
-        <div class="media-ad-head-right"><span class="media-count-pill" id="bannerSlideCounter">1 / 1</span><button onclick="openModal('banner')">+ Banner Ad দিন</button></div>
-      </div>
-      <div class="media-ad-body" id="bannerAdMediaBox"></div>
-      <div class="media-ad-controls" id="bannerAdControls">
-        <div class="media-ad-meta"><strong id="bannerSlideTitle">Demo Banner Ad</strong><small id="bannerSlideSub">Barak Bazar</small></div>
-        <div class="media-nav-btns">
-          <a class="slide-call-link" id="bannerSlideCall" href="tel:9101312193">📞 Call</a>
-          <button type="button" class="slide-btn" id="btnPrevBanner" onclick="changeBannerSlide(-1)">◀ আগের</button>
-          <button type="button" class="slide-btn" id="btnNextBanner" onclick="changeBannerSlide(1)">পরের ▶</button>
-        </div>
-      </div>
-    </section>
+ <main class="container">
+ <section class="media-ad-card">
+ <div class="media-ad-head">
+ <span>🖼️ Featured Banner Ad (ব্যানার বিজ্ঞাপন)</span>
+ <div class="media-ad-head-right"><span class="media-count-pill" id="bannerSlideCounter">1 / 1</span><button onclick="openModal('banner')">+ Banner Ad দিন</button></div>
+ </div>
+ <div class="media-ad-body" id="bannerAdMediaBox"></div>
+ <div class="media-ad-controls" id="bannerAdControls">
+ <div class="media-ad-meta"><strong id="bannerSlideTitle">Demo Banner Ad</strong><small id="bannerSlideSub">Barak Bazar</small></div>
+ <div class="media-nav-btns">
+ <a class="slide-call-link" id="bannerSlideCall" href="tel:9101312193">📞 Call</a>
+ <button type="button" class="slide-btn" id="btnPrevBanner" onclick="changeBannerSlide(-1)">◀ আগের</button>
+ <button type="button" class="slide-btn" id="btnNextBanner" onclick="changeBannerSlide(1)">পরের ▶</button>
+ </div>
+ </div>
+ </section>
 
-    <section class="media-ad-card video-card">
-      <div class="media-ad-head">
-        <span>🎬 Featured Video Ad (ভিডিও বিজ্ঞাপন)</span>
-        <div class="media-ad-head-right"><span class="media-count-pill" id="videoSlideCounter">0 / 0</span><button onclick="openModal('video')">+ Video Ad দিন</button></div>
-      </div>
-      <div class="media-ad-body" id="videoAdMediaBox"></div>
-      <div class="media-ad-controls" id="videoAdControls">
-        <div class="media-ad-meta"><strong id="videoSlideTitle">Barak Bazar • Video Ad</strong><small id="videoSlideSub">YouTube বা MP4 লিংক দিয়ে ফ্রি ভিডিও অ্যাড দিন</small></div>
-        <div class="media-nav-btns">
-          <a class="slide-call-link" id="videoSlideCall" href="tel:9101312193">📞 Call</a>
-          <button type="button" class="slide-btn" id="btnPrevVideo" onclick="changeVideoSlide(-1)">◀ আগের</button>
-          <button type="button" class="slide-btn" id="btnNextVideo" onclick="changeVideoSlide(1)">পরের ▶</button>
-        </div>
-      </div>
-    </section>
+ <section class="media-ad-card video-card">
+ <div class="media-ad-head">
+ <span>🎬 Featured Video Ad (ভিডিও বিজ্ঞাপন)</span>
+ <div class="media-ad-head-right"><span class="media-count-pill" id="videoSlideCounter">0 / 0</span><button onclick="openModal('video')">+ Video Ad দিন</button></div>
+ </div>
+ <div class="media-ad-body" id="videoAdMediaBox"></div>
+ <div class="media-ad-controls" id="videoAdControls">
+ <div class="media-ad-meta"><strong id="videoSlideTitle">Barak Bazar • Video Ad</strong><small id="videoSlideSub">YouTube বা MP4 লিংক দিয়ে ফ্রি ভিডিও অ্যাড দিন</small></div>
+ <div class="media-nav-btns">
+ <a class="slide-call-link" id="videoSlideCall" href="tel:9101312193">📞 Call</a>
+ <button type="button" class="slide-btn" id="btnPrevVideo" onclick="changeVideoSlide(-1)">◀ আগের</button>
+ <button type="button" class="slide-btn" id="btnNextVideo" onclick="changeVideoSlide(1)">পরের ▶</button>
+ </div>
+ </div>
+ </section>
 
-    <section class="emergency-card">
-      <div class="emg-head"><strong>🚨 Emergency Call</strong><span>১-ট্যাপে সরাসরি কল</span></div>
-      <div class="emg-grid">
-        <a class="emg-btn" href="tel:112"><span class="emg-ico">🚓</span><span class="emg-num">112</span><span class="emg-lbl">Police / Help</span></a>
-        <a class="emg-btn" href="tel:108"><span class="emg-ico">🚑</span><span class="emg-num">108</span><span class="emg-lbl">Ambulance</span></a>
-        <a class="emg-btn" href="tel:101"><span class="emg-ico">🚒</span><span class="emg-num">101</span><span class="emg-lbl">Fire Service</span></a>
-        <a class="emg-btn" href="tel:181"><span class="emg-ico">🆘</span><span class="emg-num">181</span><span class="emg-lbl">Women Help</span></a>
-      </div>
-      <select class="emg-dropdown" id="emergencyExtraSelect" onchange="handleEmergencyDropdown(this)">
-        <option value="">▼ থানা, হাসপাতাল, ডাক্তার, ফার্মেসি ও স্কুল বেছে নিন...</option>
-        <option value="THANA">🚓 থানা ও পুলিশ কন্ট্রোল (Hailakandi • Sribhumi • Cachar)</option>
-        <option value="HOSPITAL">🏥 সরকারি হাসপাতাল ও জরুরি কন্ট্রোল (৩ জেলা)</option>
-        <option value="DOCTOR">🩺 Doctor, Pharmacy &amp; Hospitals</option>
-        <option value="SCHOOL">🏫 Schools &amp; Coaching</option>
-      </select>
-    </section>
+ <section class="emergency-card">
+ <div class="emg-head"><strong>🚨 Emergency Call</strong><span>১-ট্যাপে সরাসরি কল</span></div>
+ <div class="emg-grid">
+ <a class="emg-btn" href="tel:112"><span class="emg-ico">🚓</span><span class="emg-num">112</span><span class="emg-lbl">Police / Help</span></a>
+ <a class="emg-btn" href="tel:108"><span class="emg-ico">🚑</span><span class="emg-num">108</span><span class="emg-lbl">Ambulance</span></a>
+ <a class="emg-btn" href="tel:101"><span class="emg-ico">🚒</span><span class="emg-num">101</span><span class="emg-lbl">Fire Service</span></a>
+ <a class="emg-btn" href="tel:181"><span class="emg-ico">🆘</span><span class="emg-num">181</span><span class="emg-lbl">Women Help</span></a>
+ </div>
+ <select class="emg-dropdown" id="emergencyExtraSelect" onchange="handleEmergencyDropdown(this)">
+ <option value="">▼ থানা, হাসপাতাল, ডাক্তার, ফার্মেসি ও স্কুল বেছে নিন...</option>
+ <option value="THANA">🚓 থানা ও পুলিশ কন্ট্রোল (Hailakandi • Sribhumi • Cachar)</option>
+ <option value="HOSPITAL">🏥 সরকারি হাসপাতাল ও জরুরি কন্ট্রোল (৩ জেলা)</option>
+ <option value="DOCTOR">🩺 Doctor, Pharmacy &amp; Hospitals</option>
+ <option value="SCHOOL">🏫 Schools &amp; Coaching</option>
+ </select>
+ </section>
 
-    <section class="hero-card">
-      <div class="hero-top"><span class="hero-pill">📍 Barak Valley Digital Directory</span><span class="hero-pill">⚡ Direct Auto Join</span></div>
-      <h2>বরাক উপত্যকার সব দোকান, ডাক্তার, ফার্মেসি, হাসপাতাল, স্কুল, গাড়ি ও সার্ভিস এখন হাতের মুঠোয়</h2>
-      <p>সরাসরি কল, হোয়াটসঅ্যাপ চ্যাট এবং নির্ভুল GPS ম্যাপ লোকেশনের মাধ্যমে আপনার এলাকার সেরা সেবা ও জরুরি সাহায্য খুঁজে নিন।</p>
-      <div class="hero-stats">
-        <div><span class="stat-num" id="totalStat">0</span><span class="stat-lbl">সক্রিয় তালিকা</span></div>
-        <div><span class="stat-num">৩ জেলা</span><span class="stat-lbl">হাইলাকান্দি • শ্রীভূমি • কাছাড়</span></div>
-        <div><span class="stat-num">৮ বিভাগ</span><span class="stat-lbl">Direct Auto Join</span></div>
-      </div>
-    </section>
+ <section class="hero-card">
+ <div class="hero-top"><span class="hero-pill">📍 Barak Valley Digital Directory</span><span class="hero-pill">⚡ Direct Auto Join</span></div>
+ <h2>বরাক উপত্যকার সব দোকান, ডাক্তার, ফার্মেসি, হাসপাতাল, স্কুল, গাড়ি ও সার্ভিস এখন হাতের মুঠোয়</h2>
+ <p>সরাসরি কল, হোয়াটসঅ্যাপ চ্যাট এবং নির্ভুল GPS ম্যাপ লোকেশনের মাধ্যমে আপনার এলাকার সেরা সেবা ও জরুরি সাহায্য খুঁজে নিন।</p>
+ <div class="hero-stats">
+ <div><span class="stat-num" id="totalStat">0</span><span class="stat-lbl">সক্রিয় তালিকা</span></div>
+ <div><span class="stat-num">৩ জেলা</span><span class="stat-lbl">হাইলাকান্দি • শ্রীভূমি • কাছাড়</span></div>
+ <div><span class="stat-num">৮ বিভাগ</span><span class="stat-lbl">Direct Auto Join</span></div>
+ </div>
+ </section>
 
-    <section class="search-box">
-      <div class="search-row">
-        <input type="text" id="searchInput" placeholder="খুঁজুন (দোকান, ডাক্তার, ফার্মেসি, হাসপাতাল, স্কুল, গাড়ি বুকিং, মেকানিক)..." oninput="renderListings()" />
-        <select id="districtFilter" onchange="renderListings()">
-          <option value="ALL">সব জেলা</option><option value="Hailakandi">Hailakandi</option><option value="Sribhumi">Sribhumi</option><option value="Cachar">Cachar</option>
-        </select>
-      </div>
-      <div class="quick-tags">
-        <span class="tag-chip" onclick="quickSearch('')">🔄 সব দেখুন</span>
-        <span class="tag-chip" onclick="selectCategory('Doctor, Pharmacy & Hospitals', document.querySelector('[data-cat=\'Doctor, Pharmacy & Hospitals\']'))">🩺 Doctor / Pharmacy</span>
-        <span class="tag-chip" onclick="selectCategory('Schools & Coaching', document.querySelector('[data-cat=\'Schools & Coaching\']'))">🏫 Schools &amp; Coaching</span>
-        <span class="tag-chip" onclick="selectCategory('Auto / Car Booking', document.querySelector('[data-cat=\'Auto / Car Booking\']'))">🚗 Car / Auto Booking</span>
-        <span class="tag-chip" onclick="selectCategory('Work & Mechanic', document.querySelector('[data-cat=\'Work & Mechanic\']'))">🛠️ Work / Mechanic</span>
-        <span class="tag-chip" onclick="selectCategory('Online Mart & Shop', document.querySelector('[data-cat=\'Online Mart & Shop\']'))">🛒 Mart &amp; Shop</span>
-        <span class="tag-chip" onclick="selectCategory('Customers', document.querySelector('[data-cat=\'Customers\']'))">👥 Customers</span>
-        <span class="tag-chip" onclick="quickSearch('Sayedbond')">📍 Sayedbond</span>
-      </div>
-      <div class="near-me-bar">
-        <button type="button" class="near-btn" id="nearMeBtn" onclick="enableNearMeSort()">📍 কাছের তালিকা (GPS)</button>
-        <button type="button" class="mob-status-btn" onclick="openMobileStatusModal()">🚗 ড্রাইভার/মেকানিক স্ট্যাটাস</button>
-        <button type="button" class="emg-req-btn" onclick="openEmergencyReqModal()">🚨 জরুরি গাড়ি/মেকানিক</button>
-        <button type="button" class="near-reset-btn" id="nearResetBtn" onclick="clearNearMeSort()">✕ GPS বন্ধ</button>
-        <span class="near-status" id="nearMeStatus">দূরত্ব অনুযায়ী (মিটার/কিমি) কাছের দোকান, গাড়ি বা মেকানিক দেখতে "কাছের তালিকা (GPS)" চাপুন।</span>
-      </div>
-    </section>
+ <section class="search-box">
+ <div class="search-row">
+ <input type="text" id="searchInput" placeholder="খুঁজুন (দোকান, ডাক্তার, ফার্মেসি, হাসপাতাল, স্কুল, গাড়ি বুকিং, মেকানিক)..." oninput="renderListings()" />
+ <select id="districtFilter" onchange="renderListings()">
+ <option value="ALL">সব জেলা</option><option value="Hailakandi">Hailakandi</option><option value="Sribhumi">Sribhumi</option><option value="Cachar">Cachar</option>
+ </select>
+ </div>
+ <div class="quick-tags">
+ <span class="tag-chip" onclick="quickSearch('')">🔄 সব দেখুন</span>
+ <span class="tag-chip" onclick="selectCategory('Doctor, Pharmacy & Hospitals', document.querySelector('[data-cat=\'Doctor, Pharmacy & Hospitals\']'))">🩺 Doctor / Pharmacy</span>
+ <span class="tag-chip" onclick="selectCategory('Schools & Coaching', document.querySelector('[data-cat=\'Schools & Coaching\']'))">🏫 Schools &amp; Coaching</span>
+ <span class="tag-chip" onclick="selectCategory('Auto / Car Booking', document.querySelector('[data-cat=\'Auto / Car Booking\']'))">🚗 Car / Auto Booking</span>
+ <span class="tag-chip" onclick="selectCategory('Work & Mechanic', document.querySelector('[data-cat=\'Work & Mechanic\']'))">🛠️ Work / Mechanic</span>
+ <span class="tag-chip" onclick="selectCategory('Online Mart & Shop', document.querySelector('[data-cat=\'Online Mart & Shop\']'))">🛒 Mart &amp; Shop</span>
+ <span class="tag-chip" onclick="selectCategory('Customers', document.querySelector('[data-cat=\'Customers\']'))">👥 Customers</span>
+ <span class="tag-chip" onclick="quickSearch('Sayedbond')">📍 Sayedbond</span>
+ </div>
+ <div class="near-me-bar">
+ <button type="button" class="near-btn" id="nearMeBtn" onclick="enableNearMeSort()">📍 কাছের তালিকা (GPS)</button>
+ <button type="button" class="mob-status-btn" onclick="openMobileStatusModal()">🚗 ড্রাইভার/মেকানিক স্ট্যাটাস</button>
+ <button type="button" class="emg-req-btn" onclick="openEmergencyReqModal()">🚨 জরুরি গাড়ি/মেকানিক</button>
+ <button type="button" class="near-reset-btn" id="nearResetBtn" onclick="clearNearMeSort()">✕ GPS বন্ধ</button>
+ <span class="near-status" id="nearMeStatus">দূরত্ব অনুযায়ী (মিটার/কিমি) কাছের দোকান, গাড়ি বা মেকানিক দেখতে "কাছের তালিকা (GPS)" চাপুন।</span>
+ </div>
+ </section>
 
-    <div class="sec-head"><h3>সকল ক্যাটাগরি (Categories)</h3><span id="activeCatLabel">All Options</span></div>
-    <section class="cat-grid" id="catGrid">
-      <div class="cat-card active" data-cat="ALL" onclick="selectCategory('ALL', this)"><div class="cat-ico-box">🏠</div><div class="cat-info"><div class="cat-title">All Options</div><div class="cat-sub" id="cnt-ALL">সব দোকান ও সার্ভিস একসাথে</div></div></div>
-      <div class="cat-card" data-cat="Online Mart & Shop" onclick="selectCategory('Online Mart & Shop', this)"><div class="cat-ico-box">🛒</div><div class="cat-info"><div class="cat-title">Online Mart &amp; Shop</div><div class="cat-sub" id="cnt-Online Mart & Shop">দোকান, শপ ও নিত্যপণ্য</div></div></div>
-      <div class="cat-card" data-cat="Work & Mechanic" onclick="selectCategory('Work & Mechanic', this)"><div class="cat-ico-box">🛠️</div><div class="cat-info"><div class="cat-title">Work &amp; Mechanic</div><div class="cat-sub" id="cnt-Work & Mechanic">মিস্ত্রি, ইলেকট্রিক ও মেকানিক</div></div></div>
-      <div class="cat-card" data-cat="Auto / Car Booking" onclick="selectCategory('Auto / Car Booking', this)"><div class="cat-ico-box">🚗</div><div class="cat-info"><div class="cat-title">Auto / Car Booking</div><div class="cat-sub" id="cnt-Auto / Car Booking">গাড়ি ও অটো বুকিং / ভাড়া</div></div></div>
-      <div class="cat-card" data-cat="Buy and Sell" onclick="selectCategory('Buy and Sell', this)"><div class="cat-ico-box">🏷️</div><div class="cat-info"><div class="cat-title">Buy &amp; Sell</div><div class="cat-sub" id="cnt-Buy and Sell">পুরাতন ও নতুন কেনা-বেচা</div></div></div>
-      <div class="cat-card" data-cat="Jobs and Tutor" onclick="selectCategory('Jobs and Tutor', this)"><div class="cat-ico-box">🎓</div><div class="cat-info"><div class="cat-title">Jobs &amp; Tutor</div><div class="cat-sub" id="cnt-Jobs and Tutor">চাকরি ও হোম টিউটর</div></div></div>
-      <div class="cat-card" data-cat="Doctor, Pharmacy & Hospitals" onclick="selectCategory('Doctor, Pharmacy & Hospitals', this)"><div class="cat-ico-box">🩺</div><div class="cat-info"><div class="cat-title">Doctor, Pharmacy &amp; Hospitals</div><div class="cat-sub" id="cnt-Doctor, Pharmacy & Hospitals">ডাক্তার, ফার্মেসি, হাসপাতাল ও অ্যাম্বুলেন্স</div></div></div>
-      <div class="cat-card" data-cat="Schools & Coaching" onclick="selectCategory('Schools & Coaching', this)"><div class="cat-ico-box">🏫</div><div class="cat-info"><div class="cat-title">Schools &amp; Coaching</div><div class="cat-sub" id="cnt-Schools & Coaching">স্কুল, মাদ্রাসা ও কোচিং সেন্টার</div></div></div>
-      <div class="cat-card" data-cat="Customers" onclick="selectCategory('Customers', this)"><div class="cat-ico-box">👥</div><div class="cat-info"><div class="cat-title">Customers</div><div class="cat-sub" id="cnt-Customers">যুক্ত হওয়া গ্রাহক / মেম্বার</div></div></div>
-    </section>
+ <div class="sec-head"><h3>সকল ক্যাটাগরি (Categories)</h3><span id="activeCatLabel">All Options</span></div>
+ <section class="cat-grid" id="catGrid">
+ <div class="cat-card active" data-cat="ALL" onclick="selectCategory('ALL', this)"><div class="cat-ico-box">🏠</div><div class="cat-info"><div class="cat-title">All Options</div><div class="cat-sub" id="cnt-ALL">সব দোকান ও সার্ভিস একসাথে</div></div></div>
+ <div class="cat-card" data-cat="Online Mart & Shop" onclick="selectCategory('Online Mart & Shop', this)"><div class="cat-ico-box">🛒</div><div class="cat-info"><div class="cat-title">Online Mart &amp; Shop</div><div class="cat-sub" id="cnt-Online Mart & Shop">দোকান, শপ ও নিত্যপণ্য</div></div></div>
+ <div class="cat-card" data-cat="Work & Mechanic" onclick="selectCategory('Work & Mechanic', this)"><div class="cat-ico-box">🛠️</div><div class="cat-info"><div class="cat-title">Work &amp; Mechanic</div><div class="cat-sub" id="cnt-Work & Mechanic">মিস্ত্রি, ইলেকট্রিক ও মেকানিক</div></div></div>
+ <div class="cat-card" data-cat="Auto / Car Booking" onclick="selectCategory('Auto / Car Booking', this)"><div class="cat-ico-box">🚗</div><div class="cat-info"><div class="cat-title">Auto / Car Booking</div><div class="cat-sub" id="cnt-Auto / Car Booking">গাড়ি ও অটো বুকিং / ভাড়া</div></div></div>
+ <div class="cat-card" data-cat="Buy and Sell" onclick="selectCategory('Buy and Sell', this)"><div class="cat-ico-box">🏷️</div><div class="cat-info"><div class="cat-title">Buy &amp; Sell</div><div class="cat-sub" id="cnt-Buy and Sell">পুরাতন ও নতুন কেনা-বেচা</div></div></div>
+ <div class="cat-card" data-cat="Jobs and Tutor" onclick="selectCategory('Jobs and Tutor', this)"><div class="cat-ico-box">🎓</div><div class="cat-info"><div class="cat-title">Jobs &amp; Tutor</div><div class="cat-sub" id="cnt-Jobs and Tutor">চাকরি ও হোম টিউটর</div></div></div>
+ <div class="cat-card" data-cat="Doctor, Pharmacy & Hospitals" onclick="selectCategory('Doctor, Pharmacy & Hospitals', this)"><div class="cat-ico-box">🩺</div><div class="cat-info"><div class="cat-title">Doctor, Pharmacy &amp; Hospitals</div><div class="cat-sub" id="cnt-Doctor, Pharmacy & Hospitals">ডাক্তার, ফার্মেসি, হাসপাতাল ও অ্যাম্বুলেন্স</div></div></div>
+ <div class="cat-card" data-cat="Schools & Coaching" onclick="selectCategory('Schools & Coaching', this)"><div class="cat-ico-box">🏫</div><div class="cat-info"><div class="cat-title">Schools &amp; Coaching</div><div class="cat-sub" id="cnt-Schools & Coaching">স্কুল, মাদ্রাসা ও কোচিং সেন্টার</div></div></div>
+ <div class="cat-card" data-cat="Customers" onclick="selectCategory('Customers', this)"><div class="cat-ico-box">👥</div><div class="cat-info"><div class="cat-title">Customers</div><div class="cat-sub" id="cnt-Customers">যুক্ত হওয়া গ্রাহক / মেম্বার</div></div></div>
+ </section>
 
-    <div class="sec-head"><h3>জেলা অনুযায়ী খুঁজুন</h3><span onclick="filterByDistrict('ALL')" style="cursor:pointer;">রিসেট করুন</span></div>
-    <section class="dist-grid">
-      <div class="dist-card" onclick="filterByDistrict('Hailakandi')"><strong>📍 Hailakandi</strong><small>হাইলাকান্দি জেলা</small></div>
-      <div class="dist-card" onclick="filterByDistrict('Sribhumi')"><strong>📍 Sribhumi</strong><small>শ্রীভূমি (করিমগঞ্জ)</small></div>
-      <div class="dist-card" onclick="filterByDistrict('Cachar')"><strong>📍 Cachar</strong><small>কাছাড় (শিলচর)</small></div>
-    </section>
+ <div class="sec-head"><h3>জেলা অনুযায়ী খুঁজুন</h3><span onclick="filterByDistrict('ALL')" style="cursor:pointer;">রিসেট করুন</span></div>
+ <section class="dist-grid">
+ <div class="dist-card" onclick="filterByDistrict('Hailakandi')"><strong>📍 Hailakandi</strong><small>হাইলাকান্দি জেলা</small></div>
+ <div class="dist-card" onclick="filterByDistrict('Sribhumi')"><strong>📍 Sribhumi</strong><small>শ্রীভূমি (করিমগঞ্জ)</small></div>
+ <div class="dist-card" onclick="filterByDistrict('Cachar')"><strong>📍 Cachar</strong><small>কাছাড় (শিলচর)</small></div>
+ </section>
 
-    <section class="ad-cta">
-      <div><strong>🎁 ১৫ই আগস্ট পর্যন্ত Joining, Lining Ad, Banner Ad ও Video Ad সম্পূর্ণ ফ্রি!</strong><p>দোকান, ডাক্তার, ফার্মেসি, হাসপাতাল, স্কুল বা কোচিং হিসেবে এক ক্লিকে ডাইরেক্ট Auto Join করুন।</p></div>
-      <div class="cta-pair">
-        <button class="btn-j" onclick="openModal('join')">+ Free Join</button>
-        <button class="btn-l" onclick="openModal('lining')">⚡ Lining Ad</button>
-        <button class="btn-a" onclick="openModal('banner')">🖼️ Banner Ad</button>
-        <button class="btn-v" onclick="openModal('video')">🎬 Video Ad</button>
-      </div>
-    </section>
+ <section class="ad-cta">
+ <div><strong>🎁 ১৫ই আগস্ট পর্যন্ত Joining, Lining Ad, Banner Ad ও Video Ad সম্পূর্ণ ফ্রি!</strong><p>দোকান, ডাক্তার, ফার্মেসি, হাসপাতাল, স্কুল বা কোচিং হিসেবে এক ক্লিকে ডাইরেক্ট Auto Join করুন।</p></div>
+ <div class="cta-pair">
+ <button class="btn-j" onclick="openModal('join')">+ Free Join</button>
+ <button class="btn-l" onclick="openModal('lining')">⚡ Lining Ad</button>
+ <button class="btn-a" onclick="openModal('banner')">🖼️ Banner Ad</button>
+ <button class="btn-v" onclick="openModal('video')">🎬 Video Ad</button>
+ </div>
+ </section>
 
-    <div class="sec-head" id="listingsAnchor"><h3>সাম্প্রতিক তালিকা (Live Listings)</h3><span id="countBadge">লোড হচ্ছে...</span></div>
-    <section class="cards-grid" id="listingsContainer"><div class="status-msg">তথ্য লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</div></section>
+ <div class="sec-head" id="listingsAnchor"><h3>সাম্প্রতিক তালিকা (Live Listings)</h3><span id="countBadge">লোড হচ্ছে...</span></div>
+ <section class="cards-grid" id="listingsContainer"><div class="status-msg">তথ্য লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</div></section>
 
-    <footer class="info-footer">
-      <h4>কীভাবে ডাইরেক্ট Auto Join কাজ করে?</h4>
-      <div class="steps-mini">
-        <div class="step-box"><span>📝</span><p>১. Join, Lining, Banner বা Video Ad বেছে তথ্য দিন</p></div>
-        <div class="step-box"><span>⚡</span><p>২. Join সাথে সাথে Live ও অ্যাড অনুমোদনের পর Live হবে</p></div>
-        <div class="step-box"><span>📲</span><p>৩. ৪ সংখ্যার কোডসহ অ্যাডমিন WhatsApp অ্যালার্ট</p></div>
-      </div>
-      <div class="share-bar"><p>আপনার বন্ধু ও ব্যবসায়ীদের সাথে Barak Bazar শেয়ার করুন</p><button class="share-btn" onclick="shareApp()">📤 WhatsApp Share</button></div>
-      <div class="founder-card">
-        <div class="founder-info"><small>Founder &amp; Owner • Barak Bazar</small><strong>Saleh Ahmed Laskar</strong><span>📞 +91 9101312193</span></div>
-        <div class="founder-actions"><a class="btn-call" href="tel:9101312193">📞 Call</a><a class="btn-wa" target="_blank" href="https://wa.me/919101312193">💬 WhatsApp</a></div>
-      </div>
-      <div class="app-copyright">Barak Bazar Official App • Hailakandi • Sribhumi • Cachar</div>
-    </footer>
-  </main>
+ <footer class="info-footer">
+ <h4>কীভাবে ডাইরেক্ট Auto Join কাজ করে?</h4>
+ <div class="steps-mini">
+ <div class="step-box"><span>📝</span><p>১. Join, Lining, Banner বা Video Ad বেছে তথ্য দিন</p></div>
+ <div class="step-box"><span>⚡</span><p>২. সাধারণ Join সাথে সাথে এবং ছবি/অ্যাড অনুমোদনের পর Live হবে</p></div>
+ <div class="step-box"><span>📲</span><p>৩. ৪ সংখ্যার কোডসহ অ্যাডমিন WhatsApp অ্যালার্ট</p></div>
+ </div>
+ <div class="share-bar"><p>আপনার বন্ধু ও ব্যবসায়ীদের সাথে Barak Bazar শেয়ার করুন</p><button class="share-btn" onclick="shareApp()">📤 WhatsApp Share</button></div>
+ <div class="founder-card">
+ <div class="founder-info"><small>Founder &amp; Owner • Barak Bazar</small><strong>Saleh Ahmed Laskar</strong><span>📞 +91 9101312193</span></div>
+ <div class="founder-actions"><a class="btn-call" href="tel:9101312193">📞 Call</a><a class="btn-wa" target="_blank" href="https://wa.me/919101312193">💬 WhatsApp</a></div>
+ </div>
+ <div class="app-copyright">Barak Bazar Official App • Hailakandi • Sribhumi • Cachar</div>
+ </footer>
+ </main>
 
-  <nav class="bottom-nav">
-    <button class="nav-item active" onclick="selectCategory('ALL', document.querySelector('[data-cat=\'ALL\']'))"><span class="ico">🏠</span><span>Home</span></button>
-    <button class="nav-item" onclick="selectCategory('Online Mart & Shop', document.querySelector('[data-cat=\'Online Mart & Shop\']'))"><span class="ico">🛒</span><span>Mart</span></button>
-    <button class="nav-item" onclick="openModal('join')"><span class="ico">🤝</span><span>Join</span></button>
-    <button class="nav-item" onclick="openModal('banner')"><span class="ico">🖼️</span><span>Banner</span></button>
-    <button class="nav-item" onclick="openModal('video')"><span class="ico">🎬</span><span>Video</span></button>
-  </nav>
+ <nav class="bottom-nav">
+ <button class="nav-item active" onclick="selectCategory('ALL', document.querySelector('[data-cat=\'ALL\']'))"><span class="ico">🏠</span><span>Home</span></button>
+ <button class="nav-item" onclick="selectCategory('Online Mart & Shop', document.querySelector('[data-cat=\'Online Mart & Shop\']'))"><span class="ico">🛒</span><span>Mart</span></button>
+ <button class="nav-item" onclick="openModal('join')"><span class="ico">🤝</span><span>Join</span></button>
+ <button class="nav-item" onclick="openModal('banner')"><span class="ico">🖼️</span><span>Banner</span></button>
+ <button class="nav-item" onclick="openModal('video')"><span class="ico">🎬</span><span>Video</span></button>
+ </nav>
 
-  <div class="modal-backdrop" id="thanaHospitalModal">
-    <div class="modal">
-      <h3 id="thanaModalTitle">🏥 থানা ও হাসপাতাল নম্বর (৩ জেলা)</h3>
-      <div class="thana-note">যেকোনো তাৎক্ষণিক বিপদে সরাসরি <b>112</b> (পুলিশ/ইমার্জেন্সি) বা <b>108</b> (অ্যাম্বুলেন্স) ডায়াল করুন। জেলাভিত্তিক জরুরি নম্বর নিচে দেওয়া হলো:</div>
-      <div class="mode-switch three-col">
-        <button type="button" class="mode-tab active" id="thTabHailakandi" onclick="showThanaDistrict('Hailakandi')">Hailakandi</button>
-        <button type="button" class="mode-tab" id="thTabSribhumi" onclick="showThanaDistrict('Sribhumi')">Sribhumi</button>
-        <button type="button" class="mode-tab" id="thTabCachar" onclick="showThanaDistrict('Cachar')">Cachar</button>
-      </div>
-      <div class="thana-list" id="thanaListContainer"></div>
-      <div class="modal-footer">
-        <button type="button" class="btn-cancel" onclick="closeThanaHospitalModal()">বন্ধ করুন</button>
-        <button type="button" class="btn-submit" onclick="jumpToDoctorsFromModal()">🩺 ডাক্তার, ফার্মেসি ও হাসপাতাল</button>
-      </div>
-    </div>
-  </div>
+ <div class="modal-backdrop" id="thanaHospitalModal">
+ <div class="modal">
+ <h3 id="thanaModalTitle">🏥 থানা ও হাসপাতাল নম্বর (৩ জেলা)</h3>
+ <div class="thana-note">যেকোনো তাৎক্ষণিক বিপদে সরাসরি <b>112</b> (পুলিশ/ইমার্জেন্সি) বা <b>108</b> (অ্যাম্বুলেন্স) ডায়াল করুন। জেলাভিত্তিক জরুরি নম্বর নিচে দেওয়া হলো:</div>
+ <div class="mode-switch three-col">
+ <button type="button" class="mode-tab active" id="thTabHailakandi" onclick="showThanaDistrict('Hailakandi')">Hailakandi</button>
+ <button type="button" class="mode-tab" id="thTabSribhumi" onclick="showThanaDistrict('Sribhumi')">Sribhumi</button>
+ <button type="button" class="mode-tab" id="thTabCachar" onclick="showThanaDistrict('Cachar')">Cachar</button>
+ </div>
+ <div class="thana-list" id="thanaListContainer"></div>
+ <div class="modal-footer">
+ <button type="button" class="btn-cancel" onclick="closeThanaHospitalModal()">বন্ধ করুন</button>
+ <button type="button" class="btn-submit" onclick="jumpToDoctorsFromModal()">🩺 ডাক্তার, ফার্মেসি ও হাসপাতাল</button>
+ </div>
+ </div>
+ </div>
 
-  <div class="modal-backdrop" id="mobileStatusModal">
-    <div class="modal">
-      <h3>🚗 ড্রাইভার / মেকানিক লাইভ স্ট্যাটাস ও GPS আপডেট</h3>
-      <div class="thana-note">কাজের জন্য প্রস্তুত থাকলে <b>Available</b>, ব্যস্ত থাকলে <b>Busy</b> এবং বিশ্রামে থাকলে <b>Offline (Rest)</b> সেট করুন।</div>
-      <div class="form-group"><label>আপনার রেজিস্টার্ড মোবাইল নম্বর *</label><input type="tel" id="msPhone" placeholder="10 সংখ্যার মোবাইল নম্বর" maxlength="10" /></div>
-      <div class="form-group"><label>৪ সংখ্যার মেম্বার কোড (থাকলে দিন)</label><input type="text" id="msCode" placeholder="যেমন: 4821" maxlength="6" /></div>
-      <div class="form-group"><label>বর্তমান স্ট্যাটাস বেছে নিন *</label>
-        <select id="msStatus">
-          <option value="available">🟢 Available (কাজ / ট্রিপ নিতে প্রস্তুত)</option>
-          <option value="busy">🟡 Busy (এখন কাজে বা ট্রিপে ব্যস্ত)</option>
-          <option value="offline">⚫ Offline / Rest (বিশ্রামে / কাজ বন্ধ)</option>
-        </select>
-      </div>
-      <div class="form-group"><label>বর্তমান অবস্থান (GPS আপডেট করুন)</label>
-        <div class="gps-row"><input type="text" id="msGps" placeholder="বর্তমান GPS নিতে ডানের বাটনে চাপুন" readonly /><button type="button" class="gps-btn" onclick="captureModalGPS('msGps')">📍 GPS নিন</button></div>
-      </div>
-      <div class="modal-footer"><button type="button" class="btn-cancel" onclick="closeMobileStatusModal()">বন্ধ করুন</button><button type="button" class="btn-submit" id="msSaveBtn" onclick="saveMobileStatusUpdate()">✔ স্ট্যাটাস আপডেট করুন</button></div>
-    </div>
-  </div>
+ <div class="modal-backdrop" id="mobileStatusModal">
+ <div class="modal">
+ <h3>🚗 ড্রাইভার / মেকানিক লাইভ স্ট্যাটাস ও GPS আপডেট</h3>
+ <div class="thana-note">কাজের জন্য প্রস্তুত থাকলে <b>Available</b>, ব্যস্ত থাকলে <b>Busy</b> এবং বিশ্রামে থাকলে <b>Offline (Rest)</b> সেট করুন।</div>
+ <div class="form-group"><label>আপনার রেজিস্টার্ড মোবাইল নম্বর *</label><input type="tel" id="msPhone" placeholder="10 সংখ্যার মোবাইল নম্বর" maxlength="10" /></div>
+ <div class="form-group"><label>৪ সংখ্যার মেম্বার কোড (থাকলে দিন)</label><input type="text" id="msCode" placeholder="যেমন: 4821" maxlength="6" /></div>
+ <div class="form-group"><label>বর্তমান স্ট্যাটাস বেছে নিন *</label>
+ <select id="msStatus">
+ <option value="available">🟢 Available (কাজ / ট্রিপ নিতে প্রস্তুত)</option>
+ <option value="busy">🟡 Busy (এখন কাজে বা ট্রিপে ব্যস্ত)</option>
+ <option value="offline">⚫ Offline / Rest (বিশ্রামে / কাজ বন্ধ)</option>
+ </select>
+ </div>
+ <div class="form-group"><label>বর্তমান অবস্থান (GPS আপডেট করুন)</label>
+ <div class="gps-row"><input type="text" id="msGps" placeholder="বর্তমান GPS নিতে ডানের বাটনে চাপুন" readonly /><button type="button" class="gps-btn" onclick="captureModalGPS('msGps')">📍 GPS নিন</button></div>
+ </div>
+ <div class="modal-footer"><button type="button" class="btn-cancel" onclick="closeMobileStatusModal()">বন্ধ করুন</button><button type="button" class="btn-submit" id="msSaveBtn" onclick="saveMobileStatusUpdate()">✔ স্ট্যাটাস আপডেট করুন</button></div>
+ </div>
+ </div>
 
-  <div class="modal-backdrop" id="emergencyReqModal">
-    <div class="modal">
-      <h3>🚨 জরুরি গাড়ি বা মেকানিক রিকোয়েস্ট</h3>
-      <div class="thana-note"><b>নিয়ম:</b> আগে নিচে থাকা কাছের <b>Available</b> চালক বা মেকানিককে সরাসরি কল করুন। না পেলে এক ক্লিকে কাছের সবার কাছে রিকোয়েস্ট পাঠান।</div>
-      <div class="form-group"><label>কোন সেবা প্রয়োজন? *</label>
-        <select id="erCategory" onchange="renderNearbyAvailableForEmergency()">
-          <option value="Auto / Car Booking">🚗 Auto / Car Booking (গাড়ি / অ্যাম্বুলেন্স)</option>
-          <option value="Work & Mechanic">🛠️ Work &amp; Mechanic (রানিং মেকানিক / মিস্ত্রি)</option>
-        </select>
-      </div>
-      <div class="form-group"><label>আপনার জেলা *</label>
-        <select id="erDistrict" onchange="renderNearbyAvailableForEmergency()"><option value="Hailakandi">Hailakandi</option><option value="Sribhumi">Sribhumi</option><option value="Cachar">Cachar</option></select>
-      </div>
-      <div class="form-group"><label>আপনার বর্তমান GPS (কাছের লোক খুঁজতে)</label>
-        <div class="gps-row"><input type="text" id="erGps" placeholder="GPS নিতে ডানের বাটনে চাপুন" readonly /><button type="button" class="gps-btn" onclick="captureEmergencyGPS()">📍 GPS নিন</button></div>
-      </div>
-      <div class="form-group"><label>কাছের Available তালিকা (আগে সরাসরি কল করুন)</label><div class="thana-list" id="erAvailableList"></div></div>
-      <hr style="border:none;border-top:1px dashed #cbd5e1;margin:10px 0;" />
-      <div class="form-group"><label>কলে না পেলে রিকোয়েস্ট পাঠান — আপনার নাম ও নম্বর *</label>
-        <div class="gps-row"><input type="text" id="erName" placeholder="আপনার নাম" /><input type="tel" id="erPhone" placeholder="10 সংখ্যার নম্বর" maxlength="10" /></div>
-      </div>
-      <div class="form-group"><label>লোকেশন / সমস্যার বিবরণ *</label><input type="text" id="erDetails" placeholder="যেমন: আলগাপুর মোড়ে গাড়ি খারাপ হয়েছে / জরুরি গাড়ি লাগবে" /></div>
-      <div class="modal-footer"><button type="button" class="btn-cancel" onclick="closeEmergencyReqModal()">বন্ধ করুন</button><button type="button" class="btn-submit" style="background:#dc2626;" id="erSendBtn" onclick="sendEmergencyBroadcast()">🚨 কাছের সবাইকে রিকোয়েস্ট পাঠান</button></div>
-      <div id="erDispatchBox" style="margin-top:10px;"></div>
-    </div>
-  </div>
+ <div class="modal-backdrop" id="emergencyReqModal">
+ <div class="modal">
+ <h3>🚨 জরুরি গাড়ি বা মেকানিক রিকোয়েস্ট</h3>
+ <div class="thana-note"><b>নিয়ম:</b> আগে নিচে থাকা কাছের <b>Available</b> চালক বা মেকানিককে সরাসরি কল করুন। না পেলে এক ক্লিকে কাছের সবার কাছে রিকোয়েস্ট পাঠান।</div>
+ <div class="form-group"><label>কোন সেবা প্রয়োজন? *</label>
+ <select id="erCategory" onchange="renderNearbyAvailableForEmergency()">
+ <option value="Auto / Car Booking">🚗 Auto / Car Booking (গাড়ি / অ্যাম্বুলেন্স)</option>
+ <option value="Work & Mechanic">🛠️ Work &amp; Mechanic (রানিং মেকানিক / মিস্ত্রি)</option>
+ </select>
+ </div>
+ <div class="form-group"><label>আপনার জেলা *</label>
+ <select id="erDistrict" onchange="renderNearbyAvailableForEmergency()"><option value="Hailakandi">Hailakandi</option><option value="Sribhumi">Sribhumi</option><option value="Cachar">Cachar</option></select>
+ </div>
+ <div class="form-group"><label>আপনার বর্তমান GPS (কাছের লোক খুঁজতে)</label>
+ <div class="gps-row"><input type="text" id="erGps" placeholder="GPS নিতে ডানের বাটনে চাপুন" readonly /><button type="button" class="gps-btn" onclick="captureEmergencyGPS()">📍 GPS নিন</button></div>
+ </div>
+ <div class="form-group"><label>কাছের Available তালিকা (আগে সরাসরি কল করুন)</label><div class="thana-list" id="erAvailableList"></div></div>
+ <hr style="border:none;border-top:1px dashed #cbd5e1;margin:10px 0;" />
+ <div class="form-group"><label>কলে না পেলে রিকোয়েস্ট পাঠান — আপনার নাম ও নম্বর *</label>
+ <div class="gps-row"><input type="text" id="erName" placeholder="আপনার নাম" /><input type="tel" id="erPhone" placeholder="10 সংখ্যার নম্বর" maxlength="10" /></div>
+ </div>
+ <div class="form-group"><label>লোকেশন / সমস্যার বিবরণ *</label><input type="text" id="erDetails" placeholder="যেমন: আলগাপুর মোড়ে গাড়ি খারাপ হয়েছে / জরুরি গাড়ি লাগবে" /></div>
+ <div class="modal-footer"><button type="button" class="btn-cancel" onclick="closeEmergencyReqModal()">বন্ধ করুন</button><button type="button" class="btn-submit" style="background:#dc2626;" id="erSendBtn" onclick="sendEmergencyBroadcast()">🚨 কাছের সবাইকে রিকোয়েস্ট পাঠান</button></div>
+ <div id="erDispatchBox" style="margin-top:10px;"></div>
+ </div>
+ </div>
 
-  <div class="modal-backdrop" id="postModal">
-    <div class="modal">
-      <h3 id="modalTitle">⚡ Direct Auto Join Directory</h3>
-      <div class="free-offer-pill">🎉 Launch Offer: ১৫ই আগস্ট পর্যন্ত Joining, Lining Ad, Banner Ad ও Video Ad সম্পূর্ণ ফ্রি!</div>
-      <div class="mode-switch" id="modeSwitch">
-        <button type="button" class="mode-tab active" id="tabJoin" onclick="setModalMode('join')">🤝 Join</button>
-        <button type="button" class="mode-tab" id="tabLining" onclick="setModalMode('lining')">⚡ Lining</button>
-        <button type="button" class="mode-tab" id="tabBanner" onclick="setModalMode('banner')">🖼️ Banner</button>
-        <button type="button" class="mode-tab" id="tabVideo" onclick="setModalMode('video')">🎬 Video</button>
-      </div>
-      <div id="stepForm">
-        <div class="approval-note-box" id="adApprovalNote">🛡️ নিরাপত্তা যাচাই: <b>Lining, Banner ও Video Ad</b> জমা দেওয়ার পর অ্যাডমিন যাচাই করে <b>Approve</b> করলেই সবার জন্য লাইভ হবে।</div>
-        <div class="form-group"><label>ক্যাটাগরি বেছে নিন *</label>
-          <select id="fCategory" onchange="syncCategoryFormUI()">
-            <option value="Online Mart & Shop">Online Mart &amp; Shop (দোকান, শপ ও বাজার)</option>
-            <option value="Work & Mechanic">Work &amp; Mechanic (মিস্ত্রি, ইলেকট্রিক ও মেকানিক)</option>
-            <option value="Auto / Car Booking">Auto / Car Booking (গাড়ি ও অটো বুকিং / ভাড়া)</option>
-            <option value="Buy and Sell">Buy and Sell (কেনা-বেচা)</option>
-            <option value="Jobs and Tutor">Jobs and Tutor (চাকরি ও টিউটর)</option>
-            <option value="Doctor, Pharmacy & Hospitals">Doctor, Pharmacy &amp; Hospitals (ডাক্তার, ফার্মেসি, হাসপাতাল)</option>
-            <option value="Schools & Coaching">Schools &amp; Coaching (স্কুল, মাদ্রাসা ও কোচিং)</option>
-            <option value="Customers">Customers (সাধারণ গ্রাহক / মেম্বার)</option>
-          </select>
-        </div>
-        <div class="privacy-note-box" id="customerPrivacyNote">🔒 প্রাইভেসি সুরক্ষা: Customers হিসেবে জয়েন করলে পাবলিক লিস্টে শুধু আপনার <b>নাম ও জেলা</b> দেখাবে। আপনার মোবাইল নম্বর ও ঠিকানা শুধু অ্যাডমিন প্যানেলে সুরক্ষিত থাকবে।</div>
-        <div class="form-group"><label id="lblName">নাম / দোকান / সার্ভিসের নাম *</label><input type="text" id="fName" maxlength="150" placeholder="যেমন: Barak Enterprise বা আপনার নাম" /></div>
-        <div class="form-group"><label>জেলা *</label><select id="fDistrict"><option value="Hailakandi">Hailakandi</option><option value="Sribhumi">Sribhumi</option><option value="Cachar">Cachar</option></select></div>
-        <div class="form-group"><label>ঠিকানা / এলাকা *</label><input type="text" id="fAddress" placeholder="যেমন: Sayedbond, Hailakandi" /></div>
-        <div class="form-group"><label>মোবাইল / WhatsApp নম্বর *</label><input type="tel" id="fPhone" placeholder="10 সংখ্যার মোবাইল নম্বর" maxlength="10" /></div>
-        <div class="form-group" id="mobileStatusField" style="display:none;"><label>বর্তমান কাজের স্ট্যাটাস (গাড়ি / মেকানিক)</label>
-          <select id="fAvailStatus"><option value="available">🟢 Available (কাজের জন্য প্রস্তুত)</option><option value="busy">🟡 Busy (এখন ব্যস্ত)</option><option value="offline">⚫ Offline / Rest (বিশ্রামে)</option></select>
-        </div>
-        <div class="form-group"><label id="lblDesc">সংক্ষিপ্ত বিবরণ (ঐচ্ছিক)</label><textarea id="fDesc" rows="2" placeholder="কী পণ্য, ডাক্তার, ফার্মেসি, স্কুল বা সার্ভিস পাওয়া যায় লিখুন..."></textarea></div>
-        <div class="form-group" id="bannerUploadField" style="display:none;">
-          <label>Banner ছবি আপলোড বা ড্রপ করুন *</label>
-          <div class="banner-drop-zone" id="bannerDropZone" onclick="document.getElementById('fBannerFile').click()">
-            <strong>📤 এখানে ক্লিক করে ছবি বেছে নিন বা টেনে ছেড়ে দিন</strong>
-            <small>JPG / PNG / WebP • ছবি অটো-কম্প্রেস হয়ে সেভ হবে</small>
-            <input type="file" id="fBannerFile" accept="image/*" style="display:none;" onchange="handleBannerFileSelect(this.files[0])" />
-            <img id="bannerPreviewImg" class="banner-preview-img" alt="Banner Preview" />
-            <div id="bannerUploadStatus" class="banner-upload-status"></div>
-          </div>
-        </div>
-        <div class="form-group" id="adMediaField" style="display:none;"><label id="lblMediaUrl">Video Link (YouTube বা MP4 / WebM লিংক) *</label><input type="url" id="fMediaUrl" placeholder="YouTube বা MP4 ভিডিওর লিঙ্ক এখানে দিন" /></div>
-        <div class="form-group" id="gpsFormGroup">
-          <label id="lblGps">Fixed GPS লোকেশন *</label>
-          <div class="fixed-gps-warning" id="fixedGpsNotice">
-            <p>⚠️ সতর্কতা: দোকানে বা প্রতিষ্ঠানে বসেই লোকেশন নিন, নাহলে কাস্টমার ভুল জায়গায় চলে যাবেন।</p>
-            <label class="fixed-gps-check"><input type="checkbox" id="fAtShopConfirm" /><span>আমি এখন দোকানেই / প্রতিষ্ঠানেই আছি</span></label>
-          </div>
-          <div class="gps-row"><input type="text" id="fGps" placeholder="24.730652, 92.603372" readonly /><button type="button" class="gps-btn" onclick="captureGPS()">📍 GPS নিন</button></div>
-        </div>
-        <div class="modal-footer"><button type="button" class="btn-cancel" onclick="closeModal()">বাতিল</button><button type="button" class="btn-submit" id="directJoinBtn" onclick="directAutoJoin()">⚡ সাথে সাথে Auto Join করুন</button></div>
-      </div>
-      <div id="stepSuccess" style="display:none;">
-        <div class="success-box" id="successBoxWrap">
-          <span class="s-ico" id="successIcon">✅</span><h4 id="successHeading">অভিনন্দন! আপনার পোস্ট লাইভ হয়ে গেছে</h4>
-          <p id="successSubText">কোনো অপেক্ষা ছাড়াই আপনার তথ্য Barak Bazar অ্যাপে যুক্ত হয়ে গেছে। আপনার ৪ সংখ্যার মেম্বার কোড:</p>
-          <div class="code-display" id="generatedCodeText">0000</div>
-          <p id="successWaNote" style="font-size:12px;margin-bottom:0;">অ্যাডমিন WhatsApp নম্বরে (<b>9101312193</b>) কোডটি পাঠাতে নিচের বাটনে ক্লিক করুন:</p>
-        </div>
-        <div class="modal-footer"><button type="button" class="btn-cancel" onclick="closeModal()">বন্ধ করুন</button><button type="button" class="btn-submit" onclick="sendAdminWhatsAppAlert()">📲 Admin WhatsApp-এ কোড পাঠান</button></div>
-      </div>
-    </div>
-  </div>
+ <div class="modal-backdrop" id="postModal">
+ <div class="modal">
+ <h3 id="modalTitle">⚡ Direct Auto Join Directory</h3>
+ <div class="free-offer-pill">🎉 Launch Offer: ১৫ই আগস্ট পর্যন্ত Joining, Lining Ad, Banner Ad ও Video Ad সম্পূর্ণ ফ্রি!</div>
+ <div class="mode-switch" id="modeSwitch">
+ <button type="button" class="mode-tab active" id="tabJoin" onclick="setModalMode('join')">🤝 Join</button>
+ <button type="button" class="mode-tab" id="tabLining" onclick="setModalMode('lining')">⚡ Lining</button>
+ <button type="button" class="mode-tab" id="tabBanner" onclick="setModalMode('banner')">🖼️ Banner</button>
+ <button type="button" class="mode-tab" id="tabVideo" onclick="setModalMode('video')">🎬 Video</button>
+ </div>
+ <div id="stepForm">
+ <div class="approval-note-box" id="adApprovalNote">🛡️ নিরাপত্তা যাচাই: <b>Lining, Banner ও Video Ad</b> জমা দেওয়ার পর অ্যাডমিন যাচাই করে <b>Approve</b> করলেই সবার জন্য লাইভ হবে।</div>
+ <div class="form-group"><label>ক্যাটাগরি বেছে নিন *</label>
+ <select id="fCategory" onchange="syncCategoryFormUI()">
+ <option value="Online Mart & Shop">Online Mart &amp; Shop (দোকান, শপ ও বাজার)</option>
+ <option value="Work & Mechanic">Work &amp; Mechanic (মিস্ত্রি, ইলেকট্রিক ও মেকানিক)</option>
+ <option value="Auto / Car Booking">Auto / Car Booking (গাড়ি ও অটো বুকিং / ভাড়া)</option>
+ <option value="Buy and Sell">Buy and Sell (কেনা-বেচা)</option>
+ <option value="Jobs and Tutor">Jobs and Tutor (চাকরি ও টিউটর)</option>
+ <option value="Doctor, Pharmacy & Hospitals">Doctor, Pharmacy &amp; Hospitals (ডাক্তার, ফার্মেসি, হাসপাতাল)</option>
+ <option value="Schools & Coaching">Schools &amp; Coaching (স্কুল, মাদ্রাসা ও কোচিং)</option>
+ <option value="Customers">Customers (সাধারণ গ্রাহক / মেম্বার)</option>
+ </select>
+ </div>
+ <div class="privacy-note-box" id="customerPrivacyNote">🔒 প্রাইভেসি সুরক্ষা: Customers হিসেবে জয়েন করলে পাবলিক লিস্টে শুধু আপনার <b>নাম ও জেলা</b> দেখাবে। আপনার মোবাইল নম্বর ও ঠিকানা শুধু অ্যাডমিন প্যানেলে সুরক্ষিত থাকবে।</div>
+ <div class="form-group"><label id="lblName">নাম / দোকান / সার্ভিসের নাম *</label><input type="text" id="fName" maxlength="150" placeholder="যেমন: Barak Enterprise বা আপনার নাম" /></div>
+ <div class="form-group"><label>জেলা *</label><select id="fDistrict"><option value="Hailakandi">Hailakandi</option><option value="Sribhumi">Sribhumi</option><option value="Cachar">Cachar</option></select></div>
+ <div class="form-group"><label>ঠিকানা / এলাকা *</label><input type="text" id="fAddress" placeholder="যেমন: Sayedbond, Hailakandi" /></div>
+ <div class="form-group"><label>মোবাইল / WhatsApp নম্বর *</label><input type="tel" id="fPhone" placeholder="10 সংখ্যার মোবাইল নম্বর" maxlength="10" /></div>
+ <div class="form-group" id="mobileStatusField" style="display:none;"><label>বর্তমান কাজের স্ট্যাটাস (গাড়ি / মেকানিক)</label>
+ <select id="fAvailStatus"><option value="available">🟢 Available (কাজের জন্য প্রস্তুত)</option><option value="busy">🟡 Busy (এখন ব্যস্ত)</option><option value="offline">⚫ Offline / Rest (বিশ্রামে)</option></select>
+ </div>
+ <div class="form-group"><label id="lblDesc">সংক্ষিপ্ত বিবরণ (ঐচ্ছিক)</label><textarea id="fDesc" rows="2" placeholder="কী পণ্য, ডাক্তার, ফার্মেসি, স্কুল বা সার্ভিস পাওয়া যায় লিখুন..."></textarea></div>
+ <div class="form-group" id="profilePhotoField" style="display:none;">
+ <label id="lblProfilePhoto">দোকান / গাড়ি / নিজের ছবি (ঐচ্ছিক)</label>
+ <div class="profile-drop-zone" id="profilePhotoDropZone" onclick="document.getElementById('fProfilePhotoFile').click()">
+ <strong>📷 এখানে ক্লিক করে ছবি বেছে নিন (ঐচ্ছিক)</strong>
+ <small>ছবি দিলে অ্যাডমিন Approve করার পর লাইভ হবে • ছবি ছাড়া সাথে সাথে লাইভ</small>
+ <input type="file" id="fProfilePhotoFile" accept="image/*" style="display:none;" onchange="handleProfilePhotoSelect(this.files[0])" />
+ <img id="profilePreviewImg" class="profile-preview-img" alt="Photo Preview" />
+ <div id="profileUploadStatus" class="banner-upload-status"></div>
+ </div>
+ <button type="button" class="remove-photo-btn" id="btnRemoveProfilePhoto" onclick="removeProfilePhotoAndSync()">✕ ছবি সরান (ছবি ছাড়াই সাথে সাথে Join)</button>
+ </div>
+ <div class="form-group" id="bannerUploadField" style="display:none;">
+ <label>Banner ছবি আপলোড বা ড্রপ করুন *</label>
+ <div class="banner-drop-zone" id="bannerDropZone" onclick="document.getElementById('fBannerFile').click()">
+ <strong>📤 এখানে ক্লিক করে ছবি বেছে নিন বা টেনে ছেড়ে দিন</strong>
+ <small>JPG / PNG / WebP • ছবি অটো-কম্প্রেস হয়ে সেভ হবে</small>
+ <input type="file" id="fBannerFile" accept="image/*" style="display:none;" onchange="handleBannerFileSelect(this.files[0])" />
+ <img id="bannerPreviewImg" class="banner-preview-img" alt="Banner Preview" />
+ <div id="bannerUploadStatus" class="banner-upload-status"></div>
+ </div>
+ </div>
+ <div class="form-group" id="adMediaField" style="display:none;"><label id="lblMediaUrl">Video Link (YouTube বা MP4 / WebM লিংক) *</label><input type="url" id="fMediaUrl" placeholder="YouTube বা MP4 ভিডিওর লিঙ্ক এখানে দিন" /></div>
+ <div class="form-group" id="gpsFormGroup">
+ <label id="lblGps">Fixed GPS লোকেশন *</label>
+ <div class="fixed-gps-warning" id="fixedGpsNotice">
+ <p>⚠️ সতর্কতা: দোকানে বা প্রতিষ্ঠানে বসেই লোকেশন নিন, নাহলে কাস্টমার ভুল জায়গায় চলে যাবেন।</p>
+ <label class="fixed-gps-check"><input type="checkbox" id="fAtShopConfirm" /><span>আমি এখন দোকানেই / প্রতিষ্ঠানেই আছি</span></label>
+ </div>
+ <div class="gps-row"><input type="text" id="fGps" placeholder="24.730652, 92.603372" readonly /><button type="button" class="gps-btn" onclick="captureGPS()">📍 GPS নিন</button></div>
+ </div>
+ <div class="modal-footer"><button type="button" class="btn-cancel" onclick="closeModal()">বাতিল</button><button type="button" class="btn-submit" id="directJoinBtn" onclick="directAutoJoin()">⚡ সাথে সাথে Auto Join করুন</button></div>
+ </div>
+ <div id="stepSuccess" style="display:none;">
+ <div class="success-box" id="successBoxWrap">
+ <span class="s-ico" id="successIcon">✅</span><h4 id="successHeading">অভিনন্দন! আপনার পোস্ট লাইভ হয়ে গেছে</h4>
+ <p id="successSubText">কোনো অপেক্ষা ছাড়াই আপনার তথ্য Barak Bazar অ্যাপে যুক্ত হয়ে গেছে। আপনার ৪ সংখ্যার মেম্বার কোড:</p>
+ <div class="code-display" id="generatedCodeText">0000</div>
+ <p id="successWaNote" style="font-size:12px;margin-bottom:0;">অ্যাডমিন WhatsApp নম্বরে (<b>9101312193</b>) কোডটি পাঠাতে নিচের বাটনে ক্লিক করুন:</p>
+ </div>
+ <div class="modal-footer"><button type="button" class="btn-cancel" onclick="closeModal()">বন্ধ করুন</button><button type="button" class="btn-submit" onclick="sendAdminWhatsAppAlert()">📲 Admin WhatsApp-এ কোড পাঠান</button></div>
+ </div>
+ </div>
+ </div>
 
-  <script>
-    const DB_ROOT="https://barak-bazar-8c062-default-rtdb.firebaseio.com";
-    const DB_BASE=`${DB_ROOT}/records`, DB_URL=`${DB_BASE}.json`, EMG_REQ_URL=`${DB_ROOT}/emergency_requests.json`;
-    const CUST_CONTACTS_BASE=`${DB_ROOT}/customer_contacts`, CUST_CONTACTS_URL=`${CUST_CONTACTS_BASE}.json`;
-    const ADMIN_WA_NUMBER="919101312193";
-    const FIXED_CATEGORIES=["Online Mart & Shop","Doctor, Pharmacy & Hospitals","Schools & Coaching"];
-    const MOBILE_CATEGORIES=["Auto / Car Booking","Work & Mechanic"];
-    const ALL_CATS=["Online Mart & Shop","Work & Mechanic","Auto / Car Booking","Buy and Sell","Jobs and Tutor","Doctor, Pharmacy & Hospitals","Schools & Coaching","Customers"];
+ <div class="lightbox-backdrop" id="photoLightbox" onclick="if(event.target===this)closePhotoLightbox()">
+ <img id="lightboxImg" src="" alt="Full Photo" />
+ <div class="lightbox-caption" id="lightboxCaption"></div>
+ <button type="button" class="lightbox-close" onclick="closePhotoLightbox()">✕ বন্ধ করুন</button>
+ </div>
 
-    const DEMO_BANNER_AD={
-      name:"Barak Bazar • Demo Banner Ad", district:"Hailakandi",
-      desc:"নমুনা ব্যানার বিজ্ঞাপন: ১৫ই আগস্ট পর্যন্ত আপনার দোকান, ফার্মেসি, হাসপাতাল বা সার্ভিসের ব্যানার সম্পূর্ণ ফ্রিতে প্রচার করুন!",
-      phone:"9101312193",
-      mediaUrl:"data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='900' height='360' viewBox='0 0 900 360'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#064e3b'/><stop offset='55%' stop-color='#0f766e'/><stop offset='100%' stop-color='#b45309'/></linearGradient></defs><rect width='900' height='360' fill='url(#g)'/><rect x='28' y='28' width='844' height='304' rx='22' fill='none' stroke='#fde68a' stroke-width='3' stroke-dasharray='10,6'/><text x='450' y='98' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='22' font-weight='800' fill='#fde68a'>DEMO BANNER AD • BARAK BAZAR</text><text x='450' y='168' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='44' font-weight='900' fill='#ffffff'>১৫ই আগস্ট পর্যন্ত সবকিছু ১০০% ফ্রি!</text><text x='450' y='228' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='24' font-weight='700' fill='#fef3c7'>দোকান • ফার্মেসি • হাসপাতাল • গাড়ি বুকিং • স্কুল</text><rect x='275' y='262' width='350' height='48' rx='24' fill='#f59e0b'/><text x='450' y='294' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='21' font-weight='900' fill='#1e1b08'>আজই ফ্রি Banner Ad দিন • 9101312193</text></svg>`)
-    };
+ <script>
+ const DB_ROOT="https://barak-bazar-8c062-default-rtdb.firebaseio.com";
+ const DB_BASE=`${DB_ROOT}/records`, DB_URL=`${DB_BASE}.json`, EMG_REQ_URL=`${DB_ROOT}/emergency_requests.json`;
+ const CUST_CONTACTS_BASE=`${DB_ROOT}/customer_contacts`, CUST_CONTACTS_URL=`${CUST_CONTACTS_BASE}.json`;
+ const ADMIN_WA_NUMBER="919101312193";
+ const FIXED_CATEGORIES=["Online Mart & Shop","Doctor, Pharmacy & Hospitals","Schools & Coaching"];
+ const MOBILE_CATEGORIES=["Auto / Car Booking","Work & Mechanic"];
+ const ALL_CATS=["Online Mart & Shop","Work & Mechanic","Auto / Car Booking","Buy and Sell","Jobs and Tutor","Doctor, Pharmacy & Hospitals","Schools & Coaching","Customers"];
 
-    const LOCAL_EMERGENCY={
-      Hailakandi:[
-        {type:"THANA",name:"Hailakandi Police Control / SP Office",sub:"থানা ও পুলিশ কন্ট্রোল রুম",num:"03844222343"},
-        {type:"THANA",name:"Emergency Police & Help",sub:"২৪ ঘণ্টা জরুরি পুলিশ",num:"112"},
-        {type:"HOSPITAL",name:"District Disaster Control (DEOC)",sub:"জরুরি কন্ট্রোল রুম",num:"1077"},
-        {type:"HOSPITAL",name:"Hailakandi Fire Station",sub:"অগ্নিনির্বাপণ কেন্দ্র",num:"03844222101"}
-      ],
-      Sribhumi:[
-        {type:"THANA",name:"Sribhumi (Karimganj) Police Control",sub:"থানা ও পুলিশ কন্ট্রোল রুম",num:"03843262067"},
-        {type:"HOSPITAL",name:"Sribhumi Civil Hospital",sub:"সরকারি সিভিল হাসপাতাল",num:"03843262022"},
-        {type:"HOSPITAL",name:"Sribhumi Fire Station",sub:"অগ্নিনির্বাপণ কেন্দ্র",num:"03843262101"},
-        {type:"HOSPITAL",name:"Emergency Ambulance (108)",sub:"২৪ ঘণ্টা ফ্রি অ্যাম্বুলেন্স",num:"108"}
-      ],
-      Cachar:[
-        {type:"THANA",name:"Cachar Police Control (Silchar)",sub:"পুলিশ কন্ট্রোল রুম",num:"03842234538"},
-        {type:"THANA",name:"Silchar Sadar Police Station",sub:"শিলচর সদর থানা",num:"03842234535"},
-        {type:"HOSPITAL",name:"Silchar Medical College (SMCH)",sub:"মেডিকেল কলেজ হাসপাতাল",num:"03842240179"},
-        {type:"HOSPITAL",name:"Silchar Civil Hospital",sub:"সরকারি সিভিল হাসপাতাল",num:"03842245210"},
-        {type:"HOSPITAL",name:"Silchar Fire Station",sub:"অগ্নিনির্বাপণ কেন্দ্র",num:"03842245101"}
-      ]
-    };
+ const DEMO_BANNER_AD={
+ name:"Barak Bazar • Demo Banner Ad", district:"Hailakandi",
+ desc:"নমুনা ব্যানার বিজ্ঞাপন: ১৫ই আগস্ট পর্যন্ত আপনার দোকান, ফার্মেসি, হাসপাতাল বা সার্ভিসের ব্যানার সম্পূর্ণ ফ্রিতে প্রচার করুন!",
+ phone:"9101312193",
+ mediaUrl:"data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='900' height='360' viewBox='0 0 900 360'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#064e3b'/><stop offset='55%' stop-color='#0f766e'/><stop offset='100%' stop-color='#b45309'/></linearGradient></defs><rect width='900' height='360' fill='url(#g)'/><rect x='28' y='28' width='844' height='304' rx='22' fill='none' stroke='#fde68a' stroke-width='3' stroke-dasharray='10,6'/><text x='450' y='98' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='22' font-weight='800' fill='#fde68a'>DEMO BANNER AD • BARAK BAZAR</text><text x='450' y='168' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='44' font-weight='900' fill='#ffffff'>১৫ই আগস্ট পর্যন্ত সবকিছু ১০০% ফ্রি!</text><text x='450' y='228' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='24' font-weight='700' fill='#fef3c7'>দোকান • ফার্মেসি • হাসপাতাল • গাড়ি বুকিং • স্কুল</text><rect x='275' y='262' width='350' height='48' rx='24' fill='#f59e0b'/><text x='450' y='294' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='21' font-weight='900' fill='#1e1b08'>আজই ফ্রি Banner Ad দিন • 9101312193</text></svg>`)
+ };
 
-    let allRecords=[], selectedCat="ALL", currentModalMode="join", lastAdminAlertUrl="", activeThanaFilter="ALL";
-    let bannerAdsList=[], currentBannerIdx=0, bannerAutoTimer=null, videoAdsList=[], currentVideoIdx=0;
-    let deferredInstallPrompt=null;
-    let userLat=null, userLng=null, erLat=null, erLng=null, uploadedBannerDataUrl="";
+ const LOCAL_EMERGENCY={
+ Hailakandi:[
+ {type:"THANA",name:"Hailakandi Police Control / SP Office",sub:"থানা ও পুলিশ কন্ট্রোল রুম",num:"03844222343"},
+ {type:"THANA",name:"Emergency Police & Help",sub:"২৪ ঘণ্টা জরুরি পুলিশ",num:"112"},
+ {type:"HOSPITAL",name:"District Disaster Control (DEOC)",sub:"জরুরি কন্ট্রোল রুম",num:"1077"},
+ {type:"HOSPITAL",name:"Hailakandi Fire Station",sub:"অগ্নিনির্বাপণ কেন্দ্র",num:"03844222101"}
+ ],
+ Sribhumi:[
+ {type:"THANA",name:"Sribhumi (Karimganj) Police Control",sub:"থানা ও পুলিশ কন্ট্রোল রুম",num:"03843262067"},
+ {type:"HOSPITAL",name:"Sribhumi Civil Hospital",sub:"সরকারি সিভিল হাসপাতাল",num:"03843262022"},
+ {type:"HOSPITAL",name:"Sribhumi Fire Station",sub:"অগ্নিনির্বাপণ কেন্দ্র",num:"03843262101"},
+ {type:"HOSPITAL",name:"Emergency Ambulance (108)",sub:"২৪ ঘণ্টা ফ্রি অ্যাম্বুলেন্স",num:"108"}
+ ],
+ Cachar:[
+ {type:"THANA",name:"Cachar Police Control (Silchar)",sub:"পুলিশ কন্ট্রোল রুম",num:"03842234538"},
+ {type:"THANA",name:"Silchar Sadar Police Station",sub:"শিলচর সদর থানা",num:"03842234535"},
+ {type:"HOSPITAL",name:"Silchar Medical College (SMCH)",sub:"মেডিকেল কলেজ হাসপাতাল",num:"03842240179"},
+ {type:"HOSPITAL",name:"Silchar Civil Hospital",sub:"সরকারি সিভিল হাসপাতাল",num:"03842245210"},
+ {type:"HOSPITAL",name:"Silchar Fire Station",sub:"অগ্নিনির্বাপণ কেন্দ্র",num:"03842245101"}
+ ]
+ };
 
-    function isAdType(t){return ["lining","banner","ad","video"].includes(t);}
-    function isPendingAd(r){return Boolean(r)&&isAdType(r.listingType)&&(r.status==="pending"||r.approved===false);}
-    function isSafeHttpUrl(u){return typeof u==="string"&&/^https?:\/\//i.test(u.trim());}
+ let allRecords=[], selectedCat="ALL", currentModalMode="join", lastAdminAlertUrl="", activeThanaFilter="ALL";
+ let bannerAdsList=[], currentBannerIdx=0, bannerAutoTimer=null, videoAdsList=[], currentVideoIdx=0;
+ let deferredInstallPrompt=null;
+ let userLat=null, userLng=null, erLat=null, erLng=null, uploadedBannerDataUrl="", uploadedProfilePhoto="";
+ const PROFILE_PHOTO_LABELS={
+ "Online Mart & Shop":"দোকানের সামনের ছবি (ঐচ্ছিক)",
+ "Auto / Car Booking":"গাড়ি বা গাড়ির সাথে আপনার ছবি (ঐচ্ছিক)",
+ "Work & Mechanic":"আপনার কাজের বা নিজের ছবি (ঐচ্ছিক)",
+ "Doctor, Pharmacy & Hospitals":"চেম্বার, ফার্মেসি বা হাসপাতালের ছবি (ঐচ্ছিক)",
+ "Schools & Coaching":"স্কুল বা কোচিং-এর ছবি (ঐচ্ছিক)",
+ "Buy and Sell":"পণ্যের ছবি (ঐচ্ছিক)",
+ "Jobs and Tutor":"আপনার বা প্রতিষ্ঠানের ছবি (ঐচ্ছিক)"
+ };
 
-    const dropZoneEl=document.getElementById("bannerDropZone");
-    if(dropZoneEl){
-      ["dragenter","dragover"].forEach(ev=>dropZoneEl.addEventListener(ev,e=>{e.preventDefault();dropZoneEl.classList.add("drag-over");}));
-      ["dragleave","drop"].forEach(ev=>dropZoneEl.addEventListener(ev,e=>{e.preventDefault();dropZoneEl.classList.remove("drag-over");}));
-      dropZoneEl.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)handleBannerFileSelect(f);});
-    }
-    function resetBannerUpload(){
-      uploadedBannerDataUrl="";
-      const f=document.getElementById("fBannerFile"), p=document.getElementById("bannerPreviewImg"), s=document.getElementById("bannerUploadStatus");
-      if(f)f.value=""; if(p){p.src="";p.style.display="none";} if(s)s.textContent="";
-    }
-    function handleBannerFileSelect(file){
-      if(!file)return;
-      if(!file.type||!file.type.startsWith("image/"))return alert("অনুগ্রহ করে সঠিক ছবি (JPG / PNG / WebP) বেছে নিন।");
-      const st=document.getElementById("bannerUploadStatus"), prev=document.getElementById("bannerPreviewImg");
-      st.textContent="ছবি প্রসেস ও কম্প্রেস করা হচ্ছে...";
-      const reader=new FileReader();
-      reader.onload=evt=>{
-        const img=new Image();
-        img.onload=()=>{
-          const maxW=900; let w=img.width, h=img.height;
-          if(w>maxW){h=Math.round((h*maxW)/w);w=maxW;}
-          const c=document.createElement("canvas"); c.width=w; c.height=h;
-          c.getContext("2d").drawImage(img,0,0,w,h);
-          uploadedBannerDataUrl=c.toDataURL("image/jpeg",0.72);
-          const kb=Math.round((uploadedBannerDataUrl.length*3)/4/1024);
-          prev.src=uploadedBannerDataUrl; prev.style.display="block";
-          st.textContent=`✔ ব্যানার প্রস্তুত (${kb} KB)`;
-        };
-        img.onerror=()=>{st.textContent="ছবিটি পড়া যায়নি, অন্য ছবি চেষ্টা করুন।";uploadedBannerDataUrl="";};
-        img.src=evt.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
+ function isAdType(t){return ["lining","banner","ad","video"].includes(t);}
+ function isPendingAd(r){return Boolean(r)&&(r.status==="pending"||r.approved===false);}
+ function isSafeHttpUrl(u){return typeof u==="string"&&/^https?:\/\//i.test(u.trim());}
+ function isSafeRasterDataUrl(u){return typeof u==="string"&&/^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(u.trim());}
+ function openPhotoLightbox(src,title){
+ const lb=document.getElementById("photoLightbox");
+ document.getElementById("lightboxImg").src=src||"";
+ document.getElementById("lightboxCaption").textContent=title||"";
+ lb.classList.add("open");
+ }
+ function closePhotoLightbox(){document.getElementById("photoLightbox").classList.remove("open");}
 
-    if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
-    window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e;const b=document.getElementById("installAppBtn");if(b)b.style.display="inline-block";});
-    window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;const b=document.getElementById("installAppBtn");if(b)b.textContent="✔ Installed";});
-    async function triggerInstallApp(){
-      if(deferredInstallPrompt){
-        deferredInstallPrompt.prompt();
-        const ch=await deferredInstallPrompt.userChoice; deferredInstallPrompt=null;
-        if(ch&&ch.outcome==="accepted"){const b=document.getElementById("installAppBtn");if(b)b.textContent="✔ Installed";}
-      } else alert("Chrome-এর ওপরের ডানদিকে ⋮ (Three dots menu) থেকে 'Install app' অথবা 'Add to Home screen' সিলেক্ট করে Barak Bazar হোম স্ক্রিনে যুক্ত করুন।");
-    }
+ const dropZoneEl=document.getElementById("bannerDropZone");
+ if(dropZoneEl){
+ ["dragenter","dragover"].forEach(ev=>dropZoneEl.addEventListener(ev,e=>{e.preventDefault();dropZoneEl.classList.add("drag-over");}));
+ ["dragleave","drop"].forEach(ev=>dropZoneEl.addEventListener(ev,e=>{e.preventDefault();dropZoneEl.classList.remove("drag-over");}));
+ dropZoneEl.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)handleBannerFileSelect(f);});
+ }
+ function resetBannerUpload(){
+ uploadedBannerDataUrl="";
+ const f=document.getElementById("fBannerFile"), p=document.getElementById("bannerPreviewImg"), s=document.getElementById("bannerUploadStatus");
+ if(f)f.value=""; if(p){p.src="";p.style.display="none";} if(s)s.textContent="";
+ }
+ function handleBannerFileSelect(file){
+ if(!file)return;
+ if(!file.type||!file.type.startsWith("image/"))return alert("অনুগ্রহ করে সঠিক ছবি (JPG / PNG / WebP) বেছে নিন।");
+ const st=document.getElementById("bannerUploadStatus"), prev=document.getElementById("bannerPreviewImg");
+ st.textContent="ছবি প্রসেস ও কম্প্রেস করা হচ্ছে...";
+ const reader=new FileReader();
+ reader.onload=evt=>{
+ const img=new Image();
+ img.onload=()=>{
+ const maxW=900; let w=img.width, h=img.height;
+ if(w>maxW){h=Math.round((h*maxW)/w);w=maxW;}
+ const c=document.createElement("canvas"); c.width=w; c.height=h;
+ c.getContext("2d").drawImage(img,0,0,w,h);
+ uploadedBannerDataUrl=c.toDataURL("image/jpeg",0.72);
+ const kb=Math.round((uploadedBannerDataUrl.length*3)/4/1024);
+ prev.src=uploadedBannerDataUrl; prev.style.display="block";
+ st.textContent=`✔ ব্যানার প্রস্তুত (${kb} KB)`;
+ };
+ img.onerror=()=>{st.textContent="ছবিটি পড়া যায়নি, অন্য ছবি চেষ্টা করুন।";uploadedBannerDataUrl="";};
+ img.src=evt.target.result;
+ };
+ reader.readAsDataURL(file);
+ }
 
-    function normalizeCategory(raw){
-      if(!raw)return "Member";
-      const s=raw.toLowerCase().trim();
-      if(s.includes("customer"))return "Customers";
-      if(s.includes("mart")||s.includes("shop")||s.includes("grocery"))return "Online Mart & Shop";
-      if(s.includes("work")||s.includes("mechanic")||s.includes("service")||s.includes("mistri")||s.includes("repair"))return "Work & Mechanic";
-      if(s.includes("car")||s.includes("auto")||s.includes("booking")||s.includes("reserve")||s.includes("rent")||s.includes("taxi"))return "Auto / Car Booking";
-      if(s.includes("buy")||s.includes("sell")||s.includes("old"))return "Buy and Sell";
-      if(s.includes("job")||s.includes("tutor")||s.includes("tuition")||s.includes("teach"))return "Jobs and Tutor";
-      if(s.includes("doctor")||s.includes("pharmacy")||s.includes("hospital")||s.includes("nursing")||s.includes("medical")||s.includes("clinic")||s.includes("ambulance"))return "Doctor, Pharmacy & Hospitals";
-      if(s.includes("school")||s.includes("coaching")||s.includes("madrasa"))return "Schools & Coaching";
-      return raw;
-    }
-    function escapeHtml(str){return String(str||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
-    function parseGpsCoords(gpsStr){
-      if(!gpsStr||typeof gpsStr!=="string"||!gpsStr.includes(","))return null;
-      const p=gpsStr.split(",").map(s=>parseFloat(s.trim()));
-      return (p.length===2&&!Number.isNaN(p[0])&&!Number.isNaN(p[1]))?{lat:p[0],lng:p[1]}:null;
-    }
-    function distanceKm(lat1,lon1,lat2,lon2){
-      const R=6371,r=d=>(d*Math.PI)/180,dLat=r(lat2-lat1),dLon=r(lon2-lon1);
-      const a=Math.sin(dLat/2)**2+Math.cos(r(lat1))*Math.cos(r(lat2))*Math.sin(dLon/2)**2;
-      return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
-    }
-    function formatDistance(km){return (km===null||Number.isNaN(km))?"":(km<1?`${Math.round(km*1000)} মিটার দূরে`:`${km.toFixed(1)} কিমি দূরে`);}
-    function formatTimeAgo(ts){
-      if(!ts)return "";
-      const m=Math.floor((Date.now()-Number(ts))/60000);
-      if(m<1)return "এইমাত্র আপডেট"; if(m<60)return `${m} মিনিট আগে`;
-      const h=Math.floor(m/60); return h<24?`${h} ঘণ্টা আগে`:`${Math.floor(h/24)} দিন আগে`;
-    }
-    function getStatusBadgeHtml(status){
-      const s=(status||"available").toLowerCase();
-      if(s==="busy")return `<span class="st-busy">🟡 Busy (ব্যস্ত)</span>`;
-      if(s==="offline")return `<span class="st-offline">⚫ Offline / Rest</span>`;
-      return `<span class="st-avail">🟢 Available</span>`;
-    }
-    function statusRank(status){const s=(status||"available").toLowerCase();return s==="available"?0:(s==="busy"?1:2);}
+ const profileDropEl=document.getElementById("profilePhotoDropZone");
+ if(profileDropEl){
+ ["dragenter","dragover"].forEach(ev=>profileDropEl.addEventListener(ev,e=>{e.preventDefault();profileDropEl.classList.add("drag-over");}));
+ ["dragleave","drop"].forEach(ev=>profileDropEl.addEventListener(ev,e=>{e.preventDefault();profileDropEl.classList.remove("drag-over");}));
+ profileDropEl.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)handleProfilePhotoSelect(f);});
+ }
+ function resetProfilePhoto(){
+ uploadedProfilePhoto="";
+ const f=document.getElementById("fProfilePhotoFile"), p=document.getElementById("profilePreviewImg"), s=document.getElementById("profileUploadStatus"), rb=document.getElementById("btnRemoveProfilePhoto");
+ if(f)f.value=""; if(p){p.src="";p.style.display="none";} if(s)s.textContent=""; if(rb)rb.style.display="none";
+ }
+ function removeProfilePhotoAndSync(){resetProfilePhoto();syncJoinApprovalUI();}
+ function handleProfilePhotoSelect(file){
+ if(!file)return;
+ if(!file.type||!file.type.startsWith("image/"))return alert("অনুগ্রহ করে সঠিক ছবি (JPG / PNG / WebP) বেছে নিন।");
+ const st=document.getElementById("profileUploadStatus"), prev=document.getElementById("profilePreviewImg"), rb=document.getElementById("btnRemoveProfilePhoto");
+ st.textContent="ছবি প্রসেস ও কম্প্রেস করা হচ্ছে...";
+ const reader=new FileReader();
+ reader.onload=evt=>{
+ const img=new Image();
+ img.onload=()=>{
+ const compress=(maxDim,q)=>{
+ let w=img.width, h=img.height;
+ if(w>maxDim||h>maxDim){
+ if(w>=h){h=Math.round((h*maxDim)/w);w=maxDim;}
+ else{w=Math.round((w*maxDim)/h);h=maxDim;}
+ }
+ const c=document.createElement("canvas"); c.width=w; c.height=h;
+ c.getContext("2d").drawImage(img,0,0,w,h);
+ return c.toDataURL("image/jpeg",q);
+ };
+ let out=compress(480,0.70);
+ if(out.length>95000)out=compress(420,0.58);
+ if(out.length>112000)out=compress(340,0.52);
+ if(out.length>118000){
+ uploadedProfilePhoto=""; prev.style.display="none"; rb.style.display="none";
+ st.textContent="ছবিটি অনেক বড়, অনুগ্রহ করে অন্য একটি ছবি দিন।";
+ syncJoinApprovalUI(); return;
+ }
+ uploadedProfilePhoto=out;
+ const kb=Math.round((uploadedProfilePhoto.length*3)/4/1024);
+ prev.src=uploadedProfilePhoto; prev.style.display="block"; rb.style.display="inline-block";
+ st.textContent=`✔ ছবি প্রস্তুত (${kb} KB) — অ্যাডমিন Approve করলেই লাইভ হবে`;
+ syncJoinApprovalUI();
+ };
+ img.onerror=()=>{st.textContent="ছবিটি পড়া যায়নি, অন্য ছবি চেষ্টা করুন।";uploadedProfilePhoto="";syncJoinApprovalUI();};
+ img.src=evt.target.result;
+ };
+ reader.readAsDataURL(file);
+ }
+ function syncJoinApprovalUI(){
+ const an=document.getElementById("adApprovalNote"), sb=document.getElementById("directJoinBtn");
+ const isAd=currentModalMode!=="join", cat=document.getElementById("fCategory").value;
+ const hasPhoto=(!isAd&&cat!=="Customers"&&Boolean(uploadedProfilePhoto));
+ if(isAd){
+ an.innerHTML="🛡️ নিরাপত্তা যাচাই: <b>Lining, Banner ও Video Ad</b> জমা দেওয়ার পর অ্যাডমিন যাচাই করে <b>Approve</b> করলেই সবার জন্য লাইভ হবে।";
+ an.style.display="block";
+ sb.textContent="⏳ যাচাইয়ের জন্য জমা দিন";
+ }else if(hasPhoto){
+ an.innerHTML="🛡️ ছবি যাচাই: ছবি যুক্ত করায় আপনার জয়েনটি অ্যাডমিন যাচাই করে <b>Approve</b> করার পর সবার জন্য লাইভ হবে। (ছবি না দিলে সাথে সাথে লাইভ হয়।)";
+ an.style.display="block";
+ sb.textContent="⏳ ছবিসহ যাচাইয়ের জন্য জমা দিন";
+ }else{
+ an.style.display="none";
+ sb.textContent="⚡ সাথে সাথে Auto Join করুন";
+ }
+ }
 
-    function enableNearMeSort(){
-      const st=document.getElementById("nearMeStatus"), btn=document.getElementById("nearMeBtn"), rb=document.getElementById("nearResetBtn");
-      if(!navigator.geolocation)return alert("আপনার ব্রাউজারে GPS সাপোর্ট করছে না।");
-      st.textContent="আপনার বর্তমান অবস্থান নেওয়া হচ্ছে...";
-      navigator.geolocation.getCurrentPosition(pos=>{
-        userLat=pos.coords.latitude; userLng=pos.coords.longitude;
-        btn.classList.add("active"); btn.textContent="✔ কাছের তালিকা চালু"; rb.style.display="inline-block";
-        st.textContent="কাছের থেকে দূরের ক্রমে তালিকা সাজানো হয়েছে।";
-        renderListings(); document.getElementById("listingsAnchor").scrollIntoView({behavior:"smooth"});
-      },()=>{st.textContent="লোকেশন পাওয়া যায়নি। ফোনের GPS চালু করে আবার চেষ্টা করুন।";alert("লোকেশন পারমিশন অন করে আবার চেষ্টা করুন।");},{enableHighAccuracy:true,timeout:12000});
-    }
-    function clearNearMeSort(){
-      userLat=null; userLng=null;
-      const b=document.getElementById("nearMeBtn"); b.classList.remove("active"); b.textContent="📍 কাছের তালিকা (GPS)";
-      document.getElementById("nearResetBtn").style.display="none";
-      document.getElementById("nearMeStatus").textContent='দূরত্ব অনুযায়ী (মিটার/কিমি) কাছের দোকান, গাড়ি বা মেকানিক দেখতে "কাছের তালিকা (GPS)" চাপুন।';
-      renderListings();
-    }
-    function syncCategoryFormUI(){
-      const cat=document.getElementById("fCategory").value;
-      const isFixed=FIXED_CATEGORIES.includes(cat), isMob=MOBILE_CATEGORIES.includes(cat), isCust=cat==="Customers";
-      document.getElementById("fixedGpsNotice").style.display=isFixed?"block":"none";
-      document.getElementById("mobileStatusField").style.display=isMob?"block":"none";
-      document.getElementById("customerPrivacyNote").style.display=isCust?"block":"none";
-      document.getElementById("gpsFormGroup").style.display=isCust?"none":"block";
-      document.getElementById("lblGps").textContent=isFixed?"Fixed GPS লোকেশন (বাধ্যতামূলক) *":(isMob?"বর্তমান অবস্থান / GPS (আপডেটযোগ্য)":"GPS লোকেশন (ঐচ্ছিক)");
-    }
-    function updateCategoryCounts(){
-      const liveRecs=allRecords.filter(r=>!isPendingAd(r));
-      document.getElementById("totalStat").textContent=liveRecs.filter(r=>r.category!=="Customers").length;
-      ALL_CATS.forEach(cat=>{
-        const cnt=liveRecs.filter(r=>r.category===cat).length, el=document.getElementById("cnt-"+cat);
-        if(el&&cnt>0)el.textContent=cat==="Customers"?`${cnt} জন গ্রাহক যুক্ত`:`${cnt} টি তালিকা সক্রিয়`;
-      });
-    }
-    function getYouTubeEmbedUrl(url){
-      if(!url)return "";
-      const m=url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      return m?`https://www.youtube.com/embed/${m[1]}?rel=0`:"";
-    }
-    function isVideoUrl(url){return Boolean(getYouTubeEmbedUrl(url))||/\.(mp4|webm|ogg)(\?.*)?$/i.test(url||"");}
+ if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
+ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e;const b=document.getElementById("installAppBtn");if(b)b.style.display="inline-block";});
+ window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;const b=document.getElementById("installAppBtn");if(b)b.textContent="✔ Installed";});
+ async function triggerInstallApp(){
+ if(deferredInstallPrompt){
+ deferredInstallPrompt.prompt();
+ const ch=await deferredInstallPrompt.userChoice; deferredInstallPrompt=null;
+ if(ch&&ch.outcome==="accepted"){const b=document.getElementById("installAppBtn");if(b)b.textContent="✔ Installed";}
+ } else alert("Chrome-এর ওপরের ডানদিকে ⋮ (Three dots menu) থেকে 'Install app' অথবা 'Add to Home screen' সিলেক্ট করে Barak Bazar হোম স্ক্রিনে যুক্ত করুন।");
+ }
 
-    function updateTopLiningAndMedia(){
-      const liveRecs=allRecords.filter(r=>!isPendingAd(r));
-      const p1="🎉 শুভ উদ্বোধন ১লা জানুয়ারি! আগামী ১৫ই আগস্ট পর্যন্ত Barak Bazar-এ Joining, Lining Ad এবং Banner/Video Advertise Post-সহ সবকিছু ১০০% ফ্রি!";
-      const p2="⚡ আপনার দোকান, গাড়ি বুকিং, ডাক্তার, ফার্মেসি, হাসপাতাল, স্কুল বা কোচিং-এর চলমান লাইনিং অ্যাড ফ্রিতে চালাতে '+ Lining Ad দিন' বাটনে ক্লিক করুন!";
-      const items=liveRecs.filter(r=>isAdType(r.listingType));
-      const el1=document.getElementById("liningAdLine1"), el2=document.getElementById("liningAdLine2");
-      if(items.length===0){el1.textContent=p1;el2.textContent=p2;}
-      else if(items.length===1){const a=items[0],t=`⚡ ${a.name} (${a.district}): ${a.desc||a.category} — 📞 ${a.phone}`;el1.textContent=`${t}   ★   ${p1}`;el2.textContent=`${p2}   ★   ${t}`;}
-      else{
-        const r1=[],r2=[];
-        items.forEach((a,i)=>{const t=`⚡ ${a.name} (${a.district}): ${a.desc||a.category} — 📞 ${a.phone}`;(i%2===0?r1:r2).push(t);});
-        el1.textContent=`${r1.join("   ★   ")}   ★   ${p1}`; el2.textContent=`${r2.join("   ★   ")}   ★   ${p2}`;
-      }
-      const realBanners=liveRecs.filter(r=>r.listingType!=="video"&&r.mediaUrl&&r.mediaUrl.trim().length>5&&!isVideoUrl(r.mediaUrl));
-      const realVideos=liveRecs.filter(r=>r.mediaUrl&&r.mediaUrl.trim().length>5&&isVideoUrl(r.mediaUrl));
-      bannerAdsList=realBanners.length>0?[...realBanners,DEMO_BANNER_AD]:[DEMO_BANNER_AD];
-      videoAdsList=realVideos;
-      if(currentBannerIdx>=bannerAdsList.length)currentBannerIdx=0;
-      if(currentVideoIdx>=videoAdsList.length)currentVideoIdx=0;
-      renderCurrentBannerSlide(); renderCurrentVideoSlide();
-    }
-    function showBannerFallback(boxEl,ad){
-      const linkBtn=isSafeHttpUrl(ad.mediaUrl)
-        ?`<a class="media-fallback-btn" target="_blank" rel="noopener" href="${escapeHtml(ad.mediaUrl)}">🔗 ভিজিট করুন</a>`
-        :`<button type="button" class="media-fallback-btn" onclick="openModal('banner')">+ ফ্রি Banner Ad দিন</button>`;
-      boxEl.innerHTML=`<div class="media-fallback-card"><h4>📢 ${escapeHtml(ad.name)} (${escapeHtml(ad.district)})</h4><p>${escapeHtml(ad.desc||ad.address||ad.category||"Barak Bazar Featured Banner")}</p>${linkBtn}</div>`;
-    }
-    function renderCurrentBannerSlide(){
-      if(bannerAutoTimer){clearInterval(bannerAutoTimer);bannerAutoTimer=null;}
-      const ad=bannerAdsList[currentBannerIdx], box=document.getElementById("bannerAdMediaBox");
-      box.innerHTML="";
-      const img=document.createElement("img"); img.src=ad.mediaUrl; img.alt=ad.name||"Banner Ad";
-      img.onerror=()=>showBannerFallback(box,ad);
-      box.appendChild(img);
-      document.getElementById("bannerSlideCounter").textContent=`${currentBannerIdx+1} / ${bannerAdsList.length}`;
-      document.getElementById("bannerSlideTitle").textContent=`${ad.name} (${ad.district})`;
-      document.getElementById("bannerSlideSub").textContent=ad.desc||ad.address||ad.category||"Barak Bazar";
-      const ph=String(ad.phone||"").replace(/\D/g,""), cl=document.getElementById("bannerSlideCall");
-      cl.style.display=ph?"inline-block":"none"; if(ph)cl.href=`tel:${ph}`;
-      document.getElementById("btnPrevBanner").style.display=bannerAdsList.length>1?"inline-block":"none";
-      document.getElementById("btnNextBanner").style.display=bannerAdsList.length>1?"inline-block":"none";
-      if(bannerAdsList.length>1)bannerAutoTimer=setInterval(()=>changeBannerSlide(1),6000);
-    }
-    function changeBannerSlide(step){if(bannerAdsList.length<=1)return;currentBannerIdx=(currentBannerIdx+step+bannerAdsList.length)%bannerAdsList.length;renderCurrentBannerSlide();}
+ function normalizeCategory(raw){
+ if(!raw)return "Member";
+ const s=raw.toLowerCase().trim();
+ if(s.includes("customer"))return "Customers";
+ if(s.includes("mart")||s.includes("shop")||s.includes("grocery"))return "Online Mart & Shop";
+ if(s.includes("work")||s.includes("mechanic")||s.includes("service")||s.includes("mistri")||s.includes("repair"))return "Work & Mechanic";
+ if(s.includes("car")||s.includes("auto")||s.includes("booking")||s.includes("reserve")||s.includes("rent")||s.includes("taxi"))return "Auto / Car Booking";
+ if(s.includes("buy")||s.includes("sell")||s.includes("old"))return "Buy and Sell";
+ if(s.includes("job")||s.includes("tutor")||s.includes("tuition")||s.includes("teach"))return "Jobs and Tutor";
+ if(s.includes("doctor")||s.includes("pharmacy")||s.includes("hospital")||s.includes("nursing")||s.includes("medical")||s.includes("clinic")||s.includes("ambulance"))return "Doctor, Pharmacy & Hospitals";
+ if(s.includes("school")||s.includes("coaching")||s.includes("madrasa"))return "Schools & Coaching";
+ return raw;
+ }
+ function escapeHtml(str){return String(str||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+ function parseGpsCoords(gpsStr){
+ if(!gpsStr||typeof gpsStr!=="string"||!gpsStr.includes(","))return null;
+ const p=gpsStr.split(",").map(s=>parseFloat(s.trim()));
+ return (p.length===2&&!Number.isNaN(p[0])&&!Number.isNaN(p[1]))?{lat:p[0],lng:p[1]}:null;
+ }
+ function distanceKm(lat1,lon1,lat2,lon2){
+ const R=6371,r=d=>(d*Math.PI)/180,dLat=r(lat2-lat1),dLon=r(lon2-lon1);
+ const a=Math.sin(dLat/2)**2+Math.cos(r(lat1))*Math.cos(r(lat2))*Math.sin(dLon/2)**2;
+ return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+ }
+ function formatDistance(km){return (km===null||Number.isNaN(km))?"":(km<1?`${Math.round(km*1000)} মিটার দূরে`:`${km.toFixed(1)} কিমি দূরে`);}
+ function formatTimeAgo(ts){
+ if(!ts)return "";
+ const m=Math.floor((Date.now()-Number(ts))/60000);
+ if(m<1)return "এইমাত্র আপডেট"; if(m<60)return `${m} মিনিট আগে`;
+ const h=Math.floor(m/60); return h<24?`${h} ঘণ্টা আগে`:`${Math.floor(h/24)} দিন আগে`;
+ }
+ function getStatusBadgeHtml(status){
+ const s=(status||"available").toLowerCase();
+ if(s==="busy")return `<span class="st-busy">🟡 Busy (ব্যস্ত)</span>`;
+ if(s==="offline")return `<span class="st-offline">⚫ Offline / Rest</span>`;
+ return `<span class="st-avail">🟢 Available</span>`;
+ }
+ function statusRank(status){const s=(status||"available").toLowerCase();return s==="available"?0:(s==="busy"?1:2);}
 
-    function renderCurrentVideoSlide(){
-      const box=document.getElementById("videoAdMediaBox"), cl=document.getElementById("videoSlideCall");
-      if(videoAdsList.length===0){
-        box.innerHTML=`<div class="media-fallback-card vid-promo"><h4>🎬 আপনার ব্যবসার ফ্রি Video Ad দিন!</h4><p>YouTube বা MP4 ভিডিও লিংক দিয়ে আগামী ১৫ই আগস্ট পর্যন্ত সম্পূর্ণ ফ্রিতে আপনার দোকান, হাসপাতাল বা কোচিং প্রচার করুন।</p><button type="button" class="media-fallback-btn" onclick="openModal('video')">+ এখনই ফ্রি Video Ad দিন</button></div>`;
-        document.getElementById("videoSlideCounter").textContent="0 / 0";
-        document.getElementById("videoSlideTitle").textContent="Barak Bazar • Video Advertise";
-        document.getElementById("videoSlideSub").textContent="এখনো কোনো ভিডিও অ্যাড নেই — প্রথম ফ্রি ভিডিও অ্যাড দিন!";
-        cl.style.display="inline-block"; cl.href="tel:9101312193";
-        document.getElementById("btnPrevVideo").style.display="none"; document.getElementById("btnNextVideo").style.display="none";
-        return;
-      }
-      const ad=videoAdsList[currentVideoIdx], url=ad.mediaUrl.trim(), yt=getYouTubeEmbedUrl(url);
-      box.innerHTML=yt?`<iframe src="${escapeHtml(yt)}" allowfullscreen></iframe>`:`<video src="${escapeHtml(url)}" controls playsinline muted loop></video>`;
-      document.getElementById("videoSlideCounter").textContent=`${currentVideoIdx+1} / ${videoAdsList.length}`;
-      document.getElementById("videoSlideTitle").textContent=`${ad.name} (${ad.district})`;
-      document.getElementById("videoSlideSub").textContent=ad.desc||ad.address||ad.category||"Barak Bazar";
-      const ph=String(ad.phone||"").replace(/\D/g,"");
-      cl.style.display=ph?"inline-block":"none"; if(ph)cl.href=`tel:${ph}`;
-      document.getElementById("btnPrevVideo").style.display=videoAdsList.length>1?"inline-block":"none";
-      document.getElementById("btnNextVideo").style.display=videoAdsList.length>1?"inline-block":"none";
-    }
-    function changeVideoSlide(step){if(videoAdsList.length<=1)return;currentVideoIdx=(currentVideoIdx+step+videoAdsList.length)%videoAdsList.length;renderCurrentVideoSlide();}
+ function enableNearMeSort(){
+ const st=document.getElementById("nearMeStatus"), btn=document.getElementById("nearMeBtn"), rb=document.getElementById("nearResetBtn");
+ if(!navigator.geolocation)return alert("আপনার ব্রাউজারে GPS সাপোর্ট করছে না।");
+ st.textContent="আপনার বর্তমান অবস্থান নেওয়া হচ্ছে...";
+ navigator.geolocation.getCurrentPosition(pos=>{
+ userLat=pos.coords.latitude; userLng=pos.coords.longitude;
+ btn.classList.add("active"); btn.textContent="✔ কাছের তালিকা চালু"; rb.style.display="inline-block";
+ st.textContent="কাছের থেকে দূরের ক্রমে তালিকা সাজানো হয়েছে।";
+ renderListings(); document.getElementById("listingsAnchor").scrollIntoView({behavior:"smooth"});
+ },()=>{st.textContent="লোকেশন পাওয়া যায়নি। ফোনের GPS চালু করে আবার চেষ্টা করুন।";alert("লোকেশন পারমিশন অন করে আবার চেষ্টা করুন।");},{enableHighAccuracy:true,timeout:12000});
+ }
+ function clearNearMeSort(){
+ userLat=null; userLng=null;
+ const b=document.getElementById("nearMeBtn"); b.classList.remove("active"); b.textContent="📍 কাছের তালিকা (GPS)";
+ document.getElementById("nearResetBtn").style.display="none";
+ document.getElementById("nearMeStatus").textContent='দূরত্ব অনুযায়ী (মিটার/কিমি) কাছের দোকান, গাড়ি বা মেকানিক দেখতে "কাছের তালিকা (GPS)" চাপুন।';
+ renderListings();
+ }
+ function syncCategoryFormUI(){
+ const cat=document.getElementById("fCategory").value;
+ const isFixed=FIXED_CATEGORIES.includes(cat), isMob=MOBILE_CATEGORIES.includes(cat), isCust=cat==="Customers";
+ document.getElementById("fixedGpsNotice").style.display=isFixed?"block":"none";
+ document.getElementById("mobileStatusField").style.display=isMob?"block":"none";
+ document.getElementById("customerPrivacyNote").style.display=isCust?"block":"none";
+ document.getElementById("gpsFormGroup").style.display=isCust?"none":"block";
+ document.getElementById("lblGps").textContent=isFixed?"Fixed GPS লোকেশন (বাধ্যতামূলক) *":(isMob?"বর্তমান অবস্থান / GPS (আপডেটযোগ্য)":"GPS লোকেশন (ঐচ্ছিক)");
+ const showProfilePhoto=(currentModalMode==="join"&&!isCust);
+ document.getElementById("profilePhotoField").style.display=showProfilePhoto?"block":"none";
+ if(isCust)resetProfilePhoto();
+ if(showProfilePhoto)document.getElementById("lblProfilePhoto").textContent=PROFILE_PHOTO_LABELS[cat]||"দোকান / গাড়ি / নিজের ছবি (ঐচ্ছিক)";
+ syncJoinApprovalUI();
+ }
+ function updateCategoryCounts(){
+ const liveRecs=allRecords.filter(r=>!isPendingAd(r));
+ document.getElementById("totalStat").textContent=liveRecs.filter(r=>r.category!=="Customers").length;
+ ALL_CATS.forEach(cat=>{
+ const cnt=liveRecs.filter(r=>r.category===cat).length, el=document.getElementById("cnt-"+cat);
+ if(el&&cnt>0)el.textContent=cat==="Customers"?`${cnt} জন গ্রাহক যুক্ত`:`${cnt} টি তালিকা সক্রিয়`;
+ });
+ }
+ function getYouTubeEmbedUrl(url){
+ if(!url)return "";
+ const m=url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+ return m?`https://www.youtube.com/embed/${m[1]}?rel=0`:"";
+ }
+ function isVideoUrl(url){return Boolean(getYouTubeEmbedUrl(url))||/\.(mp4|webm|ogg)(\?.*)?$/i.test(url||"");}
 
-    async function loadRecords(){
-      try{
-        const res=await fetch(DB_URL);
-        if(!res.ok)throw new Error("HTTP "+res.status);
-        const data=await res.json();
-        allRecords=[];
-        if(data&&typeof data==="object"){
-          Object.keys(data).forEach(key=>{
-            const it=data[key];
-            if(it&&typeof it==="object"){
-              const lType=it.listingType||"join";
-              const isPend=isAdType(lType)&&(it.status==="pending"||it.approved===false);
-              allRecords.push({
-                id:key, name:it.name||it.title||it.shopName||"Member",
-                category:normalizeCategory(it.category||it.type||"Member"),
-                listingType:lType, mediaUrl:it.mediaUrl||"", memberCode:it.memberCode||"",
-                district:it.district||"Hailakandi", address:it.address||it.location||"",
-                phone:String(it.phone||it.mobile||it.whatsapp||"").trim(),
-                desc:it.desc||it.description||it.details||"",
-                gps:it.gps||(it.lat&&it.lng?`${it.lat}, ${it.lng}`:""),
-                availabilityStatus:it.availabilityStatus||"available",
-                lastLocationUpdate:it.lastLocationUpdate||it.timestamp||0,
-                status:isPend?"pending":(it.status||"active"),
-                approved:!isPend,
-                timestamp:it.timestamp||0
-              });
-            }
-          });
-        }
-        allRecords.reverse();
-        updateCategoryCounts(); updateTopLiningAndMedia(); renderListings();
-      }catch(e){
-        updateTopLiningAndMedia();
-        document.getElementById("listingsContainer").innerHTML='<div class="status-msg">ইন্টারনেট সংযোগ পরীক্ষা করে পেজটি রিফ্রেশ করুন।</div>';
-      }
-    }
+ function updateTopLiningAndMedia(){
+ const liveRecs=allRecords.filter(r=>!isPendingAd(r));
+ const p1="🎉 শুভ উদ্বোধন ১লা জানুয়ারি! আগামী ১৫ই আগস্ট পর্যন্ত Barak Bazar-এ Joining, Lining Ad এবং Banner/Video Advertise Post-সহ সবকিছু ১০০% ফ্রি!";
+ const p2="⚡ আপনার দোকান, গাড়ি বুকিং, ডাক্তার, ফার্মেসি, হাসপাতাল, স্কুল বা কোচিং-এর চলমান লাইনিং অ্যাড ফ্রিতে চালাতে '+ Lining Ad দিন' বাটনে ক্লিক করুন!";
+ const items=liveRecs.filter(r=>isAdType(r.listingType));
+ const el1=document.getElementById("liningAdLine1"), el2=document.getElementById("liningAdLine2");
+ if(items.length===0){el1.textContent=p1;el2.textContent=p2;}
+ else if(items.length===1){const a=items[0],t=`⚡ ${a.name} (${a.district}): ${a.desc||a.category} — 📞 ${a.phone}`;el1.textContent=`${t} ★ ${p1}`;el2.textContent=`${p2} ★ ${t}`;}
+ else{
+ const r1=[],r2=[];
+ items.forEach((a,i)=>{const t=`⚡ ${a.name} (${a.district}): ${a.desc||a.category} — 📞 ${a.phone}`;(i%2===0?r1:r2).push(t);});
+ el1.textContent=`${r1.join(" ★ ")} ★ ${p1}`; el2.textContent=`${r2.join(" ★ ")} ★ ${p2}`;
+ }
+ const realBanners=liveRecs.filter(r=>r.listingType!=="video"&&r.mediaUrl&&r.mediaUrl.trim().length>5&&!isVideoUrl(r.mediaUrl));
+ const realVideos=liveRecs.filter(r=>r.mediaUrl&&r.mediaUrl.trim().length>5&&isVideoUrl(r.mediaUrl));
+ bannerAdsList=realBanners.length>0?[...realBanners,DEMO_BANNER_AD]:[DEMO_BANNER_AD];
+ videoAdsList=realVideos;
+ if(currentBannerIdx>=bannerAdsList.length)currentBannerIdx=0;
+ if(currentVideoIdx>=videoAdsList.length)currentVideoIdx=0;
+ renderCurrentBannerSlide(); renderCurrentVideoSlide();
+ }
+ function showBannerFallback(boxEl,ad){
+ const linkBtn=isSafeHttpUrl(ad.mediaUrl)
+ ?`<a class="media-fallback-btn" target="_blank" rel="noopener" href="${escapeHtml(ad.mediaUrl)}">🔗 ভিজিট করুন</a>`
+ :`<button type="button" class="media-fallback-btn" onclick="openModal('banner')">+ ফ্রি Banner Ad দিন</button>`;
+ boxEl.innerHTML=`<div class="media-fallback-card"><h4>📢 ${escapeHtml(ad.name)} (${escapeHtml(ad.district)})</h4><p>${escapeHtml(ad.desc||ad.address||ad.category||"Barak Bazar Featured Banner")}</p>${linkBtn}</div>`;
+ }
+ function renderCurrentBannerSlide(){
+ if(bannerAutoTimer){clearInterval(bannerAutoTimer);bannerAutoTimer=null;}
+ const ad=bannerAdsList[currentBannerIdx], box=document.getElementById("bannerAdMediaBox");
+ box.innerHTML="";
+ const img=document.createElement("img"); img.src=ad.mediaUrl; img.alt=ad.name||"Banner Ad";
+ img.onerror=()=>showBannerFallback(box,ad);
+ box.appendChild(img);
+ document.getElementById("bannerSlideCounter").textContent=`${currentBannerIdx+1} / ${bannerAdsList.length}`;
+ document.getElementById("bannerSlideTitle").textContent=`${ad.name} (${ad.district})`;
+ document.getElementById("bannerSlideSub").textContent=ad.desc||ad.address||ad.category||"Barak Bazar";
+ const ph=String(ad.phone||"").replace(/\D/g,""), cl=document.getElementById("bannerSlideCall");
+ cl.style.display=ph?"inline-block":"none"; if(ph)cl.href=`tel:${ph}`;
+ document.getElementById("btnPrevBanner").style.display=bannerAdsList.length>1?"inline-block":"none";
+ document.getElementById("btnNextBanner").style.display=bannerAdsList.length>1?"inline-block":"none";
+ if(bannerAdsList.length>1)bannerAutoTimer=setInterval(()=>changeBannerSlide(1),6000);
+ }
+ function changeBannerSlide(step){if(bannerAdsList.length<=1)return;currentBannerIdx=(currentBannerIdx+step+bannerAdsList.length)%bannerAdsList.length;renderCurrentBannerSlide();}
 
-    function selectCategory(cat,el){
-      selectedCat=cat;
-      document.querySelectorAll(".cat-card").forEach(c=>c.classList.remove("active"));
-      if(el)el.classList.add("active");
-      document.getElementById("activeCatLabel").textContent=cat==="ALL"?"All Options":cat;
-      renderListings();
-    }
-    function quickSearch(term){
-      document.getElementById("searchInput").value=term;
-      if(!term){selectCategory("ALL",document.querySelector("[data-cat='ALL']"));document.getElementById("districtFilter").value="ALL";}
-      renderListings();
-    }
-    function filterByDistrict(dist){document.getElementById("districtFilter").value=dist;renderListings();document.getElementById("listingsAnchor").scrollIntoView({behavior:"smooth"});}
+ function renderCurrentVideoSlide(){
+ const box=document.getElementById("videoAdMediaBox"), cl=document.getElementById("videoSlideCall");
+ if(videoAdsList.length===0){
+ box.innerHTML=`<div class="media-fallback-card vid-promo"><h4>🎬 আপনার ব্যবসার ফ্রি Video Ad দিন!</h4><p>YouTube বা MP4 ভিডিও লিংক দিয়ে আগামী ১৫ই আগস্ট পর্যন্ত সম্পূর্ণ ফ্রিতে আপনার দোকান, হাসপাতাল বা কোচিং প্রচার করুন।</p><button type="button" class="media-fallback-btn" onclick="openModal('video')">+ এখনই ফ্রি Video Ad দিন</button></div>`;
+ document.getElementById("videoSlideCounter").textContent="0 / 0";
+ document.getElementById("videoSlideTitle").textContent="Barak Bazar • Video Advertise";
+ document.getElementById("videoSlideSub").textContent="এখনো কোনো ভিডিও অ্যাড নেই — প্রথম ফ্রি ভিডিও অ্যাড দিন!";
+ cl.style.display="inline-block"; cl.href="tel:9101312193";
+ document.getElementById("btnPrevVideo").style.display="none"; document.getElementById("btnNextVideo").style.display="none";
+ return;
+ }
+ const ad=videoAdsList[currentVideoIdx], url=ad.mediaUrl.trim(), yt=getYouTubeEmbedUrl(url);
+ box.innerHTML=yt?`<iframe src="${escapeHtml(yt)}" allowfullscreen></iframe>`:`<video src="${escapeHtml(url)}" controls playsinline muted loop></video>`;
+ document.getElementById("videoSlideCounter").textContent=`${currentVideoIdx+1} / ${videoAdsList.length}`;
+ document.getElementById("videoSlideTitle").textContent=`${ad.name} (${ad.district})`;
+ document.getElementById("videoSlideSub").textContent=ad.desc||ad.address||ad.category||"Barak Bazar";
+ const ph=String(ad.phone||"").replace(/\D/g,"");
+ cl.style.display=ph?"inline-block":"none"; if(ph)cl.href=`tel:${ph}`;
+ document.getElementById("btnPrevVideo").style.display=videoAdsList.length>1?"inline-block":"none";
+ document.getElementById("btnNextVideo").style.display=videoAdsList.length>1?"inline-block":"none";
+ }
+ function changeVideoSlide(step){if(videoAdsList.length<=1)return;currentVideoIdx=(currentVideoIdx+step+videoAdsList.length)%videoAdsList.length;renderCurrentVideoSlide();}
 
-    function renderListings(){
-      const q=document.getElementById("searchInput").value.toLowerCase().trim(), dist=document.getElementById("districtFilter").value, container=document.getElementById("listingsContainer");
-      let filtered=allRecords.filter(it=>{
-        if(isPendingAd(it))return false;
-        const mCat=selectedCat==="ALL"?it.category!=="Customers":it.category===selectedCat;
-        const mDist=dist==="ALL"||it.district.toLowerCase()===dist.toLowerCase();
-        const txt=selectedCat==="Customers"?`${it.name} ${it.district}`.toLowerCase():`${it.name} ${it.category} ${it.district} ${it.address} ${it.desc}`.toLowerCase();
-        return mCat&&mDist&&(!q||txt.includes(q));
-      });
-      const isMobTab=MOBILE_CATEGORIES.includes(selectedCat);
-      if(userLat!==null&&userLng!==null&&selectedCat!=="Customers"){
-        filtered=filtered.map(it=>{const c=parseGpsCoords(it.gps);return {...it,_distKm:c?distanceKm(userLat,userLng,c.lat,c.lng):null};}).sort((a,b)=>{
-          if(isMobTab){const sr=statusRank(a.availabilityStatus)-statusRank(b.availabilityStatus);if(sr!==0)return sr;}
-          if(a._distKm===null&&b._distKm===null)return 0; if(a._distKm===null)return 1; if(b._distKm===null)return -1;
-          return a._distKm-b._distKm;
-        });
-      } else if(isMobTab) filtered.sort((a,b)=>statusRank(a.availabilityStatus)-statusRank(b.availabilityStatus));
+ async function loadRecords(){
+ try{
+ const res=await fetch(DB_URL);
+ if(!res.ok)throw new Error("HTTP "+res.status);
+ const data=await res.json();
+ allRecords=[];
+ if(data&&typeof data==="object"){
+ Object.keys(data).forEach(key=>{
+ const it=data[key];
+ if(it&&typeof it==="object"){
+ const lType=it.listingType||"join";
+ const isPend=(it.status==="pending"||it.approved===false);
+ allRecords.push({
+ id:key, name:it.name||it.title||it.shopName||"Member",
+ category:normalizeCategory(it.category||it.type||"Member"),
+ listingType:lType, mediaUrl:it.mediaUrl||"", profilePhoto:it.profilePhoto||"", memberCode:it.memberCode||"",
+ district:it.district||"Hailakandi", address:it.address||it.location||"",
+ phone:String(it.phone||it.mobile||it.whatsapp||"").trim(),
+ desc:it.desc||it.description||it.details||"",
+ gps:it.gps||(it.lat&&it.lng?`${it.lat}, ${it.lng}`:""),
+ availabilityStatus:it.availabilityStatus||"available",
+ lastLocationUpdate:it.lastLocationUpdate||it.timestamp||0,
+ status:isPend?"pending":(it.status||"active"),
+ approved:!isPend,
+ timestamp:it.timestamp||0
+ });
+ }
+ });
+ }
+ allRecords.reverse();
+ updateCategoryCounts(); updateTopLiningAndMedia(); renderListings();
+ }catch(e){
+ updateTopLiningAndMedia();
+ document.getElementById("listingsContainer").innerHTML='<div class="status-msg">ইন্টারনেট সংযোগ পরীক্ষা করে পেজটি রিফ্রেশ করুন।</div>';
+ }
+ }
 
-      document.getElementById("countBadge").textContent=selectedCat==="Customers"?`${filtered.length} জন গ্রাহক`:`${filtered.length} টি তালিকা`;
-      if(filtered.length===0){container.innerHTML=`<div class="status-msg">এই বিভাগে এখনো কোনো তালিকা যোগ করা হয়নি। ওপরে <b>+ Join</b> বাটনে চাপ দিয়ে Auto Join করুন!</div>`;return;}
+ function selectCategory(cat,el){
+ selectedCat=cat;
+ document.querySelectorAll(".cat-card").forEach(c=>c.classList.remove("active"));
+ if(el)el.classList.add("active");
+ document.getElementById("activeCatLabel").textContent=cat==="ALL"?"All Options":cat;
+ renderListings();
+ }
+ function quickSearch(term){
+ document.getElementById("searchInput").value=term;
+ if(!term){selectCategory("ALL",document.querySelector("[data-cat='ALL']"));document.getElementById("districtFilter").value="ALL";}
+ renderListings();
+ }
+ function filterByDistrict(dist){document.getElementById("districtFilter").value=dist;renderListings();document.getElementById("listingsAnchor").scrollIntoView({behavior:"smooth"});}
 
-      container.innerHTML=filtered.map(it=>{
-        if(it.category==="Customers"){
-          return `<div class="listing-card is-customer"><div class="card-top"><span class="card-badge">👥 Customer • ${escapeHtml(it.district)}</span><span class="verified-tag">✔ Verified Customer</span></div><div class="card-title">${escapeHtml(it.name)}</div></div>`;
-        }
-        const ph=it.phone.replace(/\D/g,""), wa=ph.length===10?"91"+ph:ph;
-        const gpsQ=it.gps?it.gps.replace(/\s+/g,""):encodeURIComponent(`${it.address}, ${it.district}`);
-        const gpsLbl=it.gps?` [GPS: ${it.gps}]`:"";
-        const isVid=it.listingType==="video", isAd=it.listingType==="ad"||it.listingType==="banner", isLin=it.listingType==="lining", isMob=MOBILE_CATEGORIES.includes(it.category);
-        let badge=`<span class="verified-tag">✔ Live Verified</span>`;
-        if(isVid)badge=`<span class="vid-tag">🎬 Video Ad</span>`; else if(isAd)badge=`<span class="ad-tag">🖼️ Banner Ad</span>`; else if(isLin)badge=`<span class="lining-tag">⚡ Lining Ad</span>`;
-        const distBadge=(userLat!==null&&userLng!==null&&typeof it._distKm==="number")?`<span class="dist-badge">📍 ${formatDistance(it._distKm)}</span>`:"";
-        const mobBadge=isMob?getStatusBadgeHtml(it.availabilityStatus):"";
-        const mobTime=(isMob&&it.lastLocationUpdate)?`<div style="font-size:11px;color:#64748b;margin-bottom:6px;">🕒 আপডেট: ${formatTimeAgo(it.lastLocationUpdate)}</div>`:"";
-        const cls=isVid?"is-video":(isAd?"is-ad":(isLin?"is-lining":""));
-        return `<div class="listing-card ${cls}"><div class="card-top"><span class="card-badge">👤 ${escapeHtml(it.category)} • ${escapeHtml(it.district)}</span>${mobBadge}${distBadge}${badge}</div><div class="card-title">${escapeHtml(it.name)}</div>${it.desc?`<div class="card-desc">${escapeHtml(it.desc)}</div>`:""}<div class="card-loc">${escapeHtml(it.address)}${escapeHtml(gpsLbl)}</div>${mobTime}<div class="card-actions">${ph?`<a class="btn-action btn-call" href="tel:${ph}">📞 Call</a>`:""}${wa?`<a class="btn-action btn-wa" target="_blank" href="https://wa.me/${wa}">💬 WhatsApp</a>`:""}<a class="btn-action btn-map" target="_blank" href="https://www.google.com/maps?q=${gpsQ}">📍 Map</a></div></div>`;
-      }).join("");
-    }
+ function renderListings(){
+ const q=document.getElementById("searchInput").value.toLowerCase().trim(), dist=document.getElementById("districtFilter").value, container=document.getElementById("listingsContainer");
+ let filtered=allRecords.filter(it=>{
+ if(isPendingAd(it))return false;
+ const mCat=selectedCat==="ALL"?it.category!=="Customers":it.category===selectedCat;
+ const mDist=dist==="ALL"||it.district.toLowerCase()===dist.toLowerCase();
+ const txt=selectedCat==="Customers"?`${it.name} ${it.district}`.toLowerCase():`${it.name} ${it.category} ${it.district} ${it.address} ${it.desc}`.toLowerCase();
+ return mCat&&mDist&&(!q||txt.includes(q));
+ });
+ const isMobTab=MOBILE_CATEGORIES.includes(selectedCat);
+ if(userLat!==null&&userLng!==null&&selectedCat!=="Customers"){
+ filtered=filtered.map(it=>{const c=parseGpsCoords(it.gps);return {...it,_distKm:c?distanceKm(userLat,userLng,c.lat,c.lng):null};}).sort((a,b)=>{
+ if(isMobTab){const sr=statusRank(a.availabilityStatus)-statusRank(b.availabilityStatus);if(sr!==0)return sr;}
+ if(a._distKm===null&&b._distKm===null)return 0; if(a._distKm===null)return 1; if(b._distKm===null)return -1;
+ return a._distKm-b._distKm;
+ });
+ } else if(isMobTab) filtered.sort((a,b)=>statusRank(a.availabilityStatus)-statusRank(b.availabilityStatus));
 
-    function openMobileStatusModal(){["msPhone","msCode","msGps"].forEach(id=>document.getElementById(id).value="");document.getElementById("msStatus").value="available";document.getElementById("mobileStatusModal").classList.add("open");}
-    function closeMobileStatusModal(){document.getElementById("mobileStatusModal").classList.remove("open");}
-    function captureModalGPS(inputId){
-      const el=document.getElementById(inputId);
-      if(!navigator.geolocation)return alert("আপনার ব্রাউজারে GPS সাপোর্ট করছে না।");
-      el.value="লোকেশন নেওয়া হচ্ছে...";
-      navigator.geolocation.getCurrentPosition(p=>{el.value=`${p.coords.latitude.toFixed(6)}, ${p.coords.longitude.toFixed(6)}`;},()=>{el.value="";alert("লোকেশন পারমিশন অন করে আবার চেষ্টা করুন।");},{enableHighAccuracy:true,timeout:10000});
-    }
-    async function saveMobileStatusUpdate(){
-      const phone=document.getElementById("msPhone").value.replace(/\D/g,""), code=document.getElementById("msCode").value.trim(), status=document.getElementById("msStatus").value, gps=document.getElementById("msGps").value.trim();
-      if(phone.length!==10)return alert("সঠিক ১০ সংখ্যার রেজিস্টার্ড মোবাইল নম্বর দিন।");
-      const rec=allRecords.find(r=>MOBILE_CATEGORIES.includes(r.category)&&r.phone.endsWith(phone.slice(-10))&&(!r.memberCode||!code||r.memberCode===code));
-      if(!rec)return alert("এই মোবাইল নম্বর বা কোড দিয়ে কোনো গাড়ি/মেকানিক প্রোফাইল পাওয়া যায়নি।");
-      if(rec.memberCode&&!code)return alert("নিরাপত্তার জন্য আপনার ৪ সংখ্যার মেম্বার কোড দিন।");
-      const patch={availabilityStatus:status,lastLocationUpdate:Date.now()};
-      if(parseGpsCoords(gps)){const [lat,lng]=gps.split(",").map(s=>s.trim());patch.gps=gps;patch.lat=lat;patch.lng=lng;}
-      const btn=document.getElementById("msSaveBtn"); btn.disabled=true; btn.textContent="আপডেট হচ্ছে...";
-      try{
-        const res=await fetch(`${DB_BASE}/${encodeURIComponent(rec.id)}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(patch)});
-        if(!res.ok)throw new Error("HTTP "+res.status);
-        alert(`সফলভাবে আপডেট হয়েছে! (${rec.name} — ${status.toUpperCase()})`);
-        closeMobileStatusModal(); loadRecords();
-      }catch(e){alert("আপডেট করতে সমস্যা হয়েছে, ইন্টারনেট চেক করুন।");}
-      finally{btn.disabled=false;btn.textContent="✔ স্ট্যাটাস আপডেট করুন";}
-    }
+ document.getElementById("countBadge").textContent=selectedCat==="Customers"?`${filtered.length} জন গ্রাহক`:`${filtered.length} টি তালিকা`;
+ if(filtered.length===0){container.innerHTML=`<div class="status-msg">এই বিভাগে এখনো কোনো তালিকা যোগ করা হয়নি। ওপরে <b>+ Join</b> বাটনে চাপ দিয়ে Auto Join করুন!</div>`;return;}
 
-    function openEmergencyReqModal(){
-      erLat=userLat; erLng=userLng;
-      document.getElementById("erGps").value=(erLat&&erLng)?`${erLat.toFixed(6)}, ${erLng.toFixed(6)}`:"";
-      document.getElementById("erDispatchBox").innerHTML="";
-      renderNearbyAvailableForEmergency(); document.getElementById("emergencyReqModal").classList.add("open");
-    }
-    function closeEmergencyReqModal(){document.getElementById("emergencyReqModal").classList.remove("open");}
-    function captureEmergencyGPS(){
-      const el=document.getElementById("erGps");
-      if(!navigator.geolocation)return alert("আপনার ব্রাউজারে GPS সাপোর্ট করছে না।");
-      el.value="লোকেশন নেওয়া হচ্ছে...";
-      navigator.geolocation.getCurrentPosition(p=>{erLat=p.coords.latitude;erLng=p.coords.longitude;el.value=`${erLat.toFixed(6)}, ${erLng.toFixed(6)}`;renderNearbyAvailableForEmergency();},()=>{el.value="";alert("লোকেশন পারমিশন অন করে আবার চেষ্টা করুন।");},{enableHighAccuracy:true,timeout:10000});
-    }
-    function getNearbyAvailableProviders(){
-      const cat=document.getElementById("erCategory").value, dist=document.getElementById("erDistrict").value;
-      let list=allRecords.filter(r=>!isPendingAd(r)&&r.category===cat&&(r.availabilityStatus||"available")==="available"&&r.phone);
-      const sameDist=list.filter(r=>r.district.toLowerCase()===dist.toLowerCase());
-      if(sameDist.length>0)list=sameDist;
-      if(erLat!==null&&erLng!==null){
-        list=list.map(r=>{const c=parseGpsCoords(r.gps);return {...r,_distKm:c?distanceKm(erLat,erLng,c.lat,c.lng):null};}).sort((a,b)=>{
-          if(a._distKm===null&&b._distKm===null)return 0; if(a._distKm===null)return 1; if(b._distKm===null)return -1; return a._distKm-b._distKm;
-        });
-      }
-      return list.slice(0,5);
-    }
-    function renderNearbyAvailableForEmergency(){
-      const box=document.getElementById("erAvailableList"), list=getNearbyAvailableProviders();
-      if(list.length===0){box.innerHTML=`<div class="thana-item"><small>এই মুহূর্তে কোনো Available তালিকা নেই। নিচে থেকে অ্যাডমিনের কাছে রিকোয়েস্ট পাঠান।</small></div>`;return;}
-      box.innerHTML=list.map(r=>{
-        const ph=r.phone.replace(/\D/g,""), dTxt=typeof r._distKm==="number"?` • ${formatDistance(r._distKm)}`:"";
-        return `<div class="thana-item"><div><strong>🟢 ${escapeHtml(r.name)}</strong><small>${escapeHtml(r.address)}${dTxt}</small></div><a class="thana-call-btn" href="tel:${ph}">📞 কল করুন</a></div>`;
-      }).join("");
-    }
-    async function sendEmergencyBroadcast(){
-      const cat=document.getElementById("erCategory").value, dist=document.getElementById("erDistrict").value, name=document.getElementById("erName").value.trim(), phone=document.getElementById("erPhone").value.replace(/\D/g,""), details=document.getElementById("erDetails").value.trim(), gps=document.getElementById("erGps").value.trim();
-      if(!name||phone.length!==10||!details)return alert("অনুগ্রহ করে আপনার নাম, ১০ সংখ্যার নম্বর ও লোকেশন/বিবরণ দিন।");
-      const btn=document.getElementById("erSendBtn"); btn.disabled=true; btn.textContent="রিকোয়েস্ট পাঠানো হচ্ছে...";
-      try{
-        const res=await fetch(EMG_REQ_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({category:cat,district:dist,name,phone,details,gps,timestamp:Date.now()})});
-        if(!res.ok)throw new Error("HTTP "+res.status);
-        const mapLink=parseGpsCoords(gps)?`\n🗺️ Map: https://www.google.com/maps?q=${gps.replace(/\s+/g,"")}`:"";
-        const msg=encodeURIComponent(`🚨 *Barak Bazar জরুরি রিকোয়েস্ট (${cat})*\n👤 নাম: ${name}\n📞 ফোন: ${phone}\n📍 জেলা: ${dist}\n📝 বিবরণ: ${details}${mapLink}\n\nঅনুগ্রহ করে দ্রুত যোগাযোগ করুন।`);
-        const linksHtml=getNearbyAvailableProviders().map(p=>{const w=p.phone.replace(/\D/g,""),fw=w.length===10?"91"+w:w;return `<a class="thana-call-btn" style="display:block;text-align:center;margin-top:6px;" target="_blank" href="https://wa.me/${fw}?text=${msg}">💬 ${escapeHtml(p.name)}-কে WhatsApp রিকোয়েস্ট পাঠান</a>`;}).join("");
-        document.getElementById("erDispatchBox").innerHTML=`<div class="success-box" style="padding:12px;text-align:left;"><h4 style="font-size:14px;">✅ রিকোয়েস্ট সেভ হয়েছে!</h4><p style="font-size:12px;margin-bottom:6px;">নিচের বাটনে চাপ দিয়ে কাছের Available চালক/মেকানিককে সরাসরি WhatsApp অ্যালার্ট পাঠান:</p>${linksHtml}<a class="thana-call-btn" style="display:block;text-align:center;margin-top:6px;background:#0f766e;" target="_blank" href="https://wa.me/${ADMIN_WA_NUMBER}?text=${msg}">📲 Admin-কেও জরুরি বার্তা পাঠান</a></div>`;
-      }catch(e){alert("রিকোয়েস্ট পাঠাতে সমস্যা হয়েছে, ইন্টারনেট চেক করুন।");}
-      finally{btn.disabled=false;btn.textContent="🚨 কাছের সবাইকে রিকোয়েস্ট পাঠান";}
-    }
+ container.innerHTML=filtered.map(it=>{
+ if(it.category==="Customers"){
+ return `<div class="listing-card is-customer"><div class="card-top"><span class="card-badge">👥 Customer • ${escapeHtml(it.district)}</span><span class="verified-tag">✔ Verified Customer</span></div><div class="card-title">${escapeHtml(it.name)}</div></div>`;
+ }
+ const ph=it.phone.replace(/\D/g,""), wa=ph.length===10?"91"+ph:ph;
+ const gpsQ=it.gps?it.gps.replace(/\s+/g,""):encodeURIComponent(`${it.address}, ${it.district}`);
+ const gpsLbl=it.gps?` [GPS: ${it.gps}]`:"";
+ const isVid=it.listingType==="video", isAd=it.listingType==="ad"||it.listingType==="banner", isLin=it.listingType==="lining", isMob=MOBILE_CATEGORIES.includes(it.category);
+ let badge=`<span class="verified-tag">✔ Live Verified</span>`;
+ if(isVid)badge=`<span class="vid-tag">🎬 Video Ad</span>`; else if(isAd)badge=`<span class="ad-tag">🖼️ Banner Ad</span>`; else if(isLin)badge=`<span class="lining-tag">⚡ Lining Ad</span>`;
+ const distBadge=(userLat!==null&&userLng!==null&&typeof it._distKm==="number")?`<span class="dist-badge">📍 ${formatDistance(it._distKm)}</span>`:"";
+ const mobBadge=isMob?getStatusBadgeHtml(it.availabilityStatus):"";
+ const mobTime=(isMob&&it.lastLocationUpdate)?`<div style="font-size:11px;color:#64748b;margin-bottom:6px;">🕒 আপডেট: ${formatTimeAgo(it.lastLocationUpdate)}</div>`:"";
+ const cls=isVid?"is-video":(isAd?"is-ad":(isLin?"is-lining":""));
+ const photoHtml=(it.profilePhoto&&(isSafeRasterDataUrl(it.profilePhoto)||isSafeHttpUrl(it.profilePhoto)))?`<img class="card-photo" src="${escapeHtml(it.profilePhoto)}" alt="${escapeHtml(it.name)}" loading="lazy" onclick="openPhotoLightbox(this.src, this.alt)" />`:"";
+ return `<div class="listing-card ${cls}"><div class="card-top"><span class="card-badge">👤 ${escapeHtml(it.category)} • ${escapeHtml(it.district)}</span>${mobBadge}${distBadge}${badge}</div>${photoHtml}<div class="card-title">${escapeHtml(it.name)}</div>${it.desc?`<div class="card-desc">${escapeHtml(it.desc)}</div>`:""}<div class="card-loc">${escapeHtml(it.address)}${escapeHtml(gpsLbl)}</div>${mobTime}<div class="card-actions">${ph?`<a class="btn-action btn-call" href="tel:${ph}">📞 Call</a>`:""}${wa?`<a class="btn-action btn-wa" target="_blank" href="https://wa.me/${wa}">💬 WhatsApp</a>`:""}<a class="btn-action btn-map" target="_blank" href="https://www.google.com/maps?q=${gpsQ}">📍 Map</a></div></div>`;
+ }).join("");
+ }
 
-    function handleEmergencyDropdown(sel){
-      const val=sel.value; sel.value=""; if(!val)return;
-      if(val==="THANA"){activeThanaFilter="THANA";document.getElementById("thanaModalTitle").textContent="🚓 থানা ও পুলিশ কন্ট্রোল (৩ জেলা)";openThanaHospitalModal();}
-      else if(val==="HOSPITAL"){activeThanaFilter="HOSPITAL";document.getElementById("thanaModalTitle").textContent="🏥 সরকারি হাসপাতাল ও জরুরি নম্বর (৩ জেলা)";openThanaHospitalModal();}
-      else if(val==="DOCTOR"){selectCategory("Doctor, Pharmacy & Hospitals",document.querySelector("[data-cat='Doctor, Pharmacy & Hospitals']"));document.getElementById("listingsAnchor").scrollIntoView({behavior:"smooth"});}
-      else if(val==="SCHOOL"){selectCategory("Schools & Coaching",document.querySelector("[data-cat='Schools & Coaching']"));document.getElementById("listingsAnchor").scrollIntoView({behavior:"smooth"});}
-    }
-    function openThanaHospitalModal(){showThanaDistrict("Hailakandi");document.getElementById("thanaHospitalModal").classList.add("open");}
-    function closeThanaHospitalModal(){document.getElementById("thanaHospitalModal").classList.remove("open");activeThanaFilter="ALL";}
-    function showThanaDistrict(dist){
-      ["Hailakandi","Sribhumi","Cachar"].forEach(d=>document.getElementById("thTab"+d).classList.toggle("active",d===dist));
-      const allD=LOCAL_EMERGENCY[dist]||[], list=activeThanaFilter==="ALL"?allD:allD.filter(i=>i.type===activeThanaFilter), finalL=list.length>0?list:allD;
-      document.getElementById("thanaListContainer").innerHTML=finalL.map(i=>`<div class="thana-item"><div><strong>${escapeHtml(i.name)}</strong><small>${escapeHtml(i.sub)} • ${escapeHtml(i.num)}</small></div><a class="thana-call-btn" href="tel:${escapeHtml(i.num)}">📞 Call</a></div>`).join("");
-    }
-    function jumpToDoctorsFromModal(){closeThanaHospitalModal();selectCategory("Doctor, Pharmacy & Hospitals",document.querySelector("[data-cat='Doctor, Pharmacy & Hospitals']"));document.getElementById("listingsAnchor").scrollIntoView({behavior:"smooth"});}
-    function shareApp(){const t=encodeURIComponent("Barak Bazar (১লা জানুয়ারি শুভ লঞ্চ • ১৫ই আগস্ট পর্যন্ত Joining, Lining Ad, Banner Ad ও Video Ad-সহ সবকিছু ফ্রি!) — Hailakandi, Sribhumi ও Cachar-এর লোকাল ডিরেক্টরি ও জরুরি সেবা দেখুন: https://barakbazar.github.io/barak-bazar/");window.open(`https://wa.me/?text=${t}`,"_blank");}
+ function openMobileStatusModal(){["msPhone","msCode","msGps"].forEach(id=>document.getElementById(id).value="");document.getElementById("msStatus").value="available";document.getElementById("mobileStatusModal").classList.add("open");}
+ function closeMobileStatusModal(){document.getElementById("mobileStatusModal").classList.remove("open");}
+ function captureModalGPS(inputId){
+ const el=document.getElementById(inputId);
+ if(!navigator.geolocation)return alert("আপনার ব্রাউজারে GPS সাপোর্ট করছে না।");
+ el.value="লোকেশন নেওয়া হচ্ছে...";
+ navigator.geolocation.getCurrentPosition(p=>{el.value=`${p.coords.latitude.toFixed(6)}, ${p.coords.longitude.toFixed(6)}`;},()=>{el.value="";alert("লোকেশন পারমিশন অন করে আবার চেষ্টা করুন।");},{enableHighAccuracy:true,timeout:10000});
+ }
+ async function saveMobileStatusUpdate(){
+ const phone=document.getElementById("msPhone").value.replace(/\D/g,""), code=document.getElementById("msCode").value.trim(), status=document.getElementById("msStatus").value, gps=document.getElementById("msGps").value.trim();
+ if(phone.length!==10)return alert("সঠিক ১০ সংখ্যার রেজিস্টার্ড মোবাইল নম্বর দিন।");
+ const rec=allRecords.find(r=>MOBILE_CATEGORIES.includes(r.category)&&r.phone.endsWith(phone.slice(-10))&&(!r.memberCode||!code||r.memberCode===code));
+ if(!rec)return alert("এই মোবাইল নম্বর বা কোড দিয়ে কোনো গাড়ি/মেকানিক প্রোফাইল পাওয়া যায়নি।");
+ if(rec.memberCode&&!code)return alert("নিরাপত্তার জন্য আপনার ৪ সংখ্যার মেম্বার কোড দিন।");
+ const patch={availabilityStatus:status,lastLocationUpdate:Date.now()};
+ if(parseGpsCoords(gps)){const [lat,lng]=gps.split(",").map(s=>s.trim());patch.gps=gps;patch.lat=lat;patch.lng=lng;}
+ const btn=document.getElementById("msSaveBtn"); btn.disabled=true; btn.textContent="আপডেট হচ্ছে...";
+ try{
+ const res=await fetch(`${DB_BASE}/${encodeURIComponent(rec.id)}.json`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(patch)});
+ if(!res.ok)throw new Error("HTTP "+res.status);
+ alert(`সফলভাবে আপডেট হয়েছে! (${rec.name} — ${status.toUpperCase()})`);
+ closeMobileStatusModal(); loadRecords();
+ }catch(e){alert("আপডেট করতে সমস্যা হয়েছে, ইন্টারনেট চেক করুন।");}
+ finally{btn.disabled=false;btn.textContent="✔ স্ট্যাটাস আপডেট করুন";}
+ }
 
-    function setModalMode(mode){
-      currentModalMode=mode==="lining"?"lining":((mode==="banner"||mode==="ad")?"banner":(mode==="video"?"video":"join"));
-      document.getElementById("tabJoin").classList.toggle("active",currentModalMode==="join");
-      document.getElementById("tabLining").classList.toggle("active",currentModalMode==="lining");
-      document.getElementById("tabBanner").classList.toggle("active",currentModalMode==="banner");
-      document.getElementById("tabVideo").classList.toggle("active",currentModalMode==="video");
-      const bf=document.getElementById("bannerUploadField"), vf=document.getElementById("adMediaField"), an=document.getElementById("adApprovalNote"), sb=document.getElementById("directJoinBtn");
-      const isAd=currentModalMode!=="join";
-      an.style.display=isAd?"block":"none";
-      sb.textContent=isAd?"⏳ যাচাইয়ের জন্য জমা দিন":"⚡ সাথে সাথে Auto Join করুন";
-      if(currentModalMode==="lining"){bf.style.display="none";vf.style.display="none";document.getElementById("modalTitle").textContent="⚡ Lining Advertise Post";document.getElementById("lblName").textContent="দোকান / প্রতিষ্ঠানের নাম *";document.getElementById("lblDesc").textContent="চলমান লাইনিং অ্যাডের লেখা (অফার/বার্তা) *";}
-      else if(currentModalMode==="banner"){bf.style.display="block";vf.style.display="none";document.getElementById("modalTitle").textContent="🖼️ Banner Advertise Post";document.getElementById("lblName").textContent="ব্যানার বিজ্ঞাপনের শিরোনাম / দোকানের নাম *";document.getElementById("lblDesc").textContent="ব্যানারের সংক্ষিপ্ত বিবরণ *";}
-      else if(currentModalMode==="video"){bf.style.display="none";vf.style.display="block";document.getElementById("modalTitle").textContent="🎬 Video Advertise Post";document.getElementById("lblName").textContent="ভিডিও বিজ্ঞাপনের শিরোনাম / দোকানের নাম *";document.getElementById("lblDesc").textContent="ভিডিওর সংক্ষিপ্ত বিবরণ *";}
-      else{bf.style.display="none";vf.style.display="none";document.getElementById("modalTitle").textContent="⚡ Direct Auto Join Directory";document.getElementById("lblName").textContent="নাম / দোকান / ডাক্তার / স্কুলের নাম *";document.getElementById("lblDesc").textContent="সংক্ষিপ্ত বিবরণ (ঐচ্ছিক)";}
-    }
-    function openModal(mode){
-      document.getElementById("stepForm").style.display="block"; document.getElementById("stepSuccess").style.display="none"; document.getElementById("modeSwitch").style.display="grid";
-      document.getElementById("fAtShopConfirm").checked=false; resetBannerUpload(); setModalMode(mode||"join"); syncCategoryFormUI();
-      document.getElementById("postModal").classList.add("open");
-    }
-    function closeModal(){document.getElementById("postModal").classList.remove("open");}
-    function captureGPS(){captureModalGPS("fGps");}
+ function openEmergencyReqModal(){
+ erLat=userLat; erLng=userLng;
+ document.getElementById("erGps").value=(erLat&&erLng)?`${erLat.toFixed(6)}, ${erLng.toFixed(6)}`:"";
+ document.getElementById("erDispatchBox").innerHTML="";
+ renderNearbyAvailableForEmergency(); document.getElementById("emergencyReqModal").classList.add("open");
+ }
+ function closeEmergencyReqModal(){document.getElementById("emergencyReqModal").classList.remove("open");}
+ function captureEmergencyGPS(){
+ const el=document.getElementById("erGps");
+ if(!navigator.geolocation)return alert("আপনার ব্রাউজারে GPS সাপোর্ট করছে না।");
+ el.value="লোকেশন নেওয়া হচ্ছে...";
+ navigator.geolocation.getCurrentPosition(p=>{erLat=p.coords.latitude;erLng=p.coords.longitude;el.value=`${erLat.toFixed(6)}, ${erLng.toFixed(6)}`;renderNearbyAvailableForEmergency();},()=>{el.value="";alert("লোকেশন পারমিশন অন করে আবার চেষ্টা করুন।");},{enableHighAccuracy:true,timeout:10000});
+ }
+ function getNearbyAvailableProviders(){
+ const cat=document.getElementById("erCategory").value, dist=document.getElementById("erDistrict").value;
+ let list=allRecords.filter(r=>!isPendingAd(r)&&r.category===cat&&(r.availabilityStatus||"available")==="available"&&r.phone);
+ const sameDist=list.filter(r=>r.district.toLowerCase()===dist.toLowerCase());
+ if(sameDist.length>0)list=sameDist;
+ if(erLat!==null&&erLng!==null){
+ list=list.map(r=>{const c=parseGpsCoords(r.gps);return {...r,_distKm:c?distanceKm(erLat,erLng,c.lat,c.lng):null};}).sort((a,b)=>{
+ if(a._distKm===null&&b._distKm===null)return 0; if(a._distKm===null)return 1; if(b._distKm===null)return -1; return a._distKm-b._distKm;
+ });
+ }
+ return list.slice(0,5);
+ }
+ function renderNearbyAvailableForEmergency(){
+ const box=document.getElementById("erAvailableList"), list=getNearbyAvailableProviders();
+ if(list.length===0){box.innerHTML=`<div class="thana-item"><small>এই মুহূর্তে কোনো Available তালিকা নেই। নিচে থেকে অ্যাডমিনের কাছে রিকোয়েস্ট পাঠান।</small></div>`;return;}
+ box.innerHTML=list.map(r=>{
+ const ph=r.phone.replace(/\D/g,""), dTxt=typeof r._distKm==="number"?` • ${formatDistance(r._distKm)}`:"";
+ return `<div class="thana-item"><div><strong>🟢 ${escapeHtml(r.name)}</strong><small>${escapeHtml(r.address)}${dTxt}</small></div><a class="thana-call-btn" href="tel:${ph}">📞 কল করুন</a></div>`;
+ }).join("");
+ }
+ async function sendEmergencyBroadcast(){
+ const cat=document.getElementById("erCategory").value, dist=document.getElementById("erDistrict").value, name=document.getElementById("erName").value.trim(), phone=document.getElementById("erPhone").value.replace(/\D/g,""), details=document.getElementById("erDetails").value.trim(), gps=document.getElementById("erGps").value.trim();
+ if(!name||phone.length!==10||!details)return alert("অনুগ্রহ করে আপনার নাম, ১০ সংখ্যার নম্বর ও লোকেশন/বিবরণ দিন।");
+ const btn=document.getElementById("erSendBtn"); btn.disabled=true; btn.textContent="রিকোয়েস্ট পাঠানো হচ্ছে...";
+ try{
+ const res=await fetch(EMG_REQ_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({category:cat,district:dist,name,phone,details,gps,timestamp:Date.now()})});
+ if(!res.ok)throw new Error("HTTP "+res.status);
+ const mapLink=parseGpsCoords(gps)?`\n🗺️ Map: https://www.google.com/maps?q=${gps.replace(/\s+/g,"")}`:"";
+ const msg=encodeURIComponent(`🚨 *Barak Bazar জরুরি রিকোয়েস্ট (${cat})*\n👤 নাম: ${name}\n📞 ফোন: ${phone}\n📍 জেলা: ${dist}\n📝 বিবরণ: ${details}${mapLink}\n\nঅনুগ্রহ করে দ্রুত যোগাযোগ করুন।`);
+ const linksHtml=getNearbyAvailableProviders().map(p=>{const w=p.phone.replace(/\D/g,""),fw=w.length===10?"91"+w:w;return `<a class="thana-call-btn" style="display:block;text-align:center;margin-top:6px;" target="_blank" href="https://wa.me/${fw}?text=${msg}">💬 ${escapeHtml(p.name)}-কে WhatsApp রিকোয়েস্ট পাঠান</a>`;}).join("");
+ document.getElementById("erDispatchBox").innerHTML=`<div class="success-box" style="padding:12px;text-align:left;"><h4 style="font-size:14px;">✅ রিকোয়েস্ট সেভ হয়েছে!</h4><p style="font-size:12px;margin-bottom:6px;">নিচের বাটনে চাপ দিয়ে কাছের Available চালক/মেকানিককে সরাসরি WhatsApp অ্যালার্ট পাঠান:</p>${linksHtml}<a class="thana-call-btn" style="display:block;text-align:center;margin-top:6px;background:#0f766e;" target="_blank" href="https://wa.me/${ADMIN_WA_NUMBER}?text=${msg}">📲 Admin-কেও জরুরি বার্তা পাঠান</a></div>`;
+ }catch(e){alert("রিকোয়েস্ট পাঠাতে সমস্যা হয়েছে, ইন্টারনেট চেক করুন।");}
+ finally{btn.disabled=false;btn.textContent="🚨 কাছের সবাইকে রিকোয়েস্ট পাঠান";}
+ }
 
-    async function directAutoJoin(){
-      const category=document.getElementById("fCategory").value, name=document.getElementById("fName").value.trim(), district=document.getElementById("fDistrict").value, address=document.getElementById("fAddress").value.trim(), phone=document.getElementById("fPhone").value.replace(/\D/g,""), desc=document.getElementById("fDesc").value.trim();
-      const mediaUrl=currentModalMode==="banner"?uploadedBannerDataUrl:(currentModalMode==="video"?document.getElementById("fMediaUrl").value.trim():"");
-      const gps=category==="Customers"?"":document.getElementById("fGps").value.trim();
-      const isFixed=FIXED_CATEGORIES.includes(category), isMob=MOBILE_CATEGORIES.includes(category), atShop=document.getElementById("fAtShopConfirm").checked;
-      const isAdSub=["lining","banner","video"].includes(currentModalMode);
-      const isPrivateCustomer=(category==="Customers"&&!isAdSub);
+ function handleEmergencyDropdown(sel){
+ const val=sel.value; sel.value=""; if(!val)return;
+ if(val==="THANA"){activeThanaFilter="THANA";document.getElementById("thanaModalTitle").textContent="🚓 থানা ও পুলিশ কন্ট্রোল (৩ জেলা)";openThanaHospitalModal();}
+ else if(val==="HOSPITAL"){activeThanaFilter="HOSPITAL";document.getElementById("thanaModalTitle").textContent="🏥 সরকারি হাসপাতাল ও জরুরি নম্বর (৩ জেলা)";openThanaHospitalModal();}
+ else if(val==="DOCTOR"){selectCategory("Doctor, Pharmacy & Hospitals",document.querySelector("[data-cat='Doctor, Pharmacy & Hospitals']"));document.getElementById("listingsAnchor").scrollIntoView({behavior:"smooth"});}
+ else if(val==="SCHOOL"){selectCategory("Schools & Coaching",document.querySelector("[data-cat='Schools & Coaching']"));document.getElementById("listingsAnchor").scrollIntoView({behavior:"smooth"});}
+ }
+ function openThanaHospitalModal(){showThanaDistrict("Hailakandi");document.getElementById("thanaHospitalModal").classList.add("open");}
+ function closeThanaHospitalModal(){document.getElementById("thanaHospitalModal").classList.remove("open");activeThanaFilter="ALL";}
+ function showThanaDistrict(dist){
+ ["Hailakandi","Sribhumi","Cachar"].forEach(d=>document.getElementById("thTab"+d).classList.toggle("active",d===dist));
+ const allD=LOCAL_EMERGENCY[dist]||[], list=activeThanaFilter==="ALL"?allD:allD.filter(i=>i.type===activeThanaFilter), finalL=list.length>0?list:allD;
+ document.getElementById("thanaListContainer").innerHTML=finalL.map(i=>`<div class="thana-item"><div><strong>${escapeHtml(i.name)}</strong><small>${escapeHtml(i.sub)} • ${escapeHtml(i.num)}</small></div><a class="thana-call-btn" href="tel:${escapeHtml(i.num)}">📞 Call</a></div>`).join("");
+ }
+ function jumpToDoctorsFromModal(){closeThanaHospitalModal();selectCategory("Doctor, Pharmacy & Hospitals",document.querySelector("[data-cat='Doctor, Pharmacy & Hospitals']"));document.getElementById("listingsAnchor").scrollIntoView({behavior:"smooth"});}
+ function shareApp(){const t=encodeURIComponent("Barak Bazar (১লা জানুয়ারি শুভ লঞ্চ • ১৫ই আগস্ট পর্যন্ত Joining, Lining Ad, Banner Ad ও Video Ad-সহ সবকিছু ফ্রি!) — Hailakandi, Sribhumi ও Cachar-এর লোকাল ডিরেক্টরি ও জরুরি সেবা দেখুন: https://barakbazar.github.io/barak-bazar/");window.open(`https://wa.me/?text=${t}`,"_blank");}
 
-      if(!name||!address||phone.length!==10)return alert("অনুগ্রহ করে নাম, ঠিকানা এবং সঠিক ১০ সংখ্যার মোবাইল নম্বর দিন।");
-      if(name.length>150)return alert("নাম সর্বোচ্চ ১৫০ অক্ষরের মধ্যে দিন।");
-      if(currentModalMode==="lining"&&!desc)return alert("অনুগ্রহ করে চলমান লাইনিং অ্যাডের লেখা দিন।");
-      if(currentModalMode==="banner"&&!mediaUrl)return alert("অনুগ্রহ করে একটি Banner ছবি আপলোড বা ড্রপ করুন।");
-      if(currentModalMode==="video"&&!mediaUrl)return alert("অনুগ্রহ করে সঠিক Video-র লিংক দিন।");
-      if(isFixed){
-        if(!atShop)return alert("আগে টিক-বক্সে ক্লিক করে নিশ্চিত করুন যে আপনি এখন দোকানেই / প্রতিষ্ঠানেই আছেন।");
-        if(!parseGpsCoords(gps))return alert("দোকান, ডাক্তার/ফার্মেসি/হাসপাতাল ও স্কুল/কোচিং-এর জন্য GPS লোকেশন নেওয়া বাধ্যতামূলক। অনুগ্রহ করে '📍 GPS নিন' বাটনে চাপ দিন।");
-      }
-      if(!isPrivateCustomer&&allRecords.some(r=>r.phone.endsWith(phone.slice(-10))&&r.category===category&&r.listingType===currentModalMode))return alert("এই মোবাইল নম্বর দিয়ে এই বিভাগে আগেই একটি পোস্ট যুক্ত আছে।");
+ function setModalMode(mode){
+ currentModalMode=mode==="lining"?"lining":((mode==="banner"||mode==="ad")?"banner":(mode==="video"?"video":"join"));
+ document.getElementById("tabJoin").classList.toggle("active",currentModalMode==="join");
+ document.getElementById("tabLining").classList.toggle("active",currentModalMode==="lining");
+ document.getElementById("tabBanner").classList.toggle("active",currentModalMode==="banner");
+ document.getElementById("tabVideo").classList.toggle("active",currentModalMode==="video");
+ const bf=document.getElementById("bannerUploadField"), vf=document.getElementById("adMediaField");
+ if(currentModalMode==="lining"){bf.style.display="none";vf.style.display="none";document.getElementById("modalTitle").textContent="⚡ Lining Advertise Post";document.getElementById("lblName").textContent="দোকান / প্রতিষ্ঠানের নাম *";document.getElementById("lblDesc").textContent="চলমান লাইনিং অ্যাডের লেখা (অফার/বার্তা) *";}
+ else if(currentModalMode==="banner"){bf.style.display="block";vf.style.display="none";document.getElementById("modalTitle").textContent="🖼️ Banner Advertise Post";document.getElementById("lblName").textContent="ব্যানার বিজ্ঞাপনের শিরোনাম / দোকানের নাম *";document.getElementById("lblDesc").textContent="ব্যানারের সংক্ষিপ্ত বিবরণ *";}
+ else if(currentModalMode==="video"){bf.style.display="none";vf.style.display="block";document.getElementById("modalTitle").textContent="🎬 Video Advertise Post";document.getElementById("lblName").textContent="ভিডিও বিজ্ঞাপনের শিরোনাম / দোকানের নাম *";document.getElementById("lblDesc").textContent="ভিডিওর সংক্ষিপ্ত বিবরণ *";}
+ else{bf.style.display="none";vf.style.display="none";document.getElementById("modalTitle").textContent="⚡ Direct Auto Join Directory";document.getElementById("lblName").textContent="নাম / দোকান / ডাক্তার / স্কুলের নাম *";document.getElementById("lblDesc").textContent="সংক্ষিপ্ত বিবরণ (ঐচ্ছিক)";}
+ syncCategoryFormUI();
+ }
+ function openModal(mode){
+ document.getElementById("stepForm").style.display="block"; document.getElementById("stepSuccess").style.display="none"; document.getElementById("modeSwitch").style.display="grid";
+ document.getElementById("fAtShopConfirm").checked=false; resetBannerUpload(); resetProfilePhoto(); setModalMode(mode||"join");
+ document.getElementById("postModal").classList.add("open");
+ }
+ function closeModal(){document.getElementById("postModal").classList.remove("open");}
+ function captureGPS(){captureModalGPS("fGps");}
 
-      const memberCode=String(Math.floor(1000+Math.random()*9000)), [lat,lng]=gps.includes(",")?gps.split(",").map(s=>s.trim()):["",""], now=Date.now();
-      const btn=document.getElementById("directJoinBtn"); btn.disabled=true; btn.textContent=isAdSub?"জমা হচ্ছে...":"Auto Joining...";
-      try{
-        if(isPrivateCustomer){
-          // Public record contains only name & district (no phone, address or desc)
-          const pubPayload={name,category:"Customers",listingType:"join",memberCode,district,verified:true,approved:true,status:"active",timestamp:now};
-          const res=await fetch(DB_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(pubPayload)});
-          if(!res.ok)throw new Error("HTTP "+res.status);
-          const created=await res.json();
-          const recKey=created&&created.name;
-          const privPayload={name,district,phone,address,desc,memberCode,timestamp:now};
-          const cUrl=recKey?`${CUST_CONTACTS_BASE}/${encodeURIComponent(recKey)}.json`:CUST_CONTACTS_URL;
-          const cRes=await fetch(cUrl,{method:recKey?"PUT":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(privPayload)});
-          if(!cRes.ok)throw new Error("CONTACT_HTTP "+cRes.status);
-        }else{
-          const payload={name,category,listingType:currentModalMode,mediaUrl,memberCode,district,address,phone,desc,gps,lat,lng,isFixedGpsVerified:isFixed&&atShop,availabilityStatus:isMob?document.getElementById("fAvailStatus").value:"available",lastLocationUpdate:now,verified:!isAdSub,approved:!isAdSub,status:isAdSub?"pending":"active",timestamp:now};
-          const res=await fetch(DB_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-          if(!res.ok)throw new Error("HTTP "+res.status);
-        }
-        const tLbl=currentModalMode==="lining"?"Lining Advertise":(currentModalMode==="banner"?"Banner Advertise":(currentModalMode==="video"?"Video Advertise":(category==="Customers"?"Customer Join":"Directory Auto-Join")));
-        const mediaSum=mediaUrl?(mediaUrl.startsWith("data:")?"🖼️ Banner Image Uploaded":`🎬 Media: ${mediaUrl}`):"";
-        const stTxt=isAdSub?"⏳ স্ট্যাটাস: Admin Approval-এর জন্য Pending রয়েছে। যাচাই করে Approve করুন।":"✅ স্ট্যাটাস: সরাসরি অ্যাপে Live হয়েছে।";
-        const msg=encodeURIComponent(`*Barak Bazar • New ${tLbl}*\n\n🔢 4-Digit Code: *${memberCode}*\n👤 নাম: ${name}\n📂 ক্যাটাগরি: ${category}\n📍 ঠিকানা: ${address}, ${district}\n📞 নম্বর: +91 ${phone}${desc?`\n📝 বিবরণ: ${desc}`:""}${gps?`\n🗺️ GPS: ${gps}`:""}${mediaSum?`\n${mediaSum}`:""}\n\n${stTxt}`);
-        lastAdminAlertUrl=`https://wa.me/${ADMIN_WA_NUMBER}?text=${msg}`;
-        ["fName","fAddress","fPhone","fDesc","fMediaUrl","fGps"].forEach(id=>document.getElementById(id).value="");
-        document.getElementById("fAtShopConfirm").checked=false; resetBannerUpload();
-        document.getElementById("stepForm").style.display="none"; document.getElementById("modeSwitch").style.display="none"; document.getElementById("stepSuccess").style.display="block";
-        const sBox=document.getElementById("successBoxWrap"); sBox.classList.toggle("is-pending",isAdSub);
-        document.getElementById("successIcon").textContent=isAdSub?"⏳":"✅";
-        document.getElementById("generatedCodeText").textContent=memberCode;
-        if(isAdSub){
-          document.getElementById("modalTitle").textContent="⏳ Admin Approval-এর জন্য জমা হয়েছে";
-          document.getElementById("successHeading").textContent="আপনার বিজ্ঞাপন যাচাইয়ের জন্য জমা হয়েছে";
-          document.getElementById("successSubText").innerHTML=`<b>${escapeHtml(name)}</b>-এর বিজ্ঞাপনটি এখন <b>Pending</b> রয়েছে। অ্যাডমিন যাচাই করে Approve করার পরই সবার জন্য লাইভ হবে। আপনার ৪ সংখ্যার কোড:`;
-          document.getElementById("successWaNote").innerHTML=`দ্রুত অনুমোদনের জন্য অ্যাডমিন WhatsApp নম্বরে (<b>9101312193</b>) কোডটি পাঠাতে নিচের বাটনে ক্লিক করুন:`;
-        }else{
-          document.getElementById("modalTitle").textContent="✅ Auto Join সম্পন্ন হয়েছে";
-          document.getElementById("successHeading").textContent="অভিনন্দন! আপনার পোস্ট লাইভ হয়ে গেছে";
-          document.getElementById("successSubText").innerHTML=`<b>${escapeHtml(name)}</b> এখন সরাসরি Barak Bazar-এ যুক্ত। আপনার ৪ সংখ্যার কোড:`;
-          document.getElementById("successWaNote").innerHTML=`অ্যাডমিন WhatsApp নম্বরে (<b>9101312193</b>) কোডটি পাঠাতে নিচের বাটনে ক্লিক করুন:`;
-        }
-        loadRecords(); window.open(lastAdminAlertUrl,"_blank");
-      }catch(e){alert("সাবমিট করতে সমস্যা হয়েছে, ইন্টারনেট চেক করে আবার চেষ্টা করুন।");}
-      finally{btn.disabled=false;btn.textContent=isAdSub?"⏳ যাচাইয়ের জন্য জমা দিন":"⚡ সাথে সাথে Auto Join করুন";}
-    }
-    function sendAdminWhatsAppAlert(){if(lastAdminAlertUrl)window.open(lastAdminAlertUrl,"_blank");}
+ async function directAutoJoin(){
+ const category=document.getElementById("fCategory").value, name=document.getElementById("fName").value.trim(), district=document.getElementById("fDistrict").value, address=document.getElementById("fAddress").value.trim(), phone=document.getElementById("fPhone").value.replace(/\D/g,""), desc=document.getElementById("fDesc").value.trim();
+ const mediaUrl=currentModalMode==="banner"?uploadedBannerDataUrl:(currentModalMode==="video"?document.getElementById("fMediaUrl").value.trim():"");
+ const gps=category==="Customers"?"":document.getElementById("fGps").value.trim();
+ const isFixed=FIXED_CATEGORIES.includes(category), isMob=MOBILE_CATEGORIES.includes(category), atShop=document.getElementById("fAtShopConfirm").checked;
+ const isAdSub=["lining","banner","video"].includes(currentModalMode);
+ const isPrivateCustomer=(category==="Customers"&&!isAdSub);
+ const profilePhoto=(!isAdSub&&!isPrivateCustomer&&uploadedProfilePhoto)?uploadedProfilePhoto:"";
+ const needsApproval=isAdSub||Boolean(profilePhoto);
 
-    loadRecords();
-  </script>
+ if(!name||!address||phone.length!==10)return alert("অনুগ্রহ করে নাম, ঠিকানা এবং সঠিক ১০ সংখ্যার মোবাইল নম্বর দিন।");
+ if(name.length>150)return alert("নাম সর্বোচ্চ ১৫০ অক্ষরের মধ্যে দিন।");
+ if(currentModalMode==="lining"&&!desc)return alert("অনুগ্রহ করে চলমান লাইনিং অ্যাডের লেখা দিন।");
+ if(currentModalMode==="banner"&&!mediaUrl)return alert("অনুগ্রহ করে একটি Banner ছবি আপলোড বা ড্রপ করুন।");
+ if(currentModalMode==="video"&&!mediaUrl)return alert("অনুগ্রহ করে সঠিক Video-র লিংক দিন।");
+ if(isFixed){
+ if(!atShop)return alert("আগে টিক-বক্সে ক্লিক করে নিশ্চিত করুন যে আপনি এখন দোকানেই / প্রতিষ্ঠানেই আছেন।");
+ if(!parseGpsCoords(gps))return alert("দোকান, ডাক্তার/ফার্মেসি/হাসপাতাল ও স্কুল/কোচিং-এর জন্য GPS লোকেশন নেওয়া বাধ্যতামূলক। অনুগ্রহ করে '📍 GPS নিন' বাটনে চাপ দিন।");
+ }
+ if(!isPrivateCustomer&&allRecords.some(r=>r.phone.endsWith(phone.slice(-10))&&r.category===category&&r.listingType===currentModalMode))return alert("এই মোবাইল নম্বর দিয়ে এই বিভাগে আগেই একটি পোস্ট যুক্ত আছে।");
+
+ const memberCode=String(Math.floor(1000+Math.random()*9000)), [lat,lng]=gps.includes(",")?gps.split(",").map(s=>s.trim()):["",""], now=Date.now();
+ const btn=document.getElementById("directJoinBtn"); btn.disabled=true; btn.textContent=needsApproval?"জমা হচ্ছে...":"Auto Joining...";
+ try{
+ if(isPrivateCustomer){
+ // Public record contains only name & district (no phone, address or desc)
+ const pubPayload={name,category:"Customers",listingType:"join",memberCode,district,verified:true,approved:true,status:"active",timestamp:now};
+ const res=await fetch(DB_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(pubPayload)});
+ if(!res.ok)throw new Error("HTTP "+res.status);
+ const created=await res.json();
+ const recKey=created&&created.name;
+ const privPayload={name,district,phone,address,desc,memberCode,timestamp:now};
+ const cUrl=recKey?`${CUST_CONTACTS_BASE}/${encodeURIComponent(recKey)}.json`:CUST_CONTACTS_URL;
+ const cRes=await fetch(cUrl,{method:recKey?"PUT":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(privPayload)});
+ if(!cRes.ok)throw new Error("CONTACT_HTTP "+cRes.status);
+ }else{
+ const payload={name,category,listingType:currentModalMode,mediaUrl,profilePhoto,memberCode,district,address,phone,desc,gps,lat,lng,isFixedGpsVerified:isFixed&&atShop,availabilityStatus:isMob?document.getElementById("fAvailStatus").value:"available",lastLocationUpdate:now,verified:!needsApproval,approved:!needsApproval,status:needsApproval?"pending":"active",timestamp:now};
+ const res=await fetch(DB_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+ if(!res.ok)throw new Error("HTTP "+res.status);
+ }
+ const tLbl=currentModalMode==="lining"?"Lining Advertise":(currentModalMode==="banner"?"Banner Advertise":(currentModalMode==="video"?"Video Advertise":(category==="Customers"?"Customer Join":(profilePhoto?"Photo Join":"Directory Auto-Join"))));
+ const mediaSum=mediaUrl?(mediaUrl.startsWith("data:")?"🖼️ Banner Image Uploaded":`🎬 Media: ${mediaUrl}`):(profilePhoto?"📷 Shop / Profile Photo Uploaded":"");
+ const stTxt=isAdSub?"⏳ স্ট্যাটাস: Admin Approval-এর জন্য Pending রয়েছে। যাচাই করে Approve করুন।":(profilePhoto?"⏳ স্ট্যাটাস: ছবিসহ Join — Admin Approval-এর জন্য Pending রয়েছে। যাচাই করে Approve করুন।":"✅ স্ট্যাটাস: সরাসরি অ্যাপে Live হয়েছে।");
+ const msg=encodeURIComponent(`*Barak Bazar • New ${tLbl}*\n\n🔢 4-Digit Code: *${memberCode}*\n👤 নাম: ${name}\n📂 ক্যাটাগরি: ${category}\n📍 ঠিকানা: ${address}, ${district}\n📞 নম্বর: +91 ${phone}${desc?`\n📝 বিবরণ: ${desc}`:""}${gps?`\n🗺️ GPS: ${gps}`:""}${mediaSum?`\n${mediaSum}`:""}\n\n${stTxt}`);
+ lastAdminAlertUrl=`https://wa.me/${ADMIN_WA_NUMBER}?text=${msg}`;
+ ["fName","fAddress","fPhone","fDesc","fMediaUrl","fGps"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("fAtShopConfirm").checked=false; resetBannerUpload(); resetProfilePhoto();
+ document.getElementById("stepForm").style.display="none"; document.getElementById("modeSwitch").style.display="none"; document.getElementById("stepSuccess").style.display="block";
+ const sBox=document.getElementById("successBoxWrap"); sBox.classList.toggle("is-pending",needsApproval);
+ document.getElementById("successIcon").textContent=needsApproval?"⏳":"✅";
+ document.getElementById("generatedCodeText").textContent=memberCode;
+ if(needsApproval){
+ document.getElementById("modalTitle").textContent="⏳ Admin Approval-এর জন্য জমা হয়েছে";
+ document.getElementById("successHeading").textContent=isAdSub?"আপনার বিজ্ঞাপন যাচাইয়ের জন্য জমা হয়েছে":"আপনার ছবিসহ জয়েন যাচাইয়ের জন্য জমা হয়েছে";
+ document.getElementById("successSubText").innerHTML=isAdSub
+ ?`<b>${escapeHtml(name)}</b>-এর বিজ্ঞাপনটি এখন <b>Pending</b> রয়েছে। অ্যাডমিন যাচাই করে Approve করার পরই সবার জন্য লাইভ হবে। আপনার ৪ সংখ্যার কোড:`
+ :`<b>${escapeHtml(name)}</b>-এর ছবিসহ জয়েনটি এখন <b>Pending</b> রয়েছে। অ্যাডমিন ছবিটি যাচাই করে Approve করার পরই সবার জন্য লাইভ হবে। আপনার ৪ সংখ্যার কোড:`;
+ document.getElementById("successWaNote").innerHTML=`দ্রুত অনুমোদনের জন্য অ্যাডমিন WhatsApp নম্বরে (<b>9101312193</b>) কোডটি পাঠাতে নিচের বাটনে ক্লিক করুন:`;
+ }else{
+ document.getElementById("modalTitle").textContent="✅ Auto Join সম্পন্ন হয়েছে";
+ document.getElementById("successHeading").textContent="অভিনন্দন! আপনার পোস্ট লাইভ হয়ে গেছে";
+ document.getElementById("successSubText").innerHTML=`<b>${escapeHtml(name)}</b> এখন সরাসরি Barak Bazar-এ যুক্ত। আপনার ৪ সংখ্যার কোড:`;
+ document.getElementById("successWaNote").innerHTML=`অ্যাডমিন WhatsApp নম্বরে (<b>9101312193</b>) কোডটি পাঠাতে নিচের বাটনে ক্লিক করুন:`;
+ }
+ loadRecords(); window.open(lastAdminAlertUrl,"_blank");
+ }catch(e){alert("সাবমিট করতে সমস্যা হয়েছে, ইন্টারনেট চেক করে আবার চেষ্টা করুন।");}
+ finally{btn.disabled=false;syncJoinApprovalUI();}
+ }
+ function sendAdminWhatsAppAlert(){if(lastAdminAlertUrl)window.open(lastAdminAlertUrl,"_blank");}
+
+ loadRecords();
+ </script>
 </body>
 </html>
