@@ -203,6 +203,8 @@
  .modal-footer{display:flex;gap:8px;margin-top:14px;}
  .btn-submit{flex:1;background:#16a34a;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:800;cursor:pointer;font-size:13.5px;}
  .btn-cancel{background:#e2e8f0;color:#334155;border:none;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer;}
+ .load-more-wrap{grid-column:1/-1;text-align:center;margin-top:4px;}
+ .load-more-btn{background:var(--primary);color:#fff;border:none;padding:11px 22px;border-radius:12px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(7,77,60,.18);}
  .status-msg{background:#fff;border:1px dashed #cbd5e1;border-radius:14px;text-align:center;padding:24px 16px;color:var(--muted);font-size:13.5px;grid-column:1/-1;}
  </style>
 </head>
@@ -299,8 +301,8 @@
 
  <section class="search-box">
  <div class="search-row">
- <input type="text" id="searchInput" placeholder="খুঁজুন (দোকান, ডাক্তার, ফার্মেসি, হাসপাতাল, স্কুল, গাড়ি বুকিং, মেকানিক)..." oninput="renderListings()" />
- <select id="districtFilter" onchange="renderListings()">
+ <input type="text" id="searchInput" placeholder="খুঁজুন (দোকান, ডাক্তার, ফার্মেসি, হাসপাতাল, স্কুল, গাড়ি বুকিং, মেকানিক)..." oninput="visibleLimit=20;renderListings()" />
+ <select id="districtFilter" onchange="visibleLimit=20;renderListings()">
  <option value="ALL">সব জেলা</option><option value="Hailakandi">Hailakandi</option><option value="Sribhumi">Sribhumi</option><option value="Cachar">Cachar</option>
  </select>
  </div>
@@ -564,7 +566,7 @@
  ]
  };
 
- let allRecords=[], selectedCat="ALL", currentModalMode="join", lastAdminAlertUrl="", activeThanaFilter="ALL";
+ let allRecords=[], selectedCat="ALL", currentModalMode="join", lastAdminAlertUrl="", activeThanaFilter="ALL", visibleLimit=20;
  let bannerAdsList=[], currentBannerIdx=0, bannerAutoTimer=null;
  let deferredInstallPrompt=null;
  let userLat=null, userLng=null, erLat=null, erLng=null, uploadedBannerDataUrl="", uploadedProfilePhoto="";
@@ -832,16 +834,23 @@
  }
  function statusRank(status){const s=(status||"available").toLowerCase();return s==="available"?0:(s==="busy"?1:2);}
 
- function enableNearMeSort(){
+ function enableNearMeSort(silentAuto){
  const st=document.getElementById("nearMeStatus"), btn=document.getElementById("nearMeBtn"), rb=document.getElementById("nearResetBtn");
- if(!navigator.geolocation)return alert("আপনার ব্রাউজারে GPS সাপোর্ট করছে না।");
+ if(!navigator.geolocation){if(!silentAuto)alert("আপনার ব্রাউজারে GPS সাপোর্ট করছে না।");return;}
  st.textContent="আপনার বর্তমান অবস্থান নেওয়া হচ্ছে...";
  navigator.geolocation.getCurrentPosition(pos=>{
  userLat=pos.coords.latitude; userLng=pos.coords.longitude;
  btn.classList.add("active"); btn.textContent="✔ কাছের তালিকা চালু"; rb.style.display="inline-block";
- st.textContent="কাছের থেকে দূরের ক্রমে তালিকা সাজানো হয়েছে।";
- renderListings(); document.getElementById("listingsAnchor").scrollIntoView({behavior:"smooth"});
- },()=>{st.textContent="লোকেশন পাওয়া যায়নি। ফোনের GPS চালু করে আবার চেষ্টা করুন।";alert("লোকেশন পারমিশন অন করে আবার চেষ্টা করুন।");},{enableHighAccuracy:true,timeout:12000});
+ st.textContent="আপনার GPS অনুযায়ী কাছের থেকে দূরের ক্রমে তালিকা সাজানো হয়েছে।";
+ visibleLimit=20;
+ renderListings();
+ if(!silentAuto)document.getElementById("listingsAnchor").scrollIntoView({behavior:"smooth"});
+ },()=>{
+ st.textContent=silentAuto
+ ?'কাছের দোকান, গাড়ি বা মেকানিক সবার আগে দেখতে "কাছের তালিকা (GPS)" চাপুন।'
+ :"লোকেশন পাওয়া যায়নি। ফোনের GPS চালু করে আবার চেষ্টা করুন।";
+ if(!silentAuto)alert("লোকেশন পারমিশন অন করে আবার চেষ্টা করুন।");
+ },{enableHighAccuracy:true,timeout:12000,maximumAge:300000});
  }
  function clearNearMeSort(){
  userLat=null; userLng=null;
@@ -958,18 +967,19 @@
  }
 
  function selectCategory(cat,el){
- selectedCat=cat;
+ selectedCat=cat; visibleLimit=20;
  document.querySelectorAll(".cat-card").forEach(c=>c.classList.remove("active"));
  if(el)el.classList.add("active");
  document.getElementById("activeCatLabel").textContent=cat==="ALL"?"All Options":cat;
  renderListings();
  }
  function quickSearch(term){
- document.getElementById("searchInput").value=term;
+ document.getElementById("searchInput").value=term; visibleLimit=20;
  if(!term){selectCategory("ALL",document.querySelector("[data-cat='ALL']"));document.getElementById("districtFilter").value="ALL";}
  renderListings();
  }
- function filterByDistrict(dist){document.getElementById("districtFilter").value=dist;renderListings();document.getElementById("listingsAnchor").scrollIntoView({behavior:"smooth"});}
+ function filterByDistrict(dist){document.getElementById("districtFilter").value=dist;visibleLimit=20;renderListings();document.getElementById("listingsAnchor").scrollIntoView({behavior:"smooth"});}
+ function loadMoreListings(){visibleLimit+=20;renderListings();}
 
  function renderListings(){
  const q=document.getElementById("searchInput").value.toLowerCase().trim(), dist=document.getElementById("districtFilter").value, container=document.getElementById("listingsContainer");
@@ -989,10 +999,15 @@
  });
  } else if(isMobTab) filtered.sort((a,b)=>statusRank(a.availabilityStatus)-statusRank(b.availabilityStatus));
 
- document.getElementById("countBadge").textContent=selectedCat==="Customers"?`${filtered.length} জন গ্রাহক`:`${filtered.length} টি তালিকা`;
- if(filtered.length===0){container.innerHTML=`<div class="status-msg">এই বিভাগে এখনো কোনো তালিকা যোগ করা হয়নি। ওপরে <b>+ Join</b> বাটনে চাপ দিয়ে Auto Join করুন!</div>`;return;}
+ const totalFiltered=filtered.length;
+ const visibleItems=q?filtered:filtered.slice(0,visibleLimit);
+ const remaining=totalFiltered-visibleItems.length;
+ document.getElementById("countBadge").textContent=selectedCat==="Customers"
+ ?`${totalFiltered} জন গ্রাহক`
+ :(remaining>0?`দেখাচ্ছে ${visibleItems.length} / ${totalFiltered} টি`:`${totalFiltered} টি তালিকা`);
+ if(totalFiltered===0){container.innerHTML=`<div class="status-msg">এই বিভাগে এখনো কোনো তালিকা যোগ করা হয়নি। ওপরে <b>+ Join</b> বাটনে চাপ দিয়ে Auto Join করুন!</div>`;return;}
 
- container.innerHTML=filtered.map(it=>{
+ container.innerHTML=visibleItems.map(it=>{
  if(it.category==="Customers"){
  return `<div class="listing-card is-customer"><div class="card-top"><span class="card-badge">👥 Customer • ${escapeHtml(it.district)}</span><span class="verified-tag">✔ Verified Customer</span></div><div class="card-title">${escapeHtml(it.name)}</div></div>`;
  }
@@ -1008,7 +1023,7 @@
  const cls=isAd?"is-ad":(isLin?"is-lining":"");
  const photoHtml=(it.profilePhoto&&(isSafeRasterDataUrl(it.profilePhoto)||isSafeHttpUrl(it.profilePhoto)))?`<img class="card-photo" src="${escapeHtml(it.profilePhoto)}" alt="${escapeHtml(it.name)}" loading="lazy" onclick="openPhotoLightbox(this.src, this.alt)" />`:"";
  return `<div class="listing-card ${cls}"><div class="card-top"><span class="card-badge">👤 ${escapeHtml(it.category)} • ${escapeHtml(it.district)}</span>${mobBadge}${distBadge}${badge}</div>${photoHtml}<div class="card-title">${escapeHtml(it.name)}</div>${it.desc?`<div class="card-desc">${escapeHtml(it.desc)}</div>`:""}<div class="card-loc">${escapeHtml(it.address)}${escapeHtml(gpsLbl)}</div>${mobTime}<div class="card-actions">${ph?`<a class="btn-action btn-call" href="tel:${ph}">📞 Call</a>`:""}${wa?`<a class="btn-action btn-wa" target="_blank" href="https://wa.me/${wa}">💬 WhatsApp</a>`:""}<a class="btn-action btn-map" target="_blank" href="https://www.google.com/maps?q=${gpsQ}">📍 Map</a></div></div>`;
- }).join("");
+ }).join("")+(remaining>0?`<div class="load-more-wrap"><button type="button" class="load-more-btn" onclick="loadMoreListings()">⬇️ আরও দেখুন (${remaining} টি বাকি)</button></div>`:"");
  }
 
  function openMobileStatusModal(){["msPhone","msCode","msGps"].forEach(id=>document.getElementById(id).value="");document.getElementById("msStatus").value="available";document.getElementById("mobileStatusModal").classList.add("open");}
@@ -1193,6 +1208,7 @@
 
  applyFormLanguage();
  loadRecords();
+ enableNearMeSort(true);
  </script>
 </body>
 </html>
