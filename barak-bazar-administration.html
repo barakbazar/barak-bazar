@@ -315,7 +315,7 @@
  margin-bottom: 13px;
  }
  @media (min-width: 600px) { .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
- @media (min-width: 960px) { .stats-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+ @media (min-width: 960px) { .stats-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
 
  .stat-card {
  background: var(--card);
@@ -506,6 +506,7 @@
  .b-cust { background: #e0f2fe; color: #0369a1; }
  .b-lining { background: #ffedd5; color: #9a3412; }
  .b-banner { background: #fef3c7; color: #92400e; }
+ .b-video { background: #ffe4e6; color: #9f1239; }
  .b-pend { background: #ffedd5; color: #9a3412; border: 1px solid #fb923c; }
  .b-busy { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
  .b-offline { background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; }
@@ -524,6 +525,43 @@
  border-radius: 10px;
  margin: 7px 0;
  display: block;
+ }
+ .vid-box {
+ width: 100%;
+ height: 185px;
+ border-radius: 10px;
+ overflow: hidden;
+ background: #000;
+ margin: 7px 0;
+ }
+ .vid-box iframe, .vid-box video {
+ width: 100%;
+ height: 100%;
+ border: none;
+ display: block;
+ }
+ .vid-link {
+ display: inline-block;
+ background: #be123c;
+ color: #fff;
+ text-decoration: none;
+ padding: 5px 10px;
+ border-radius: 8px;
+ font-size: 11.5px;
+ font-weight: 800;
+ margin: 5px 6px 5px 0;
+ }
+ .vid-toggle {
+ display: inline-block;
+ background: #fff1f2;
+ color: #9f1239;
+ border: 1px solid #fda4af;
+ padding: 5px 10px;
+ border-radius: 8px;
+ font-size: 11.5px;
+ font-weight: 800;
+ cursor: pointer;
+ margin: 5px 0;
  }
 
  .rec-actions {
@@ -779,6 +817,9 @@
  <div class="stat-card" data-quick-tab="records" data-quick-type="banner">
  <strong id="stBanner">0</strong><span>🖼️ Banner Ad</span>
  </div>
+ <div class="stat-card" data-quick-tab="records" data-quick-type="video">
+ <strong id="stVideo">0</strong><span>🎬 Video Ad</span>
+ </div>
  <div class="stat-card emg" data-quick-tab="emergency" data-quick-type="ALL">
  <strong id="stEmg">0</strong><span>🚨 Emergency</span>
  </div>
@@ -812,16 +853,18 @@
  <option value="customers">👥 শুধু Customers</option>
  <option value="lining">⚡ শুধু Lining Ad</option>
  <option value="banner">🖼️ শুধু Banner Ad</option>
+ <option value="video">🎬 শুধু Video Ad</option>
  </select>
  <select id="catFilter">
  <option value="ALL">সব ক্যাটাগরি</option>
  <option value="Online Mart &amp; Shop">Online Mart &amp; Shop</option>
  <option value="Work &amp; Mechanic">Work &amp; Mechanic</option>
  <option value="Auto / Car Booking">Auto / Car Booking</option>
- <option value="Buy and Sell">Buy and Sell</option>
+ <option value="Hotel, Restaurant &amp; Food">Hotel, Restaurant &amp; Food</option>
  <option value="Jobs and Tutor">Jobs and Tutor</option>
  <option value="Doctor, Pharmacy &amp; Hospitals">Doctor, Pharmacy &amp; Hospitals</option>
  <option value="Schools &amp; Coaching">Schools &amp; Coaching</option>
+ <option value="Mike, Tent &amp; Decoration">Mike, Tent &amp; Decoration</option>
  <option value="Customers">Customers</option>
  </select>
  </div>
@@ -884,6 +927,7 @@
  <option value="join">🤝 Directory Join</option>
  <option value="lining">⚡ Lining Ad</option>
  <option value="banner">🖼️ Banner Ad</option>
+ <option value="video">🎬 Video Ad</option>
  </select>
  </div>
  <div class="form-group">
@@ -892,10 +936,11 @@
  <option value="Online Mart &amp; Shop">Online Mart &amp; Shop</option>
  <option value="Work &amp; Mechanic">Work &amp; Mechanic</option>
  <option value="Auto / Car Booking">Auto / Car Booking</option>
- <option value="Buy and Sell">Buy and Sell</option>
+ <option value="Hotel, Restaurant &amp; Food">Hotel, Restaurant &amp; Food</option>
  <option value="Jobs and Tutor">Jobs and Tutor</option>
  <option value="Doctor, Pharmacy &amp; Hospitals">Doctor, Pharmacy &amp; Hospitals</option>
  <option value="Schools &amp; Coaching">Schools &amp; Coaching</option>
+ <option value="Mike, Tent &amp; Decoration">Mike, Tent &amp; Decoration</option>
  <option value="Customers">Customers</option>
  </select>
  </div>
@@ -980,6 +1025,11 @@
  </div>
  </div>
 
+ <div class="form-group" id="fVideoWrap" style="display:none;">
+ <label for="fVideoUrl">Video Link (YouTube বা MP4 / WebM)</label>
+ <input type="url" id="fVideoUrl" placeholder="https://youtube.com/... বা https://.../video.mp4" />
+ </div>
+
  <div class="form-group" id="fGpsWrap">
  <label for="fGps">GPS লোকেশন (ঐচ্ছিক)</label>
  <div class="gps-row">
@@ -1026,16 +1076,17 @@
  const DB_CUST_BASE = `${DB_ROOT}/customer_contacts`;
 
  const ALL_DISTRICTS = ["Hailakandi", "Sribhumi", "Cachar"];
- const FIXED_CATEGORIES = ["Online Mart & Shop", "Doctor, Pharmacy & Hospitals", "Schools & Coaching"];
+ const FIXED_CATEGORIES = ["Online Mart & Shop", "Hotel, Restaurant & Food", "Doctor, Pharmacy & Hospitals", "Schools & Coaching"];
  const MOBILE_CATEGORIES = ["Auto / Car Booking", "Work & Mechanic"];
  const ALL_CATS = [
  "Online Mart & Shop",
  "Work & Mechanic",
  "Auto / Car Booking",
- "Buy and Sell",
+ "Hotel, Restaurant & Food",
  "Jobs and Tutor",
  "Doctor, Pharmacy & Hospitals",
  "Schools & Coaching",
+ "Mike, Tent & Decoration",
  "Customers"
  ];
 
@@ -1085,7 +1136,7 @@
  }
 
  function isAdType(t) {
- return ["lining", "banner", "ad"].includes(String(t || "").toLowerCase());
+ return ["lining", "banner", "ad", "video"].includes(String(t || "").toLowerCase());
  }
 
  function isPendingAd(r) {
@@ -1100,14 +1151,25 @@
  return typeof u === "string" && /^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(u.trim());
  }
 
+ function getYouTubeEmbedUrl(url) {
+ if (!url) return "";
+ const m = String(url).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+ return m ? `https://www.youtube.com/embed/${m[1]}?rel=0` : "";
+ }
+
+ function isVideoUrl(url) {
+ return Boolean(getYouTubeEmbedUrl(url)) || /\.(mp4|webm|ogg)(\?.*)?$/i.test(url || "");
+ }
+
  function normalizeCategory(raw) {
  if (!raw) return "Member";
  const s = String(raw).toLowerCase().trim();
  if (s.includes("customer")) return "Customers";
+ if (s.includes("hotel") || s.includes("restaurant") || s.includes("food") || s.includes("lodge") || s.includes("biryani") || s.includes("cafe") || s.includes("sweet") || s.includes("dhaba") || s.includes("bakery")) return "Hotel, Restaurant & Food";
+ if (s.includes("mike") || s.includes("sound") || s.includes("tent") || s.includes("decoration") || s.includes("decorator") || s.includes("pandal") || s.includes("catering") || s.includes("lighting") || s.includes("dj")) return "Mike, Tent & Decoration";
  if (s.includes("mart") || s.includes("shop") || s.includes("grocery")) return "Online Mart & Shop";
  if (s.includes("work") || s.includes("mechanic") || s.includes("service") || s.includes("mistri") || s.includes("repair")) return "Work & Mechanic";
  if (s.includes("car") || s.includes("auto") || s.includes("booking") || s.includes("reserve") || s.includes("rent") || s.includes("taxi")) return "Auto / Car Booking";
- if (s.includes("buy") || s.includes("sell") || s.includes("old")) return "Buy and Sell";
  if (s.includes("job") || s.includes("tutor") || s.includes("tuition") || s.includes("teach")) return "Jobs and Tutor";
  if (s.includes("doctor") || s.includes("pharmacy") || s.includes("hospital") || s.includes("nursing") || s.includes("medical") || s.includes("clinic") || s.includes("ambulance")) return "Doctor, Pharmacy & Hospitals";
  if (s.includes("school") || s.includes("coaching") || s.includes("madrasa")) return "Schools & Coaching";
@@ -1327,6 +1389,7 @@
  document.getElementById("stCust").textContent = allRecords.filter(r => r.category === "Customers").length;
  document.getElementById("stLining").textContent = allRecords.filter(r => r.listingType === "lining").length;
  document.getElementById("stBanner").textContent = allRecords.filter(r => r.listingType === "banner" || r.listingType === "ad").length;
+ document.getElementById("stVideo").textContent = allRecords.filter(r => r.listingType === "video").length;
  document.getElementById("stEmg").textContent = allEmergencies.length;
  document.getElementById("tabEmgCnt").textContent = allEmergencies.length;
 
@@ -1349,9 +1412,18 @@
  document.getElementById("categoryPills").innerHTML = catHtml;
  }
 
- function buildMediaPreviewHtml(r) {
+ function buildMediaPreviewHtml(r, allowInlineVideo = false) {
  if (!r.mediaUrl) return "";
  const u = r.mediaUrl.trim();
+ if (r.listingType === "video" || isVideoUrl(u)) {
+ if (!isSafeHttpUrl(u)) {
+ return `<div class="rec-meta" style="color:#b91c1c;margin:5px 0;">ভিডিও লিংক: ${escapeHtml(u)}</div>`;
+ }
+ const toggleBtn = allowInlineVideo
+ ? `<button type="button" class="vid-toggle" data-action="preview-video" data-url="${escapeHtml(u)}">📺 প্যানেলে চালান</button>`
+ : "";
+ return `<div><a class="vid-link" target="_blank" rel="noopener noreferrer" href="${escapeHtml(u)}">▶️ ভিডিও খুলুন</a>${toggleBtn}<div class="vid-slot"></div></div>`;
+ }
  if (isSafeRasterDataUrl(u) || isSafeHttpUrl(u)) {
  const link = isSafeHttpUrl(u)
  ? `<div style="font-size:11px;margin-bottom:4px;"><a target="_blank" rel="noopener noreferrer" href="${escapeHtml(u)}">🔗 ছবির পূর্ণ লিংক খুলুন</a></div>`
@@ -1363,6 +1435,7 @@
 
  function buildTypeBadge(r) {
  if (r.category === "Customers") return `<span class="badge b-cust">👥 Customer</span>`;
+ if (r.listingType === "video") return `<span class="badge b-video">🎬 Video Ad</span>`;
  if (r.listingType === "banner" || r.listingType === "ad") return `<span class="badge b-banner">🖼️ Banner Ad</span>`;
  if (r.listingType === "lining") return `<span class="badge b-lining">⚡ Lining Ad</span>`;
  return `<span class="badge b-live">🟢 Live Join</span>`;
@@ -1385,8 +1458,8 @@
  const mobUpdate = MOBILE_CATEGORIES.includes(r.category) && r.lastLocationUpdate
  ? ` • আপডেট: ${formatTimeAgo(r.lastLocationUpdate)}`
  : "";
- const mediaHtml = (showMediaAlways || pend || r.listingType === "banner" || r.listingType === "ad")
- ? buildMediaPreviewHtml(r)
+ const mediaHtml = (showMediaAlways || pend || r.listingType === "banner" || r.listingType === "video" || r.listingType === "ad")
+ ? buildMediaPreviewHtml(r, true)
  : "";
  const hasProfilePhoto = Boolean(r.profilePhoto && (isSafeRasterDataUrl(r.profilePhoto) || isSafeHttpUrl(r.profilePhoto)));
  const profilePhotoHtml = hasProfilePhoto
@@ -1452,7 +1525,8 @@
  || (type === "customers" && r.category === "Customers")
  || (type === "join" && r.category !== "Customers" && !isAdType(r.listingType))
  || (type === "lining" && r.listingType === "lining")
- || (type === "banner" && (r.listingType === "banner" || r.listingType === "ad"));
+ || (type === "banner" && (r.listingType === "banner" || r.listingType === "ad"))
+ || (type === "video" && r.listingType === "video");
  const hay = `${r.name} ${r.phone} ${r.memberCode} ${r.category} ${r.district} ${r.address} ${r.desc}`.toLowerCase();
  return mD && mC && mT && (!q || hay.includes(q));
  });
@@ -1513,7 +1587,7 @@
  }
 
  // =========================================================================
- // 5. Record Actions (Approve, Pause, Delete)
+ // 5. Record Actions (Approve, Pause, Delete, Video Preview)
  // =========================================================================
  async function setAdApproval(id, approve) {
  const rec = allRecords.find(r => r.id === id);
@@ -1566,6 +1640,26 @@
  }
  }
 
+ function toggleInlineVideo(btn) {
+ const card = btn.closest("div");
+ const slot = card ? card.querySelector(".vid-slot") : null;
+ if (!slot) return;
+ if (slot.innerHTML.trim() !== "") {
+ slot.innerHTML = "";
+ btn.textContent = "📺 প্যানেলে চালান";
+ return;
+ }
+ const url = btn.dataset.url || "";
+ if (!isSafeHttpUrl(url)) return;
+ const yt = getYouTubeEmbedUrl(url);
+ if (yt) {
+ slot.innerHTML = `<div class="vid-box"><iframe src="${escapeHtml(yt)}" allowfullscreen loading="lazy"></iframe></div>`;
+ } else {
+ slot.innerHTML = `<div class="vid-box"><video src="${escapeHtml(url)}" controls playsinline muted></video></div>`;
+ }
+ btn.textContent = "✕ প্রিভিউ বন্ধ করুন";
+ }
+
  // =========================================================================
  // 6. Direct Post / Edit Modal Logic
  // =========================================================================
@@ -1577,6 +1671,7 @@
  const showProfileField = (cat !== "Customers") && (type === "join" || hasProf);
  document.getElementById("fProfilePhotoWrap").style.display = showProfileField ? "block" : "none";
  document.getElementById("fBannerWrap").style.display = (type === "banner" || type === "ad") ? "block" : "none";
+ document.getElementById("fVideoWrap").style.display = type === "video" ? "block" : "none";
  document.getElementById("fAdStatusWrap").style.display = (isAd || hasProf || document.getElementById("fAdStatus").value === "pending") ? "block" : "none";
  document.getElementById("fAvailWrap").style.display = MOBILE_CATEGORIES.includes(cat) ? "block" : "none";
  document.getElementById("fGpsWrap").style.display = cat === "Customers" ? "none" : "block";
@@ -1667,6 +1762,7 @@
  document.getElementById("fAdStatus").value = "active";
  document.getElementById("fAvailStatus").value = "available";
  document.getElementById("fBannerUrl").value = "";
+ document.getElementById("fVideoUrl").value = "";
  document.getElementById("fGps").value = "";
  syncModalFields();
  document.getElementById("editModal").classList.add("open");
@@ -1689,7 +1785,7 @@
  document.getElementById("recId").value = rec.id;
  document.getElementById("editModalTitle").textContent = "✏️ রেকর্ড এডিট করুন";
  document.getElementById("editSaveBtn").textContent = "💾 পরিবর্তন সেভ করুন";
- document.getElementById("fType").value = rec.listingType === "ad" ? "banner" : (["join", "lining", "banner"].includes(rec.listingType) ? rec.listingType : "join");
+ document.getElementById("fType").value = rec.listingType === "ad" ? "banner" : (["join", "lining", "banner", "video"].includes(rec.listingType) ? rec.listingType : "join");
  document.getElementById("fCategory").value = ALL_CATS.includes(rec.category) ? rec.category : "Online Mart & Shop";
  document.getElementById("fName").value = rec.name;
  document.getElementById("fDistrict").value = ALL_DISTRICTS.includes(rec.district) ? rec.district : "Hailakandi";
@@ -1701,7 +1797,11 @@
  document.getElementById("fAvailStatus").value = rec.availabilityStatus || "available";
  document.getElementById("fGps").value = rec.gps;
 
- if (rec.listingType === "banner" || rec.listingType === "ad") {
+ if (rec.listingType === "video") {
+ document.getElementById("fVideoUrl").value = rec.mediaUrl || "";
+ document.getElementById("fBannerUrl").value = "";
+ } else if (rec.listingType === "banner" || rec.listingType === "ad") {
+ document.getElementById("fVideoUrl").value = "";
  if (isSafeHttpUrl(rec.mediaUrl)) {
  document.getElementById("fBannerUrl").value = rec.mediaUrl;
  } else {
@@ -1714,6 +1814,7 @@
  document.getElementById("modalUploadStatus").textContent = "আগের ব্যানার ছবি সংরক্ষিত আছে। বদলাতে নতুন ছবি দিন।";
  }
  } else {
+ document.getElementById("fVideoUrl").value = "";
  document.getElementById("fBannerUrl").value = "";
  }
  syncModalFields();
@@ -1795,7 +1896,12 @@
  showToast("Banner ছবি আপলোড করুন অথবা ছবির লিংক দিন।", true);
  return;
  }
-
+ } else if (listingType === "video") {
+ mediaUrl = document.getElementById("fVideoUrl").value.trim();
+ if (!mediaUrl || !isSafeHttpUrl(mediaUrl)) {
+ showToast("সঠিক YouTube বা MP4 ভিডিওর https:// লিংক দিন।", true);
+ return;
+ }
  }
 
  const coords = parseGpsCoords(gps);
@@ -2109,6 +2215,7 @@
  else if (action === "edit") openEditModal(id);
  else if (action === "delete-record") deleteRecord(id);
  else if (action === "delete-emg") deleteEmergency(id);
+ else if (action === "preview-video") toggleInlineVideo(btn);
  });
 
  // Exports & New Post
